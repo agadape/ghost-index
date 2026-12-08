@@ -23,7 +23,7 @@ export default async function Image({ params }: { params: Promise<{ address: str
   const p = poolByAddress(address);
   const color = LABEL_COLOR[p?.label ?? "insufficient_data"];
   // Look-alike symbols use letters the default font may not have, so the card names the symbol they imitate.
-  const title = p ? (p.lookalikeOf ? `Fake "${p.lookalikeOf}" pool` : p.name) : "Unknown pool";
+  const title = p ? (p.lookalikeOf ? `Look-alike "${p.lookalikeOf}" pool` : p.name) : "Unknown pool";
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#0b0d10", color: "#e7e5e0", padding: 64 }}>

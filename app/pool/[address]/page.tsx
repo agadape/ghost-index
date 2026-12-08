@@ -21,7 +21,7 @@ export default async function PoolPage({ params }: PageProps<"/pool/[address]">)
   return (
     <div className="space-y-8">
       <div className="space-y-2">
-        <Link href="/" className="text-sm text-zinc-400 hover:text-zinc-100">
+        <Link href="/today" className="text-sm text-zinc-400 hover:text-zinc-100">
           ← {snapshot.index.day}
         </Link>
         <div className="flex flex-wrap items-center gap-3">
@@ -31,7 +31,7 @@ export default async function PoolPage({ params }: PageProps<"/pool/[address]">)
         <p className="font-mono text-xs text-zinc-500">{pool.address}</p>
         <ShareOnX
           path={`/pool/${pool.address}`}
-          text={`${pool.lookalikeOf ? `A fake "${pool.lookalikeOf}" pool` : pool.name}: ${pct(pool.circularShare)} of its sampled volume is wallets buying and selling back (${usd(pool.volume24hUsd)} reported 24h volume). Ghost Index, built on @coingecko_api data.`}
+          text={`${pool.lookalikeOf ? `A look-alike "${pool.lookalikeOf}" pool` : pool.name}: ${pct(pool.circularShare)} of its sampled volume is wallets buying and selling back (${usd(pool.volume24hUsd)} reported 24h volume). Ghost Index, built on @coingecko_api data.`}
         />
         {pool.lookalikeOf && (
           <p className="rounded-md bg-rose-500/10 px-3 py-2 text-sm text-rose-200 ring-1 ring-rose-500/30">
