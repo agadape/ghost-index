@@ -193,7 +193,7 @@ function Scene() {
 
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -1.1, 0]} receiveShadow>
         <planeGeometry args={[14, 14]} />
-        <meshStandardMaterial color="#070a0d" roughness={0.95} />
+        <meshStandardMaterial color="#05070a" roughness={0.95} />
       </mesh>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -1.095, 0.2]}>
         <planeGeometry args={[4.4, 4.4]} />

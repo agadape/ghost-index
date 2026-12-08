@@ -15,10 +15,14 @@ const rise = (delay: number) => ({
 export function Hero({ day, ghostIndex, volume }: { day: string; ghostIndex: string; volume: string }) {
   return (
     <section className="relative flex min-h-[100svh] flex-col items-center justify-end overflow-hidden pb-14 text-center">
-      <motion.div className="absolute inset-x-0 top-0 h-[68svh] min-h-[420px]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.2 }}>
+      <motion.div
+        className="absolute inset-x-0 top-0 h-[68svh] min-h-[420px] [mask-image:linear-gradient(to_bottom,black_62%,transparent)]"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1.2 }}
+      >
         <GhostScene />
       </motion.div>
-      <div className="pointer-events-none absolute inset-x-0 top-[56svh] h-[13svh] min-h-[90px] bg-gradient-to-t from-[#05070a] to-transparent" />
 
       <div className="relative z-10 px-4">
         <motion.p {...rise(1.5)} className="text-xs uppercase tracking-[0.35em] text-emerald-200/70">
