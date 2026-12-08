@@ -16,7 +16,7 @@ export function Ticker({ rows }: { rows: [TickerItem[], TickerItem[]] }) {
           {[...items, ...items].map((p, i) => (
             <Link key={`${p.address}-${i}`} href={`/pool/${p.address}`} className="group flex items-baseline gap-3 whitespace-nowrap">
               <span className={`h-1.5 w-1.5 self-center rounded-full ${p.ghost ? "bg-ghost shadow-[0_0_8px_rgba(201,191,255,0.9)]" : "bg-real"}`} />
-              <span className="font-serif text-2xl text-cream/90 transition group-hover:text-cream sm:text-3xl">{p.name}</span>
+              <span className="font-display font-medium tracking-[-0.04em] text-2xl text-cream/90 transition group-hover:text-cream sm:text-3xl">{p.name}</span>
               <span className={`text-sm ${p.ghost ? "text-ghost/80" : "text-real"}`}>{p.real} real</span>
             </Link>
           ))}

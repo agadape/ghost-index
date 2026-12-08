@@ -45,7 +45,7 @@ function Column({ share, label, sub, delay }: { share: number; label: string; su
           </span>
         </motion.div>
       </div>
-      <p className="mt-8 font-serif text-5xl text-real sm:text-6xl">{(stays * 100).toFixed(1)}%</p>
+      <p className="mt-8 font-display font-medium tracking-[-0.04em] text-5xl text-real sm:text-6xl">{(stays * 100).toFixed(1)}%</p>
       <p className="mt-1 text-sm text-cream">{label}</p>
       <p className="text-sm text-mist">{sub}</p>
     </div>
@@ -55,8 +55,8 @@ function Column({ share, label, sub, delay }: { share: number; label: string; su
 export function Compare({ top, established, topPools, estPools }: { top: number; established: number | null; topPools: number; estPools: number }) {
   return (
     <section className="mx-auto max-w-5xl px-6 py-32 text-center">
-      <motion.h2 {...reveal} className="mx-auto max-w-3xl font-serif text-4xl leading-[1.05] text-cream sm:text-6xl">
-        Older pools <span className="italic text-real">keep</span> their volume.
+      <motion.h2 {...reveal} className="mx-auto max-w-3xl font-display font-medium tracking-[-0.04em] text-4xl leading-[1.05] text-cream sm:text-6xl">
+        Older pools <span className="font-serif font-normal italic tracking-normal text-[1.08em] text-real">keep</span> their volume.
       </motion.h2>
       <motion.p {...reveal} className="mx-auto mt-5 max-w-lg text-mist">
         Same test, run on pools that have been trading for more than a week.
@@ -88,51 +88,75 @@ export function Lookalike({ symbol, target, volume, href }: { symbol: string; ta
   const inView = useInView(ref, { once: true, margin: "-160px" });
   const letters = [...symbol];
   return (
-    <section className="mx-auto max-w-6xl px-6 py-32 text-center">
-      <motion.h2 {...reveal} className="font-serif text-4xl leading-[1.05] text-cream sm:text-6xl">
-        This pool says {target}. <span className="italic text-ghost">It isn&apos;t.</span>
-      </motion.h2>
-      <div ref={ref} className="mt-16 flex justify-center gap-2 sm:gap-6">
-        {letters.map((ch, i) => (
-          <div key={i} className="flex w-[18vw] max-w-40 flex-col items-center">
-            <div className="relative h-[24vw] max-h-52 w-full">
-              <motion.span
-                className="absolute inset-0 flex items-center justify-center font-serif text-[22vw] leading-none text-cream sm:text-[11rem]"
-                animate={inView ? { opacity: 0, y: -30, filter: "blur(10px)" } : {}}
-                transition={{ duration: 0.8, delay: 0.8 + i * 0.45, ease: EASE }}
+    <section className="relative overflow-hidden px-6 py-32 text-center">
+      <GlyphWall />
+      <div className="relative mx-auto max-w-6xl">
+        <motion.h2 {...reveal} className="font-display font-medium tracking-[-0.04em] text-4xl leading-[1.05] text-cream sm:text-6xl">
+          This pool says {target}. <span className="font-serif font-normal italic tracking-normal text-[1.08em] text-ghost">It isn&apos;t.</span>
+        </motion.h2>
+        <div ref={ref} className="mt-16 flex justify-center gap-2 sm:gap-6">
+          {letters.map((ch, i) => (
+            <div key={i} className="flex w-[18vw] max-w-40 flex-col items-center">
+              <div className="relative h-[24vw] max-h-52 w-full">
+                <motion.span
+                  className="absolute inset-0 flex items-center justify-center font-display font-medium tracking-[-0.04em] text-[22vw] leading-none text-cream sm:text-[11rem]"
+                  animate={inView ? { opacity: 0, y: -30, filter: "blur(10px)" } : {}}
+                  transition={{ duration: 0.8, delay: 0.8 + i * 0.45, ease: EASE }}
+                >
+                  {target[i] ?? ch}
+                </motion.span>
+                <motion.span
+                  className="absolute inset-0 flex items-center justify-center font-serif text-[22vw] italic leading-none text-ghost [text-shadow:0_0_40px_rgba(201,191,255,0.45)] sm:text-[11rem]"
+                  initial={{ opacity: 0, y: 30, filter: "blur(10px)" }}
+                  animate={inView ? { opacity: 1, y: 0, filter: "blur(0px)" } : {}}
+                  transition={{ duration: 0.8, delay: 1 + i * 0.45, ease: EASE }}
+                >
+                  {ch}
+                </motion.span>
+              </div>
+              <motion.p
+                className="mt-3 text-xs text-mist sm:text-sm"
+                initial={{ opacity: 0 }}
+                animate={inView ? { opacity: 1 } : {}}
+                transition={{ duration: 0.6, delay: 1.3 + i * 0.45 }}
               >
-                {target[i] ?? ch}
-              </motion.span>
-              <motion.span
-                className="absolute inset-0 flex items-center justify-center font-serif text-[22vw] italic leading-none text-ghost [text-shadow:0_0_40px_rgba(201,191,255,0.45)] sm:text-[11rem]"
-                initial={{ opacity: 0, y: 30, filter: "blur(10px)" }}
-                animate={inView ? { opacity: 1, y: 0, filter: "blur(0px)" } : {}}
-                transition={{ duration: 0.8, delay: 1 + i * 0.45, ease: EASE }}
-              >
-                {ch}
-              </motion.span>
+                {SCRIPTS[ch] ?? "Other"}
+                <span className="block font-mono text-[10px] text-mist/60 sm:text-xs">U+{ch.codePointAt(0)?.toString(16).toUpperCase().padStart(4, "0")}</span>
+              </motion.p>
             </div>
-            <motion.p
-              className="mt-3 text-xs text-mist sm:text-sm"
-              initial={{ opacity: 0 }}
-              animate={inView ? { opacity: 1 } : {}}
-              transition={{ duration: 0.6, delay: 1.3 + i * 0.45 }}
-            >
-              {SCRIPTS[ch] ?? "Other"}
-              <span className="block font-mono text-[10px] text-mist/60 sm:text-xs">U+{ch.codePointAt(0)?.toString(16).toUpperCase().padStart(4, "0")}</span>
-            </motion.p>
-          </div>
-        ))}
+          ))}
+        </div>
+        <motion.p {...reveal} className="mx-auto mt-14 max-w-lg text-mist">
+          Letters from {WORDS[new Set(letters.map((c) => SCRIPTS[c] ?? c)).size] ?? "several"} other alphabets, reporting <span className="text-cream">{volume}</span> of volume today. Ghost Index flags look-alike names on its own.
+        </motion.p>
+        <motion.div {...reveal}>
+          <Link href={href} className="group mt-6 inline-block text-sm font-medium text-ghost">
+            See this pool <span className="inline-block transition group-hover:translate-x-1">→</span>
+          </Link>
+        </motion.div>
       </div>
-      <motion.p {...reveal} className="mx-auto mt-14 max-w-lg text-mist">
-        Letters from {WORDS[new Set(letters.map((c) => SCRIPTS[c] ?? c)).size] ?? "several"} other alphabets, reporting <span className="text-cream">{volume}</span> of volume today. Ghost Index flags look-alike names on its own.
-      </motion.p>
-      <motion.div {...reveal}>
-        <Link href={href} className="group mt-6 inline-block text-sm font-medium text-ghost">
-          See this pool <span className="inline-block transition group-hover:translate-x-1">→</span>
-        </Link>
-      </motion.div>
     </section>
+  );
+}
+
+const GLYPHS = "ՍЅᎠТАСОЕՕΑΒΕΗΙΚΜΝΟΡΤΧΥΖаеорсухіјѕԁһӏոսᏚᎪᎬᎻ";
+
+// Rows of letters that pass for Latin but are not, drifting slowly behind the reveal.
+function GlyphWall() {
+  const chars = [...GLYPHS];
+  const rows = Array.from({ length: 7 }, (_, r) => [...chars.slice(r * 5), ...chars.slice(0, r * 5)].join(" "));
+  return (
+    <div
+      aria-hidden
+      className="pointer-events-none absolute inset-0 flex flex-col justify-center gap-4 opacity-[0.07] [mask-image:radial-gradient(ellipse_at_center,rgba(0,0,0,0.25)_15%,black_55%,transparent_85%)]"
+    >
+      {rows.map((row, r) => (
+        <div key={r} className={`flex w-max gap-[0.6em] whitespace-nowrap font-display text-5xl tracking-[0.25em] text-ghost sm:text-7xl ${r % 2 ? "marquee-reverse" : "marquee"}`}>
+          <span>{row}</span>
+          <span>{row}</span>
+        </div>
+      ))}
+    </div>
   );
 }
 
@@ -160,21 +184,43 @@ function Fingerprint({ value }: { value: string }) {
   );
 }
 
+// A seal ring that turns slowly around the day's number, like a stamp on a document.
+function Seal({ text, children }: { text: string; children: React.ReactNode }) {
+  return (
+    <div className="relative mx-auto flex h-[300px] w-[300px] items-center justify-center sm:h-[380px] sm:w-[380px]">
+      <div className="absolute inset-10 rounded-full bg-[radial-gradient(circle,rgba(139,124,246,0.22),transparent_70%)]" />
+      <svg viewBox="0 0 400 400" className="absolute inset-0 h-full w-full animate-[spin_70s_linear_infinite] motion-reduce:animate-none" aria-hidden>
+        <defs>
+          <path id="seal-ring" d="M200,200 m-168,0 a168,168 0 1,1 336,0 a168,168 0 1,1 -336,0" />
+        </defs>
+        <circle cx="200" cy="200" r="194" fill="none" stroke="rgba(201,191,255,0.2)" />
+        <circle cx="200" cy="200" r="142" fill="none" stroke="rgba(201,191,255,0.16)" strokeDasharray="2 7" />
+        <text className="fill-ghost/75 font-mono text-[13px] uppercase">
+          <textPath href="#seal-ring" textLength={1045} lengthAdjust="spacing">
+            {text + text}
+          </textPath>
+        </text>
+      </svg>
+      <div className="relative">{children}</div>
+    </div>
+  );
+}
+
 export function Proof({ day, index, sha, href, network }: { day: string; index: string; sha: string; href: string; network: string }) {
   return (
     <section className="mx-auto max-w-5xl px-6 py-32 text-center">
-      <motion.h2 {...reveal} className="mx-auto max-w-3xl font-serif text-4xl leading-[1.05] text-cream sm:text-6xl">
-        Written onto Solana, <span className="italic text-ghost">every day.</span>
+      <motion.h2 {...reveal} className="mx-auto max-w-4xl font-display font-medium tracking-[-0.04em] text-4xl leading-[1.05] text-cream sm:text-6xl">
+        Written onto Solana, <span className="font-serif font-normal italic tracking-normal text-[1.08em] text-ghost">every day.</span>
       </motion.h2>
       <motion.p {...reveal} className="mx-auto mt-5 max-w-lg text-mist">
         Each day the number and a fingerprint of the full data are signed on-chain, so anyone can check they weren&apos;t changed later.
       </motion.p>
-      <div className="mt-16">
-        <p className="font-serif text-6xl text-cream sm:text-7xl">{index}</p>
-        <p className="mt-2 text-sm text-mist">
-          Ghost Index · {day} · Solana {network}
-        </p>
-        <div className="mt-8">
+      <div className="mt-14">
+        <Seal text={`Ghost Index · ${day} · Solana ${network} · signed daily · method v2 · `}>
+          <p className="font-display text-6xl font-medium tracking-[-0.04em] text-cream sm:text-7xl">{index}</p>
+          <p className="mt-2 text-sm text-mist">{day}</p>
+        </Seal>
+        <div className="mt-10">
           <Fingerprint value={sha} />
         </div>
         <a href={href} target="_blank" rel="noreferrer" className="group mt-8 inline-block text-sm font-medium text-ghost">
@@ -187,12 +233,45 @@ export function Proof({ day, index, sha, href, network }: { day: string; index: 
 
 export function FinalCta() {
   return (
-    <section className="relative overflow-hidden px-6 pb-16 pt-32 text-center">
-      <div className="pointer-events-none absolute left-1/2 top-1/3 h-80 w-[42rem] max-w-full -translate-x-1/2 rounded-full bg-real/10 blur-3xl" />
-      <motion.h2 {...reveal} className="relative mx-auto max-w-4xl font-serif text-5xl leading-[1.02] text-cream sm:text-7xl">
+    <section className="relative overflow-hidden px-6 pb-16 pt-44 text-center">
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 flex justify-center">
+        <div className="absolute top-0 h-24 w-px bg-gradient-to-b from-transparent to-white/25" />
+        <motion.div
+          className="absolute top-24 h-3 w-16 rounded-b-full bg-[#ffe2b8] shadow-[0_0_48px_14px_rgba(255,201,135,0.5)]"
+          initial={{ opacity: 0.1 }}
+          whileInView={{ opacity: [0.1, 1, 0.25, 1] }}
+          viewport={{ once: true, margin: "-120px" }}
+          transition={{ duration: 1.3, times: [0, 0.3, 0.5, 1] }}
+        />
+        <motion.div
+          className="absolute top-[6.6rem] h-[46rem] w-[68rem] max-w-[170vw] bg-gradient-to-b from-[rgba(255,201,135,0.17)] via-[rgba(255,201,135,0.05)] to-transparent blur-[2px] [clip-path:polygon(46.5%_0,53.5%_0,100%_100%,0_100%)]"
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: [0, 1, 0.3, 1] }}
+          viewport={{ once: true, margin: "-120px" }}
+          transition={{ duration: 1.3, times: [0, 0.3, 0.5, 1] }}
+        />
+      </div>
+      <motion.svg
+        viewBox="0 0 60 72"
+        aria-hidden
+        className="relative mx-auto mb-12 h-16 w-14 drop-shadow-[0_0_24px_rgba(201,191,255,0.55)]"
+        animate={{ y: [0, -10, 0], rotate: [-2, 2, -2] }}
+        transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+      >
+        <defs>
+          <linearGradient id="cta-ghost" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#fff3df" />
+            <stop offset="1" stopColor="#cfc5ff" />
+          </linearGradient>
+        </defs>
+        <path d="M30 2C14 2 4 14 4 30v36q4.3-8 8.7 0t8.6 0t8.7 0t8.7 0t8.6 0t8.7 0V30C56 14 46 2 30 2Z" fill="url(#cta-ghost)" />
+        <ellipse cx="22" cy="29" rx="3" ry="4.5" fill="#0e0b1a" />
+        <ellipse cx="38" cy="29" rx="3" ry="4.5" fill="#0e0b1a" />
+      </motion.svg>
+      <motion.h2 {...reveal} className="relative mx-auto max-w-4xl font-display font-medium tracking-[-0.04em] text-5xl leading-[1.02] text-cream sm:text-7xl">
         Volume is the first number everyone looks at.
         <br />
-        <span className="italic text-real">Check it before you trust it.</span>
+        <span className="font-serif font-normal italic tracking-normal text-[1.08em] text-real">Check it before you trust it.</span>
       </motion.h2>
       <motion.div {...reveal} className="relative mt-12 flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
         <Link

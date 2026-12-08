@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { motion, useMotionValueEvent, useScroll, useTransform, type MotionValue } from "motion/react";
+import { ghostPath } from "./ghostShape";
 import { money } from "./money";
 
 export interface SkyBar {
@@ -24,26 +25,6 @@ const rand = (i: number) => {
   return x - Math.floor(x);
 };
 
-// A column that becomes a ghost: the top rounds into a head and the bottom edge turns scalloped.
-function ghostPath(ctx: CanvasRenderingContext2D, x: number, top: number, w: number, h: number, k: number) {
-  const r = Math.min(w / 2, h / 2) * k;
-  const bottom = top + h;
-  ctx.beginPath();
-  ctx.moveTo(x, bottom);
-  ctx.lineTo(x, top + r);
-  if (r > 0.5) ctx.arc(x + w / 2, top + r, w / 2, Math.PI, 0);
-  else ctx.lineTo(x + w, top);
-  ctx.lineTo(x + w, bottom);
-  const waves = 3;
-  const amp = Math.min(h * 0.18, w * 0.28) * k;
-  for (let j = waves; j > 0; j--) {
-    const x0 = x + (w * j) / waves;
-    const x1 = x + (w * (j - 1)) / waves;
-    ctx.quadraticCurveTo((x0 + x1) / 2, bottom - amp * 2, x1, bottom);
-  }
-  ctx.closePath();
-}
-
 function draw(canvas: HTMLCanvasElement, bars: SkyBar[], p: number, t: number) {
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   const W = canvas.clientWidth;
@@ -61,8 +42,17 @@ function draw(canvas: HTMLCanvasElement, bars: SkyBar[], p: number, t: number) {
   const gap = W / n > 8 ? 3 : 1;
   const w = W / n - gap;
 
+  const named = ease((p - 0.68) / 0.1);
   ctx.fillStyle = rgba([169, 163, 191], 0.18);
   ctx.fillRect(0, base + 1, W, 1);
+  // A warm glow along the floor once only real volume is left on it.
+  if (named > 0) {
+    const g = ctx.createLinearGradient(0, base, 0, base + H * 0.07);
+    g.addColorStop(0, rgba(REAL, 0.07 * named));
+    g.addColorStop(1, rgba(REAL, 0));
+    ctx.fillStyle = g;
+    ctx.fillRect(0, base + 2, W, H * 0.07);
+  }
 
   bars.forEach((b, i) => {
     const x = i * (w + gap) + gap / 2;
@@ -73,9 +63,21 @@ function draw(canvas: HTMLCanvasElement, bars: SkyBar[], p: number, t: number) {
     const real = full * (1 - b.share);
     const ghost = full - real;
 
+    // After the ghosts leave, the outline of what each pool claimed stays behind.
+    if (named > 0 && full > 2) {
+      ctx.strokeStyle = rgba(GHOST, 0.22 * named);
+      ctx.lineWidth = 1;
+      ctx.setLineDash([3, 4]);
+      ctx.strokeRect(x + 0.5, base - full + 0.5, w - 1, full - real);
+      ctx.setLineDash([]);
+    }
     if (real > 0.3) {
+      ctx.save();
+      ctx.shadowColor = rgba(REAL, 0.7);
+      ctx.shadowBlur = 24 * named;
       ctx.fillStyle = rgba(mix(CREAM, REAL, lift), 0.95);
       ctx.fillRect(x, base - real, w, real);
+      ctx.restore();
     }
     if (ghost < 0.3) return;
 
@@ -111,20 +113,43 @@ function draw(canvas: HTMLCanvasElement, bars: SkyBar[], p: number, t: number) {
     ctx.restore();
   });
 
-  // Once the ghosts have gone, name the pools that still have real volume standing.
-  const named = ease((p - 0.7) / 0.08);
+  // Name the pools that still have real volume standing, biggest first, each with a leader line.
   if (named > 0) {
-    ctx.font = `500 12px ${getComputedStyle(document.body).fontFamily}`;
+    const css = getComputedStyle(document.documentElement);
+    const display = css.getPropertyValue("--font-display-face") || "sans-serif";
+    const body = getComputedStyle(document.body).fontFamily;
+    const big = W < 640 ? 18 : 26;
+    const small = W < 640 ? 11 : 14;
+    const standing = bars
+      .map((b, i) => ({ b, i, realUsd: b.volume * (1 - b.share) }))
+      .filter((r) => r.b.name && (r.b.volume / max) * chartH * (1 - r.b.share) > 3)
+      .sort((a, b) => b.realUsd - a.realUsd)
+      .slice(0, W < 640 ? 3 : 5);
     ctx.textAlign = "center";
-    bars.forEach((b, i) => {
-      const real = (b.volume / max) * chartH * (1 - b.share);
-      if (real < 10 || !b.name) return;
-      const half = Math.max(ctx.measureText(b.name).width, ctx.measureText("100% real").width) / 2 + 2;
-      const cx = Math.min(W - half, Math.max(half, i * (w + gap) + gap / 2 + w / 2));
-      ctx.fillStyle = rgba(REAL, 0.95 * named);
-      ctx.fillText(`${Math.round((1 - b.share) * 100)}% real`, cx, base - real - 24);
-      ctx.fillStyle = rgba([169, 163, 191], 0.9 * named);
-      ctx.fillText(b.name, cx, base - real - 9);
+    standing.forEach(({ b, i, realUsd }, k) => {
+      const full = (b.volume / max) * chartH;
+      const real = full * (1 - b.share);
+      const bx = i * (w + gap) + gap / 2 + w / 2;
+      const label = `${b.name} · ${Math.round((1 - b.share) * 100)}% real`;
+      ctx.font = `500 ${small}px ${body}`;
+      const labelW = ctx.measureText(label).width;
+      ctx.font = `500 ${big}px ${display}`;
+      const half = Math.max(ctx.measureText(money(realUsd)).width, labelW) / 2 + 6;
+      const cx = Math.min(W - half, Math.max(half, bx));
+      const ly = base - full - 30 - (k % 2) * (big + small + 14);
+      const a = named * (1 - k * 0.08);
+      ctx.strokeStyle = rgba(REAL, 0.45 * a);
+      ctx.setLineDash([2, 3]);
+      ctx.beginPath();
+      ctx.moveTo(bx, base - real - 4);
+      ctx.lineTo(bx, ly + 8);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = rgba(REAL, a);
+      ctx.fillText(money(realUsd), cx, ly - small - 6);
+      ctx.font = `500 ${small}px ${body}`;
+      ctx.fillStyle = rgba([244, 239, 230], 0.85 * a);
+      ctx.fillText(label, cx, ly);
     });
   }
 }
@@ -188,23 +213,23 @@ export function Skyline({ bars, total, real }: { bars: SkyBar[]; total: number; 
         />
         <div className="pointer-events-none absolute -left-40 -top-40 h-[70svh] w-[70vw] bg-[radial-gradient(closest-side,rgba(14,11,26,0.85),transparent)]" />
         <div className="relative mx-auto max-w-7xl px-6 pt-[12svh] sm:px-10">
-          <motion.p style={{ color: numberColor, opacity: numberOpacity }} className="font-serif text-[4.5rem] leading-none tracking-tight tabular-nums sm:text-[8rem]">
+          <motion.p style={{ color: numberColor, opacity: numberOpacity }} className="font-display font-medium tracking-[-0.05em] text-[4.5rem] leading-none tabular-nums sm:text-[8rem]">
             {shownText}
           </motion.p>
-          <div className="relative mt-6 h-40 max-w-xl">
+          <div className="relative mt-6 h-40 max-w-2xl">
             <Caption p={p} range={[0.02, 0.08, 0.22, 0.28]}>
-              <p className="font-serif text-3xl leading-tight text-cream sm:text-5xl">Every bar is a pool.</p>
+              <p className="font-display font-medium tracking-[-0.04em] text-3xl leading-tight text-cream sm:text-5xl">Every bar is a pool.</p>
               <p className="mt-3 text-base text-mist sm:text-lg">Its height is the volume it reported today.</p>
             </Caption>
             <Caption p={p} range={[0.3, 0.36, 0.56, 0.62]}>
-              <p className="font-serif text-3xl leading-tight text-cream sm:text-5xl">
-                Now take out the trades that <span className="italic text-ghost">went in a circle.</span>
+              <p className="font-display font-medium tracking-[-0.04em] text-3xl leading-tight text-cream sm:text-5xl">
+                Now take out the trades that <span className="font-serif font-normal italic tracking-normal text-[1.08em] text-ghost">went in a circle.</span>
               </p>
               <p className="mt-3 text-base text-mist sm:text-lg">A wallet buys, sells it back, and ends where it started.</p>
             </Caption>
             <Caption p={p} range={[0.64, 0.7, 0.995, 1]}>
-              <p className="font-serif text-3xl leading-tight text-cream sm:text-5xl">
-                What stays on the ground <span className="italic text-real">is real.</span>
+              <p className="font-display font-medium tracking-[-0.04em] text-3xl leading-tight text-cream sm:text-5xl">
+                What stays on the ground <span className="font-serif font-normal italic tracking-normal text-[1.08em] text-real">is real.</span>
               </p>
               <p className="mt-3 text-base text-mist sm:text-lg">{money(real)} out of {money(total)}.</p>
             </Caption>

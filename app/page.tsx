@@ -1,3 +1,4 @@
+import { Ambient } from "@/components/landing/Ambient";
 import { Hero } from "@/components/landing/Hero";
 import { Skyline } from "@/components/landing/Skyline";
 import { SmoothScroll } from "@/components/landing/SmoothScroll";
@@ -26,28 +27,30 @@ export default function Landing() {
   return (
     <div className="grain overflow-x-clip">
       <SmoothScroll />
-      <Hero volume={index.volumeUsd} ghostVolume={ghostVolume} pools={index.poolsScored} />
+      <Hero volume={index.volumeUsd} ghostVolume={ghostVolume} pools={index.poolsScored} tape={[...rowA, ...rowB]} />
       <Skyline bars={scored.map((p) => ({ name: p.name, volume: p.volume24hUsd, share: p.circularShare }))} total={index.volumeUsd} real={index.volumeUsd - ghostVolume} />
-      <Ticker rows={[rowA, rowB]} />
-      <Compare
-        top={index.ghostIndex}
-        established={established && established.index.poolsScored > 0 ? established.index.ghostIndex : null}
-        topPools={index.poolsScored}
-        estPools={established?.index.poolsScored ?? 0}
-      />
-      {lookalike?.lookalikeOf && (
-        <Lookalike symbol={lookalike.name.split(" / ")[0]} target={lookalike.lookalikeOf} volume={usd(lookalike.volume24hUsd)} href={`/pool/${lookalike.address}`} />
-      )}
-      {latestRecord && (
-        <Proof
-          day={index.day}
-          index={pct(index.ghostIndex, 1)}
-          sha={latestRecord.snapshotSha256}
-          href={explorerTx(latestRecord.signature, latestRecord.network)}
-          network={latestRecord.network}
+      <Ambient>
+        <Ticker rows={[rowB, rowA]} />
+        <Compare
+          top={index.ghostIndex}
+          established={established && established.index.poolsScored > 0 ? established.index.ghostIndex : null}
+          topPools={index.poolsScored}
+          estPools={established?.index.poolsScored ?? 0}
         />
-      )}
-      <FinalCta />
+        {lookalike?.lookalikeOf && (
+          <Lookalike symbol={lookalike.name.split(" / ")[0]} target={lookalike.lookalikeOf} volume={usd(lookalike.volume24hUsd)} href={`/pool/${lookalike.address}`} />
+        )}
+        {latestRecord && (
+          <Proof
+            day={index.day}
+            index={pct(index.ghostIndex, 1)}
+            sha={latestRecord.snapshotSha256}
+            href={explorerTx(latestRecord.signature, latestRecord.network)}
+            network={latestRecord.network}
+          />
+        )}
+        <FinalCta />
+      </Ambient>
     </div>
   );
 }

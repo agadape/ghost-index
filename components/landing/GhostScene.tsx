@@ -85,6 +85,46 @@ const DUST_POSITIONS = (() => {
   return p;
 })();
 
+// Smaller ghosts far back in the dark, only half visible, so the room feels occupied.
+const FAR: [number, number, number, number][] = [
+  [1.9, 2.3, -2.4, 0.28],
+  [3.3, 0.7, -1.6, 0.34],
+  [-3.6, 2.6, -2.8, 0.24],
+  [3.0, -0.6, -2.2, 0.26],
+  [-4.6, 1.0, -1.8, 0.3],
+  [-0.9, 3.0, -3.4, 0.2],
+];
+
+function FarGhosts({ geo }: { geo: THREE.BufferGeometry }) {
+  const meshes = useRef<THREE.Mesh[]>([]);
+  useFrame(({ clock }) => {
+    const t = clock.elapsedTime;
+    meshes.current.forEach((m, i) => {
+      const [x, y] = FAR[i];
+      m.position.x = x + Math.sin(t * 0.22 + i * 2.1) * 0.35;
+      m.position.y = y + Math.sin(t * 0.7 + i) * 0.16;
+      m.rotation.y = Math.sin(t * 0.3 + i) * 0.5;
+    });
+  });
+  return (
+    <>
+      {FAR.map(([x, y, z, s], i) => (
+        <mesh
+          key={i}
+          ref={(m) => {
+            if (m) meshes.current[i] = m;
+          }}
+          geometry={geo}
+          position={[x, y, z]}
+          scale={s}
+        >
+          <meshBasicMaterial color="#c9bfff" transparent opacity={0.1} depthWrite={false} fog={false} />
+        </mesh>
+      ))}
+    </>
+  );
+}
+
 function Scene({ leave }: { leave?: MotionValue<number> }) {
   const ghost = useRef<THREE.Group>(null);
   const spot = useRef<THREE.SpotLight>(null);
@@ -116,7 +156,7 @@ function Scene({ leave }: { leave?: MotionValue<number> }) {
     const level = lampLevel(t) * (1 - p * 0.55);
     if (spot.current) spot.current.intensity = 70 * level;
     if (rim.current) rim.current.intensity = 9 * level;
-    if (fill.current) fill.current.intensity = 1.1 * level;
+    if (fill.current) fill.current.intensity = 2 * level;
     if (bulb.current) bulb.current.color.setScalar(0.25 + 0.75 * level);
     if (floorGlow.current) floorGlow.current.opacity = 0.28 * level;
     if (beam.current) {
@@ -161,7 +201,7 @@ function Scene({ leave }: { leave?: MotionValue<number> }) {
         shadow-radius={6}
       />
       {/* Soft warm fill from the viewer's side, as if the lamp light bounced off the floor. */}
-      <directionalLight ref={fill} position={[-1.5, 0.2, 6]} color="#ffcf94" intensity={0} />
+      <directionalLight ref={fill} position={[-1, 1.2, 6]} color="#ffcf94" intensity={0} />
       <pointLight ref={rim} position={[0, 0.9, -1.7]} color="#8b7cf6" distance={4.5} />
 
       <mesh position={[0, 4.6, 0.2]}>
@@ -191,6 +231,8 @@ function Scene({ leave }: { leave?: MotionValue<number> }) {
           side={THREE.DoubleSide}
         />
       </mesh>
+
+      <FarGhosts geo={geo} />
 
       <group ref={ghost}>
         <mesh geometry={geo} castShadow>
@@ -228,7 +270,7 @@ function FitCamera() {
   const size = useThree((s) => s.size);
   const narrow = size.width / size.height < 1;
   return narrow ? (
-    <PerspectiveCamera makeDefault fov={42} position={[0, -0.3, 9.6]} rotation={[-0.03, 0, 0]} />
+    <PerspectiveCamera makeDefault fov={42} position={[0, -1, 10.5]} rotation={[-0.03, 0, 0]} />
   ) : (
     <PerspectiveCamera makeDefault fov={32} position={[-2.1, 0.6, 9.2]} rotation={[-0.03, 0, 0]} />
   );

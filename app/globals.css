@@ -24,7 +24,7 @@
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-serif: var(--font-serif-face);
-  --font-display: var(--font-serif-face);
+  --font-display: var(--font-display-face);
 }
 
 @keyframes marquee {
@@ -44,7 +44,11 @@
   .marquee, .marquee-reverse, .breathe { animation: none; }
 }
 
-html { background: var(--ink); }
+html {
+  background: var(--ink);
+  scrollbar-width: none;
+}
+html::-webkit-scrollbar { display: none; }
 body {
   background: var(--ink);
   color: var(--cream);

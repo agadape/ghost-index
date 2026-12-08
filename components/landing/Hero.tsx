@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { animate, motion, useScroll, useTransform } from "motion/react";
 import { money } from "./money";
+import type { TickerItem } from "./Ticker";
 
 const GhostScene = dynamic(() => import("./GhostScene"), { ssr: false });
 
@@ -25,7 +26,7 @@ function Count({ to, delay }: { to: number; delay: number }) {
   return <>{money(v)}</>;
 }
 
-export function Hero({ volume, ghostVolume, pools }: { volume: number; ghostVolume: number; pools: number }) {
+export function Hero({ volume, ghostVolume, pools, tape }: { volume: number; ghostVolume: number; pools: number; tape: TickerItem[] }) {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress: leave } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const textOpacity = useTransform(leave, [0, 0.55], [1, 0]);
@@ -38,12 +39,12 @@ export function Hero({ volume, ghostVolume, pools }: { volume: number; ghostVolu
       </motion.div>
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-ink" />
 
-      <motion.div style={{ opacity: textOpacity, y: textY }} className="absolute inset-x-0 bottom-0 z-10 mx-auto max-w-7xl px-6 pb-14 sm:px-10 sm:pb-20">
-        <h1 className="max-w-[16ch] font-serif text-[2.9rem] leading-[0.98] tracking-[-0.01em] text-cream sm:text-[clamp(3.4rem,6.2vw,6.4rem)] lg:max-w-[52vw]">
+      <motion.div style={{ opacity: textOpacity, y: textY }} className="absolute inset-x-0 bottom-0 z-10 mx-auto max-w-7xl px-6 pb-24 sm:px-10 sm:pb-28">
+        <h1 className="max-w-[16ch] font-display font-medium tracking-[-0.045em] text-[2.6rem] leading-[1] text-cream sm:text-[clamp(3rem,5.2vw,5.6rem)] lg:max-w-[52vw]">
           <motion.span {...rise(1.3)} className="block">
             <Count to={volume} delay={1.3} /> traded today.
           </motion.span>
-          <motion.span {...rise(1.6)} className="block italic text-ghost">
+          <motion.span {...rise(1.6)} className="block font-serif font-normal italic tracking-[-0.01em] text-[1.08em] text-ghost">
             <span className="breathe inline-block">
               <Count to={ghostVolume} delay={1.6} /> of it was ghosts.
             </span>
@@ -65,14 +66,22 @@ export function Hero({ volume, ghostVolume, pools }: { volume: number; ghostVolu
         </motion.div>
       </motion.div>
 
+      {/* Today's pools run along the bottom edge like a news tape. */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 3, duration: 1 }}
-        className="absolute bottom-8 right-8 hidden h-14 w-px overflow-hidden bg-white/10 sm:block"
-        aria-hidden
+        transition={{ delay: 2.8, duration: 1.2 }}
+        className="absolute inset-x-0 bottom-0 z-10 overflow-hidden border-t border-white/[0.06] bg-ink/40 py-3.5 backdrop-blur-sm [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]"
       >
-        <motion.span className="absolute inset-x-0 top-0 h-1/2 bg-ghost" animate={{ y: ["-100%", "200%"] }} transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }} />
+        <div className="marquee flex w-max gap-10">
+          {[...tape, ...tape].map((p, i) => (
+            <Link key={`${p.address}-${i}`} href={`/pool/${p.address}`} className="group flex items-center gap-2.5 whitespace-nowrap text-sm">
+              <span className={`h-1.5 w-1.5 rounded-full ${p.ghost ? "bg-ghost shadow-[0_0_8px_rgba(201,191,255,0.9)]" : "bg-real"}`} />
+              <span className="font-medium text-cream/85 transition group-hover:text-cream">{p.name}</span>
+              <span className={p.ghost ? "text-ghost/70" : "text-real"}>{p.real} real</span>
+            </Link>
+          ))}
+        </div>
       </motion.div>
     </section>
   );
