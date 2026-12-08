@@ -41,8 +41,10 @@ A daily run uses about 570 calls. Raw trades are never stored or published; only
 ## How Solana is used
 
 - The whole index is built from Solana onchain activity: DEX pools, trades and wallets.
-- Wallets and fleets link to their Solana accounts.
-- Recording each day's index and snapshot hash onchain through the Solana Attestation Service is in progress.
+- Every daily snapshot is recorded on Solana (devnet) through the [Solana Attestation Service](https://solana.com/docs/tools/attestations) (`scripts/attest.ts`). Each record holds the day, the index in basis points, the pool count, the volume, the circular pool count, the method version and the SHA-256 of the snapshot file in `daily/`. Past numbers therefore cannot be revised without it showing.
+- The Today page reads that day's attestation straight from Solana in your browser and checks it against the numbers on the page.
+- Attester `8uUDcCBN4ttfde7CLRvfS9LQRafg8mUPk65xVwQJcXoS`, credential `3mZNgv9mb9r6WvBEdcZqVPPc812LVdiAvi3Hdp71ayeg`, schema `GhostIndexDaily` v1 `9LRdzFR6Z1kJig5g3ydFseRbFyVYWn51MYcPcXsQghPu`. All records are listed in [daily/attestations.json](daily/attestations.json).
+- To check a snapshot yourself, hash the file (`sha256sum daily/<day>.json`) and compare it with `snapshot_sha256` in that day's attestation.
 
 ## Run it
 

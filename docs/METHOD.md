@@ -52,7 +52,7 @@ Jupiter's Organic Score for the same tokens is shown next to each pool. We do no
 
 ## Onchain record
 
-- Each day's index, the method version and a SHA-256 hash of that day's snapshot are recorded on Solana through the Solana Attestation Service.
+- Each day's index, the method version and a SHA-256 hash of that day's snapshot file are recorded on Solana devnet through the Solana Attestation Service.
 - Only derived numbers and the hash go onchain, not raw CoinGecko data. Past numbers therefore cannot be revised without it showing.
 - There is one attester. The code is open, so anyone can rerun the method and compare.
 

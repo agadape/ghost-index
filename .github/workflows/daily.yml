@@ -34,7 +34,7 @@ jobs:
         run: npx tsx scripts/attest.ts
         env:
           ATTESTER_KEYPAIR: ${{ secrets.ATTESTER_KEYPAIR }}
-          SOLANA_NETWORK: mainnet
+          SOLANA_NETWORK: devnet
       - name: Commit snapshot
         run: |
           git config user.name "ghost-index-bot"

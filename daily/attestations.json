@@ -1,1 +1,14 @@
-[]
+[
+ {
+  "day": "2026-12-08",
+  "network": "devnet",
+  "attestation": "6LnCGqsH1jmvYmVwWwSeaqjyScJ1bksUejkbakXrpWKU",
+  "credential": "3mZNgv9mb9r6WvBEdcZqVPPc812LVdiAvi3Hdp71ayeg",
+  "schema": "9LRdzFR6Z1kJig5g3ydFseRbFyVYWn51MYcPcXsQghPu",
+  "signature": "2ymaH7BXPhn3yag3HEUKPKnkYvcv1xEy4N1ECwAFfPCfMf6UveRnYZj95QCLY2yaRQSfTjtsUd6P7EgQegWhmDMH",
+  "snapshotFile": "2026-12-08.json",
+  "snapshotSha256": "dabf6b14d42262c9e051c0e18eacbb7eae6d5766f55aefc397cd3c4ededf5e9f",
+  "ghostIndexBps": 9791,
+  "recordedAt": "2026-12-08T11:33:54.801Z"
+ }
+]
