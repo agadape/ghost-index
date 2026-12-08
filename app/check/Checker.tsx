@@ -21,19 +21,18 @@ const PLAIN: Record<string, string> = {
   insufficient_data: "Too few trades in the last 24 hours to say anything.",
 };
 
-export function Checker() {
+export function Checker({ examples = [] }: { examples?: { name: string; address: string }[] }) {
   const [address, setAddress] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<Result | null>(null);
 
-  async function check(e: React.FormEvent) {
-    e.preventDefault();
+  async function run(target: string) {
     setBusy(true);
     setError(null);
     setResult(null);
     try {
-      const res = await fetch(`/api/check?address=${encodeURIComponent(address.trim())}`);
+      const res = await fetch(`/api/check?address=${encodeURIComponent(target.trim())}`);
       const body = await res.json();
       if (!res.ok) setError(body.error ?? "Something went wrong.");
       else setResult(body);
@@ -44,8 +43,32 @@ export function Checker() {
     }
   }
 
+  function check(e: React.FormEvent) {
+    e.preventDefault();
+    run(address);
+  }
+
   return (
     <div className="space-y-6">
+      {examples.length > 0 && (
+        <div className="flex flex-wrap items-center gap-2 text-sm text-zinc-400">
+          <span>Try one from today:</span>
+          {examples.map((ex) => (
+            <button
+              key={ex.address}
+              type="button"
+              disabled={busy}
+              onClick={() => {
+                setAddress(ex.address);
+                run(ex.address);
+              }}
+              className="rounded-full bg-white/5 px-3 py-1 text-zinc-200 ring-1 ring-white/15 hover:bg-white/10 disabled:opacity-40"
+            >
+              {ex.name}
+            </button>
+          ))}
+        </div>
+      )}
       <form onSubmit={check} className="flex flex-col gap-2 sm:flex-row">
         <input
           value={address}

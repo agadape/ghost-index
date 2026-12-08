@@ -2,8 +2,14 @@ import Link from "next/link";
 import { OnchainRecord } from "@/components/OnchainRecord";
 import { PoolTable } from "@/components/PoolTable";
 import { ShareOnX } from "@/components/ShareOnX";
+import { crossCheck, JUP_HIGH, JUP_LOW } from "@/lib/crosscheck";
 import { latestRecord, snapshot } from "@/lib/data";
 import { pct, usd } from "@/lib/format";
+import { readHistory } from "@/lib/history";
+import { TrendChart } from "@/components/TrendChart";
+
+// The committed daily snapshots do not change between requests, so they are read once.
+const history = readHistory();
 
 export default function Today() {
   const { index, pools, fleets, generatedAt, established } = snapshot;
@@ -13,6 +19,7 @@ export default function Today() {
   const thin = byVolume(pools.filter((p) => p.label === "insufficient_data"));
   const est = established ? byVolume(established.pools.filter((p) => p.label !== "insufficient_data")) : [];
   const biggestFleet = fleets[0];
+  const xc = crossCheck([...pools, ...(established?.pools ?? [])].filter((p, i, all) => all.findIndex((q) => q.address === p.address) === i));
 
   return (
     <div className="space-y-10">
@@ -75,6 +82,16 @@ export default function Today() {
       )}
 
       <section className="space-y-3">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="text-lg font-semibold text-zinc-100">By day</h2>
+          <p className="text-xs text-zinc-400">
+            <span className="text-rose-300">●</span> top-volume pools <span className="ml-3 text-emerald-300">●</span> established pools
+          </p>
+        </div>
+        <TrendChart points={history} />
+      </section>
+
+      <section className="space-y-3">
         <div className="flex items-baseline justify-between gap-4">
           <h2 className="text-lg font-semibold text-zinc-100">Top-volume pools</h2>
           <Link href="/check" className="text-sm text-zinc-400 underline hover:text-zinc-100">
@@ -105,6 +122,30 @@ export default function Today() {
           <PoolTable pools={est} at={at} />
         </section>
       )}
+
+      <section className="space-y-3">
+        <h2 className="text-lg font-semibold text-zinc-100">Cross-check with Jupiter</h2>
+        <p className="max-w-3xl text-sm text-zinc-300">
+          Jupiter&apos;s Organic Score rates the same tokens with its own method, which is not public. Of {xc.circularWithScore} pools we label
+          Circular, <b className="text-zinc-100">{xc.circularJupLow}</b> also get a Jupiter score under {JUP_LOW}. Of {xc.organicWithScore} pools we
+          label Organic, <b className="text-zinc-100">{xc.organicJupHigh}</b> get {JUP_HIGH} or more. Where the two disagree, the evidence is one
+          click away:
+        </p>
+        {xc.disagreements.length > 0 ? (
+          <ul className="space-y-1 text-sm text-zinc-300">
+            {xc.disagreements.slice(0, 6).map(({ pool, reason }) => (
+              <li key={pool.address}>
+                <Link href={`/pool/${pool.address}`} className="text-zinc-100 underline">
+                  {pool.name}
+                </Link>{" "}
+                ({pool.dex}): {reason}.
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="text-sm text-zinc-400">No disagreements today.</p>
+        )}
+      </section>
 
       <p className="text-xs text-zinc-500">
         Snapshot taken {new Date(generatedAt).toUTCString()}. Labels describe trading patterns only, not who is behind a wallet.{" "}
