@@ -16,6 +16,8 @@ jobs:
   snapshot:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      HAS_ATTESTER: ${{ secrets.ATTESTER_KEYPAIR != '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -26,6 +28,13 @@ jobs:
       - run: npx tsx scripts/daily.ts
         env:
           COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
+      - name: Record on Solana
+        if: env.HAS_ATTESTER == 'true'
+        continue-on-error: true
+        run: npx tsx scripts/attest.ts
+        env:
+          ATTESTER_KEYPAIR: ${{ secrets.ATTESTER_KEYPAIR }}
+          SOLANA_NETWORK: mainnet
       - name: Commit snapshot
         run: |
           git config user.name "ghost-index-bot"

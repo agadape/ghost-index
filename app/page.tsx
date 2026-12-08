@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { LabelChip } from "@/components/LabelChip";
-import { snapshot } from "@/lib/data";
+import { OnchainRecord } from "@/components/OnchainRecord";
+import { latestRecord, snapshot } from "@/lib/data";
 import { age, pct, usd } from "@/lib/format";
 
 export default function Today() {
@@ -41,6 +42,7 @@ export default function Today() {
             </span>
           )}
         </div>
+        <OnchainRecord record={latestRecord} ghostIndexBps={Math.round(index.ghostIndex * 10_000)} />
       </section>
 
       <section className="space-y-3">
