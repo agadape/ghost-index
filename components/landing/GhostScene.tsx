@@ -3,8 +3,10 @@
 import { useMemo, useRef } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { PerspectiveCamera } from "@react-three/drei";
+import { Bloom, EffectComposer, Vignette } from "@react-three/postprocessing";
 import type { MotionValue } from "motion/react";
 import * as THREE from "three";
+import { INTRO } from "./intro";
 
 // The lamp switches on in the first ~1.4 s with a short flicker, then stays steady.
 function lampLevel(t: number) {
@@ -14,6 +16,22 @@ function lampLevel(t: number) {
   if (t < 0.8) return 1;
   if (t < 0.9) return 0.45;
   return Math.min(1, 0.6 + (t - 0.9) * 0.8);
+}
+
+// The sheet's hem ripples like cloth; the time uniform is shared with the material's shader.
+const CLOTH = { uTime: { value: 0 } };
+function clothShader(shader: THREE.WebGLProgramParametersWithUniforms) {
+  shader.uniforms.uTime = CLOTH.uTime;
+  shader.vertexShader = shader.vertexShader.replace("#include <common>", `#include <common>
+uniform float uTime;`).replace(
+    "#include <begin_vertex>",
+    `#include <begin_vertex>
+    float k = clamp((0.25 - position.y) / 1.1, 0.0, 1.0);
+    float ang = atan(position.z, position.x);
+    float wave = sin(ang * 5.0 + uTime * 2.1) * 0.55 + sin(ang * 3.0 - uTime * 1.3) * 0.45;
+    transformed.xz += normalize(position.xz + 0.0001) * wave * 0.075 * k * k;
+    transformed.y += sin(ang * 4.0 + uTime * 1.7) * 0.045 * k * k;`,
+  );
 }
 
 // A smooth ghost: a lathe profile (dome head, straight body) with a scalloped hem.
@@ -153,11 +171,12 @@ function Scene({ leave }: { leave?: MotionValue<number> }) {
     const t = state.clock.elapsedTime;
     // As the hero scrolls away the ghost drifts up out of the light and the lamp dims.
     const p = leave?.get() ?? 0;
-    const level = lampLevel(t) * (1 - p * 0.55);
+    const level = lampLevel(t - INTRO) * (1 - p * 0.55);
+    CLOTH.uTime.value = t;
     if (spot.current) spot.current.intensity = 70 * level;
     if (rim.current) rim.current.intensity = 9 * level;
-    if (fill.current) fill.current.intensity = 2 * level;
-    if (bulb.current) bulb.current.color.setScalar(0.25 + 0.75 * level);
+    if (fill.current) fill.current.intensity = 1.3 * level;
+    if (bulb.current) bulb.current.color.setRGB(0.2 + 3.2 * level, 0.18 + 2.7 * level, 0.15 + 2.1 * level);
     if (floorGlow.current) floorGlow.current.opacity = 0.28 * level;
     if (beam.current) {
       beam.current.uniforms.uLevel.value = level;
@@ -183,7 +202,13 @@ function Scene({ leave }: { leave?: MotionValue<number> }) {
 
   return (
     <>
+      <color attach="background" args={["#0e0b1a"]} />
       <fog attach="fog" args={["#0e0b1a", 6, 13]} />
+      {/* A faint violet haze behind everything, so the room has depth instead of flat black. */}
+      <mesh position={[0, 1, -4]} scale={[16, 11, 1]}>
+        <planeGeometry />
+        <meshBasicMaterial map={dot} color="#3b2f7a" transparent opacity={0.55} depthWrite={false} fog={false} />
+      </mesh>
       <ambientLight intensity={0.1} color="#8b7cf6" />
       <primitive object={target} position={[0, -0.6, 0]} />
       <spotLight
@@ -215,7 +240,7 @@ function Scene({ leave }: { leave?: MotionValue<number> }) {
       </mesh>
       <mesh position={[0, 2.655, 0.2]} rotation={[Math.PI / 2, 0, 0]}>
         <circleGeometry args={[0.44, 48]} />
-        <meshBasicMaterial ref={bulb} color="#ffe2b8" />
+        <meshBasicMaterial ref={bulb} color="#ffe2b8" toneMapped={false} />
       </mesh>
 
       <mesh position={[0, 0.25, 0.2]}>
@@ -236,7 +261,7 @@ function Scene({ leave }: { leave?: MotionValue<number> }) {
 
       <group ref={ghost}>
         <mesh geometry={geo} castShadow>
-          <meshPhysicalMaterial color="#f1edff" roughness={0.45} sheen={1} sheenColor="#c9bfff" sheenRoughness={0.45} clearcoat={0.3} clearcoatRoughness={0.4} emissive="#8b7cf6" emissiveIntensity={0.07} />
+          <meshPhysicalMaterial onBeforeCompile={clothShader} color="#f1edff" roughness={0.45} sheen={1} sheenColor="#c9bfff" sheenRoughness={0.45} clearcoat={0.3} clearcoatRoughness={0.4} emissive="#8b7cf6" emissiveIntensity={0.07} />
         </mesh>
         {[-0.27, 0.27].map((x) => (
           <mesh key={x} position={[x, 0.78, 0.77]} rotation={[-0.15, x * 0.9, 0]} scale={[0.1, 0.15, 0.06]}>
@@ -248,7 +273,7 @@ function Scene({ leave }: { leave?: MotionValue<number> }) {
 
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -1.1, 0]} receiveShadow>
         <planeGeometry args={[14, 14]} />
-        <meshStandardMaterial color="#0e0b1a" roughness={0.95} />
+        <shadowMaterial opacity={0.55} color="#05030c" />
       </mesh>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -1.095, 0.2]}>
         <planeGeometry args={[4.4, 4.4]} />
@@ -281,6 +306,10 @@ export default function GhostScene({ leave }: { leave?: MotionValue<number> }) {
     <Canvas shadows dpr={[1, 1.75]} gl={{ antialias: true, alpha: true, toneMapping: THREE.ACESFilmicToneMapping }}>
       <FitCamera />
       <Scene leave={leave} />
+      <EffectComposer multisampling={0}>
+        <Bloom mipmapBlur luminanceThreshold={1} luminanceSmoothing={0.15} intensity={1.1} />
+        <Vignette offset={0.25} darkness={0.75} />
+      </EffectComposer>
     </Canvas>
   );
 }

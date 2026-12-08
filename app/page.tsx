@@ -1,12 +1,15 @@
 import { Ambient } from "@/components/landing/Ambient";
+import { Fleet, OneWallet, type WalletStory } from "@/components/landing/Evidence";
 import { Hero } from "@/components/landing/Hero";
+import { Preloader } from "@/components/landing/Preloader";
+import { ScrollRail } from "@/components/landing/ScrollRail";
 import { Skyline } from "@/components/landing/Skyline";
 import { SmoothScroll } from "@/components/landing/SmoothScroll";
 import { Compare, FinalCta, Lookalike, Proof } from "@/components/landing/Story";
 import { Ticker, type TickerItem } from "@/components/landing/Ticker";
 import { latestRecord, snapshot } from "@/lib/data";
 import { explorerTx } from "@/lib/onchain";
-import { pct, usd } from "@/lib/format";
+import { pct, short, usd } from "@/lib/format";
 
 export default function Landing() {
   const { index, established, pools } = snapshot;
@@ -24,12 +27,29 @@ export default function Landing() {
   const rowB = [...est.slice(0, 8), ...scored.slice(16, 24)].map(toItem);
   const lookalike = pools.find((p) => p.lookalikeOf);
 
+  // The wallet story: the biggest round-tripper that also belongs to today's largest fleet.
+  const fleet = snapshot.fleets[0];
+  const inFleet = new Set(fleet?.wallets ?? []);
+  const candidates = scored.flatMap((p) => p.topWallets.map((w) => ({ p, w })));
+  const pick = candidates.filter(({ w }) => inFleet.has(w.wallet)).sort((a, b) => b.w.buyUsd - a.w.buyUsd)[0] ?? candidates[0];
+  const story: WalletStory | null = pick
+    ? { wallet: short(pick.w.wallet), pool: pick.p.name, poolHref: `/pool/${pick.p.address}`, buy: pick.w.buyUsd, sell: pick.w.sellUsd, trades: pick.w.trades }
+    : null;
+  const trades = pools.reduce((a, p) => a + p.sampledTrades, 0);
+  const wallets = pools.reduce((a, p) => a + p.sampledWallets, 0);
+
   return (
     <div className="grain overflow-x-clip">
+      <Preloader pools={index.poolsScored} trades={trades} wallets={wallets} day={index.day} />
       <SmoothScroll />
-      <Hero volume={index.volumeUsd} ghostVolume={ghostVolume} pools={index.poolsScored} tape={[...rowA, ...rowB]} />
+      <ScrollRail />
+      <Hero volume={index.volumeUsd} ghostVolume={ghostVolume} pools={index.poolsScored} tape={[...rowA, ...rowB]} day={index.day} trades={trades} />
       <Skyline bars={scored.map((p) => ({ name: p.name, volume: p.volume24hUsd, share: p.circularShare }))} total={index.volumeUsd} real={index.volumeUsd - ghostVolume} />
       <Ambient>
+        {story && <OneWallet story={story} />}
+        {story && fleet && pick && inFleet.has(pick.w.wallet) && (
+          <Fleet wallets={fleet.wallets.length} featured={story.wallet} tokens={fleet.sharedTokenCount} pools={fleet.pools.length} />
+        )}
         <Ticker rows={[rowB, rowA]} />
         <Compare
           top={index.ghostIndex}

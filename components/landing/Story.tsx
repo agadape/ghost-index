@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { motion, useInView } from "motion/react";
+import { Heading } from "./Heading";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const reveal = {
@@ -55,9 +56,7 @@ function Column({ share, label, sub, delay }: { share: number; label: string; su
 export function Compare({ top, established, topPools, estPools }: { top: number; established: number | null; topPools: number; estPools: number }) {
   return (
     <section className="mx-auto max-w-5xl px-6 py-32 text-center">
-      <motion.h2 {...reveal} className="mx-auto max-w-3xl font-display font-medium tracking-[-0.04em] text-4xl leading-[1.05] text-cream sm:text-6xl">
-        Older pools <span className="font-serif font-normal italic tracking-normal text-[1.08em] text-real">keep</span> their volume.
-      </motion.h2>
+      <Heading parts={["Older pools ", ["keep", "text-real"], " their volume."]} className="mx-auto max-w-3xl text-4xl leading-[1.05] sm:text-6xl" />
       <motion.p {...reveal} className="mx-auto mt-5 max-w-lg text-mist">
         Same test, run on pools that have been trading for more than a week.
       </motion.p>
@@ -91,9 +90,7 @@ export function Lookalike({ symbol, target, volume, href }: { symbol: string; ta
     <section className="relative overflow-hidden px-6 py-32 text-center">
       <GlyphWall />
       <div className="relative mx-auto max-w-6xl">
-        <motion.h2 {...reveal} className="font-display font-medium tracking-[-0.04em] text-4xl leading-[1.05] text-cream sm:text-6xl">
-          This pool says {target}. <span className="font-serif font-normal italic tracking-normal text-[1.08em] text-ghost">It isn&apos;t.</span>
-        </motion.h2>
+        <Heading parts={[`This pool says ${target}. `, ["It isn't.", "text-ghost"]]} className="text-4xl leading-[1.05] sm:text-6xl" />
         <div ref={ref} className="mt-16 flex justify-center gap-2 sm:gap-6">
           {letters.map((ch, i) => (
             <div key={i} className="flex w-[18vw] max-w-40 flex-col items-center">
@@ -209,9 +206,7 @@ function Seal({ text, children }: { text: string; children: React.ReactNode }) {
 export function Proof({ day, index, sha, href, network }: { day: string; index: string; sha: string; href: string; network: string }) {
   return (
     <section className="mx-auto max-w-5xl px-6 py-32 text-center">
-      <motion.h2 {...reveal} className="mx-auto max-w-4xl font-display font-medium tracking-[-0.04em] text-4xl leading-[1.05] text-cream sm:text-6xl">
-        Written onto Solana, <span className="font-serif font-normal italic tracking-normal text-[1.08em] text-ghost">every day.</span>
-      </motion.h2>
+      <Heading parts={["Written onto Solana, ", ["every day.", "text-ghost"]]} className="mx-auto max-w-4xl text-4xl leading-[1.05] sm:text-6xl" />
       <motion.p {...reveal} className="mx-auto mt-5 max-w-lg text-mist">
         Each day the number and a fingerprint of the full data are signed on-chain, so anyone can check they weren&apos;t changed later.
       </motion.p>
@@ -233,7 +228,7 @@ export function Proof({ day, index, sha, href, network }: { day: string; index: 
 
 export function FinalCta() {
   return (
-    <section className="relative overflow-hidden px-6 pb-16 pt-44 text-center">
+    <section className="relative overflow-hidden px-6 pt-44 text-center">
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 flex justify-center">
         <div className="absolute top-0 h-24 w-px bg-gradient-to-b from-transparent to-white/25" />
         <motion.div
@@ -268,11 +263,10 @@ export function FinalCta() {
         <ellipse cx="22" cy="29" rx="3" ry="4.5" fill="#0e0b1a" />
         <ellipse cx="38" cy="29" rx="3" ry="4.5" fill="#0e0b1a" />
       </motion.svg>
-      <motion.h2 {...reveal} className="relative mx-auto max-w-4xl font-display font-medium tracking-[-0.04em] text-5xl leading-[1.02] text-cream sm:text-7xl">
-        Volume is the first number everyone looks at.
-        <br />
-        <span className="font-serif font-normal italic tracking-normal text-[1.08em] text-real">Check it before you trust it.</span>
-      </motion.h2>
+      <Heading
+        parts={["Volume is the first number everyone looks at. ", ["Check it before you trust it.", "text-real"]]}
+        className="relative mx-auto max-w-4xl text-5xl leading-[1.02] sm:text-7xl"
+      />
       <motion.div {...reveal} className="relative mt-12 flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
         <Link
           href="/check"
@@ -301,6 +295,18 @@ export function FinalCta() {
         </a>
         . Records on Solana via the Solana Attestation Service.
       </p>
+      {/* The name, huge and half sunk into the floor, as the last thing on the page. */}
+      <div aria-hidden className="pointer-events-none relative -mx-6 mt-14 select-none overflow-hidden">
+        <motion.p
+          initial={{ y: "45%", opacity: 0 }}
+          whileInView={{ y: "16%", opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 1.6, ease: EASE }}
+          className="whitespace-nowrap bg-gradient-to-b from-ghost/40 via-ghost/10 to-transparent bg-clip-text text-center font-display text-[19vw] font-medium leading-[0.85] tracking-[-0.06em] text-transparent"
+        >
+          Ghost Index
+        </motion.p>
+      </div>
     </section>
   );
 }
