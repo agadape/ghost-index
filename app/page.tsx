@@ -43,7 +43,7 @@ export default function Landing() {
       <Preloader pools={index.poolsScored} trades={trades} wallets={wallets} day={index.day} />
       <SmoothScroll />
       <ScrollRail />
-      <Hero volume={index.volumeUsd} ghostVolume={ghostVolume} pools={index.poolsScored} tape={[...rowA, ...rowB]} day={index.day} trades={trades} />
+      <Hero volume={index.volumeUsd} ghostVolume={ghostVolume} pools={index.poolsScored} tape={[...rowA, ...rowB]} />
       <Skyline bars={scored.map((p) => ({ name: p.name, volume: p.volume24hUsd, share: p.circularShare }))} total={index.volumeUsd} real={index.volumeUsd - ghostVolume} />
       <Ambient>
         {story && <OneWallet story={story} />}

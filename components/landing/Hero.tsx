@@ -27,7 +27,7 @@ function Count({ to, delay }: { to: number; delay: number }) {
   return <>{money(v)}</>;
 }
 
-export function Hero({ volume, ghostVolume, pools, tape, day, trades }: { volume: number; ghostVolume: number; pools: number; tape: TickerItem[]; day: string; trades: number }) {
+export function Hero({ volume, ghostVolume, pools, tape }: { volume: number; ghostVolume: number; pools: number; tape: TickerItem[] }) {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress: leave } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const textOpacity = useTransform(leave, [0, 0.55], [1, 0]);
@@ -39,23 +39,6 @@ export function Hero({ volume, ghostVolume, pools, tape, day, trades }: { volume
         <GhostScene leave={leave} />
       </motion.div>
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-ink" />
-
-      {/* Quiet instrument readouts in the corners, like the room is being monitored. */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: INTRO + 2.4, duration: 1 }}
-        className="absolute left-6 top-6 z-10 flex flex-col gap-2 font-mono text-[10px] uppercase tracking-[0.22em] text-mist/70 sm:left-10 sm:top-8 sm:text-[11px]"
-      >
-        <span className="flex items-center gap-2">
-          <span className="relative flex h-1.5 w-1.5">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-real opacity-60" />
-            <span className="relative h-1.5 w-1.5 rounded-full bg-real" />
-          </span>
-          Updated {day} · {trades.toLocaleString("en-US")} trades read
-        </span>
-        <span className="hidden pl-3.5 sm:block">Solana · long-tail pools · daily</span>
-      </motion.div>
 
       <motion.div style={{ opacity: textOpacity, y: textY }} className="absolute inset-x-0 bottom-0 z-10 mx-auto max-w-7xl px-6 pb-24 sm:px-10 sm:pb-28">
         <h1 className="max-w-[16ch] font-display font-medium tracking-[-0.045em] text-[2.6rem] leading-[1] text-cream sm:text-[clamp(3rem,5.2vw,5.6rem)] lg:max-w-[52vw]">
