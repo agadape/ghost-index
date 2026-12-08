@@ -66,9 +66,9 @@ function ProceduralGhost({ organicShare }: { organicShare: number }) {
   useFrame((state) => {
     const t = state.clock.elapsedTime;
     if (group.current) {
-      group.current.position.y = Math.sin(t * 0.9) * 0.12;
+      group.current.position.y = -0.12 + Math.sin(t * 0.9) * 0.1;
       group.current.rotation.y = Math.sin(t * 0.35) * 0.35 + state.pointer.x * 0.4;
-      group.current.rotation.x = -state.pointer.y * 0.15;
+      group.current.rotation.x = -state.pointer.y * 0.08;
     }
     const attr = faint.current?.geometry.getAttribute("position") as THREE.BufferAttribute | undefined;
     if (attr) {
@@ -141,7 +141,7 @@ function GlbGhost({ url }: { url: string }) {
 // Pull the camera back on narrow screens so the whole ghost fits.
 function FitCamera() {
   const size = useThree((s) => s.size);
-  const z = size.width / size.height < 1 ? 5.4 : 4.2;
+  const z = size.width / size.height < 1 ? 5.6 : 4.8;
   return <PerspectiveCamera makeDefault fov={40} position={[0, 0.15, z]} />;
 }
 
