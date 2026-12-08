@@ -2,70 +2,68 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { animate, motion, useInView } from "motion/react";
+import { motion, useInView } from "motion/react";
 
-function CountUp({ to, suffix = "%", decimals = 1 }: { to: number; suffix?: string; decimals?: number }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-60px" });
-  const [v, setV] = useState(0);
-  useEffect(() => {
-    if (!inView) return;
-    const c = animate(0, to, { duration: 1.8, ease: [0.22, 1, 0.36, 1], onUpdate: setV });
-    return () => c.stop();
-  }, [inView, to]);
+const EASE = [0.22, 1, 0.36, 1] as const;
+const reveal = {
+  initial: { opacity: 0, y: 32, filter: "blur(8px)" },
+  whileInView: { opacity: 1, y: 0, filter: "blur(0px)" },
+  viewport: { once: true, margin: "-80px" },
+  transition: { duration: 1, ease: EASE },
+};
+
+// One tall column per group: the amber part stays, the lilac part lifts off as a ghost.
+function Column({ share, label, sub, delay }: { share: number; label: string; sub: string; delay: number }) {
+  const stays = 1 - share;
   return (
-    <span ref={ref}>
-      {v.toFixed(decimals)}
-      {suffix}
-    </span>
+    <div className="flex flex-col items-center">
+      <div className="relative h-[46svh] max-h-[440px] min-h-[280px] w-20 sm:w-28">
+        <motion.div
+          className="absolute inset-x-0 bottom-0 rounded-t-sm bg-real shadow-[0_0_40px_rgba(255,181,71,0.25)]"
+          initial={{ height: 0 }}
+          whileInView={{ height: `${stays * 100}%` }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 1.2, delay, ease: EASE }}
+        />
+        <motion.div
+          className="absolute inset-x-0 rounded-t-full"
+          style={{ bottom: `${stays * 100}%`, height: `${share * 100}%`, transformOrigin: "bottom" }}
+          initial={{ scaleY: 0, y: 0, opacity: 1, backgroundColor: "#e9e3d6", filter: "blur(0px)" }}
+          whileInView={{
+            scaleY: [0, 1, 1],
+            y: [0, 0, -70],
+            opacity: [1, 1, 0.35],
+            backgroundColor: ["#e9e3d6", "#e9e3d6", "#c9bfff"],
+            filter: ["blur(0px)", "blur(0px)", "blur(3px)"],
+          }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 3, delay, times: [0, 0.35, 1], ease: EASE }}
+        >
+          <span className="absolute left-1/2 top-9 flex -translate-x-1/2 gap-4 sm:top-12 sm:gap-6" aria-hidden>
+            <span className="h-3 w-2 rounded-full bg-ink sm:h-4 sm:w-2.5" />
+            <span className="h-3 w-2 rounded-full bg-ink sm:h-4 sm:w-2.5" />
+          </span>
+        </motion.div>
+      </div>
+      <p className="mt-8 font-serif text-5xl text-real sm:text-6xl">{(stays * 100).toFixed(1)}%</p>
+      <p className="mt-1 text-sm text-cream">{label}</p>
+      <p className="text-sm text-mist">{sub}</p>
+    </div>
   );
 }
 
-// Top-volume pools against established pools: two bars filling to their circular share.
 export function Compare({ top, established, topPools, estPools }: { top: number; established: number | null; topPools: number; estPools: number }) {
-  const rows = [
-    { label: "Top-volume long-tail pools", sub: `${topPools} pools, most only hours old`, v: top, color: "from-rose-400 to-rose-200", text: "text-rose-200" },
-    ...(established !== null
-      ? [{ label: "Established pools", sub: `${estPools} pools with ≥ $50k liquidity, ≥ 7 days old`, v: established, color: "from-emerald-400 to-emerald-200", text: "text-emerald-200" }]
-      : []),
-  ];
   return (
-    <section className="py-16">
-      <motion.h2
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.8 }}
-        className="mx-auto max-w-2xl text-center font-[family-name:var(--font-display)] text-4xl font-bold leading-tight tracking-[-0.02em] text-zinc-50 sm:text-5xl"
-      >
-        The top of the volume chart
-        <br />
-        <span className="text-rose-200">is where the ghosts live</span>
+    <section className="mx-auto max-w-5xl px-6 py-32 text-center">
+      <motion.h2 {...reveal} className="mx-auto max-w-3xl font-serif text-4xl leading-[1.05] text-cream sm:text-6xl">
+        Older pools <span className="italic text-real">keep</span> their volume.
       </motion.h2>
-      <div className="mx-auto mt-12 max-w-3xl space-y-8">
-        {rows.map((r, i) => (
-          <div key={r.label}>
-            <div className="flex items-end justify-between gap-4">
-              <div>
-                <p className="text-lg font-semibold text-zinc-100">{r.label}</p>
-                <p className="text-sm text-zinc-400">{r.sub}</p>
-              </div>
-              <p className={`font-[family-name:var(--font-display)] text-5xl font-bold ${r.text}`}>
-                <CountUp to={r.v * 100} />
-              </p>
-            </div>
-            <div className="mt-3 h-4 overflow-hidden rounded-full bg-white/5">
-              <motion.div
-                className={`h-full rounded-full bg-gradient-to-r ${r.color}`}
-                initial={{ width: 0 }}
-                whileInView={{ width: `${r.v * 100}%` }}
-                viewport={{ once: true }}
-                transition={{ duration: 1.8, delay: i * 0.25, ease: [0.22, 1, 0.36, 1] }}
-              />
-            </div>
-          </div>
-        ))}
-        <p className="text-center text-sm text-zinc-500">Share of 24h volume from wallets that bought and sold back to flat. Data by CoinGecko API.</p>
+      <motion.p {...reveal} className="mx-auto mt-5 max-w-lg text-mist">
+        Same test, run on pools that have been trading for more than a week.
+      </motion.p>
+      <div className="mt-20 flex items-end justify-center gap-16 sm:gap-32">
+        <Column share={top} label="stays real" sub={`${topPools} busiest long-tail pools`} delay={0} />
+        {established !== null && <Column share={established} label="stays real" sub={`${estPools} pools older than a week`} delay={0.5} />}
       </div>
     </section>
   );
@@ -82,77 +80,148 @@ const SCRIPTS: Record<string, string> = {
   Օ: "Armenian",
 };
 
-// Each look-alike letter flips over to show which alphabet it really comes from.
+const WORDS: Record<number, string> = { 1: "one", 2: "two", 3: "three", 4: "four", 5: "five" };
+
+// The name reads as the real ticker, then each letter is unmasked as a character from another alphabet.
 export function Lookalike({ symbol, target, volume, href }: { symbol: string; target: string; volume: string; href: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once: true, margin: "-160px" });
   const letters = [...symbol];
   return (
-    <section className="py-16">
-      <Link href={href} className="block rounded-[2rem] bg-gradient-to-b from-rose-500/10 to-transparent p-8 ring-1 ring-rose-300/20 transition hover:ring-rose-300/40 sm:p-12">
-        <p className="text-center text-xs uppercase tracking-[0.35em] text-rose-200/70">Found today</p>
-        <h2 className="mx-auto mt-4 max-w-2xl text-center font-[family-name:var(--font-display)] text-3xl font-bold leading-tight tracking-[-0.02em] text-zinc-50 sm:text-5xl">
-          This pool says &ldquo;{target}&rdquo;. It isn&apos;t.
-        </h2>
-        <p className="mt-3 text-center text-sm text-zinc-400">Every letter is borrowed from another alphabet. Real {target} is spelled {[...target].map((c) => `U+${c.codePointAt(0)!.toString(16).toUpperCase().padStart(4, "0")}`).join(" ")}.</p>
-        <div className="mt-10 flex justify-center gap-3 sm:gap-5">
-          {letters.map((ch, i) => (
-            <div key={i} className="[perspective:800px]">
-              <motion.div
-                initial={{ rotateY: 0 }}
-                whileInView={{ rotateY: 180 }}
-                viewport={{ once: true, margin: "-120px" }}
-                transition={{ duration: 0.9, delay: 0.6 + i * 0.35, ease: [0.22, 1, 0.36, 1] }}
-                className="relative h-24 w-16 [transform-style:preserve-3d] sm:h-32 sm:w-24"
+    <section className="mx-auto max-w-6xl px-6 py-32 text-center">
+      <motion.h2 {...reveal} className="font-serif text-4xl leading-[1.05] text-cream sm:text-6xl">
+        This pool says {target}. <span className="italic text-ghost">It isn&apos;t.</span>
+      </motion.h2>
+      <div ref={ref} className="mt-16 flex justify-center gap-2 sm:gap-6">
+        {letters.map((ch, i) => (
+          <div key={i} className="flex w-[18vw] max-w-40 flex-col items-center">
+            <div className="relative h-[24vw] max-h-52 w-full">
+              <motion.span
+                className="absolute inset-0 flex items-center justify-center font-serif text-[22vw] leading-none text-cream sm:text-[11rem]"
+                animate={inView ? { opacity: 0, y: -30, filter: "blur(10px)" } : {}}
+                transition={{ duration: 0.8, delay: 0.8 + i * 0.45, ease: EASE }}
               >
-                <div className="absolute inset-0 flex items-center justify-center rounded-2xl bg-white/[0.06] text-5xl font-bold text-zinc-50 ring-1 ring-white/10 [backface-visibility:hidden] sm:text-7xl">
-                  {target[i] ?? ch}
-                </div>
-                <div className="absolute inset-0 flex flex-col items-center justify-center rounded-2xl bg-rose-400/15 ring-1 ring-rose-300/40 [backface-visibility:hidden] [transform:rotateY(180deg)]">
-                  <span className="text-3xl text-rose-100 sm:text-5xl">{ch}</span>
-                  <span className="mt-1 text-[10px] font-semibold uppercase tracking-wider text-rose-200 sm:text-xs">{SCRIPTS[ch] ?? "other"}</span>
-                  <span className="font-mono text-[9px] text-rose-200/60 sm:text-[11px]">U+{ch.codePointAt(0)?.toString(16).toUpperCase().padStart(4, "0")}</span>
-                </div>
-              </motion.div>
+                {target[i] ?? ch}
+              </motion.span>
+              <motion.span
+                className="absolute inset-0 flex items-center justify-center font-serif text-[22vw] italic leading-none text-ghost [text-shadow:0_0_40px_rgba(201,191,255,0.45)] sm:text-[11rem]"
+                initial={{ opacity: 0, y: 30, filter: "blur(10px)" }}
+                animate={inView ? { opacity: 1, y: 0, filter: "blur(0px)" } : {}}
+                transition={{ duration: 0.8, delay: 1 + i * 0.45, ease: EASE }}
+              >
+                {ch}
+              </motion.span>
             </div>
-          ))}
-        </div>
-        <p className="mx-auto mt-10 max-w-xl text-center text-zinc-300">
-          Spelled with letters from three other alphabets, and reporting <span className="font-semibold text-rose-200">{volume}</span> of 24h volume. Ghost
-          Index flags look-alike symbols automatically. <span className="text-zinc-100 underline">See the evidence →</span>
+            <motion.p
+              className="mt-3 text-xs text-mist sm:text-sm"
+              initial={{ opacity: 0 }}
+              animate={inView ? { opacity: 1 } : {}}
+              transition={{ duration: 0.6, delay: 1.3 + i * 0.45 }}
+            >
+              {SCRIPTS[ch] ?? "Other"}
+              <span className="block font-mono text-[10px] text-mist/60 sm:text-xs">U+{ch.codePointAt(0)?.toString(16).toUpperCase().padStart(4, "0")}</span>
+            </motion.p>
+          </div>
+        ))}
+      </div>
+      <motion.p {...reveal} className="mx-auto mt-14 max-w-lg text-mist">
+        Letters from {WORDS[new Set(letters.map((c) => SCRIPTS[c] ?? c)).size] ?? "several"} other alphabets, reporting <span className="text-cream">{volume}</span> of volume today. Ghost Index flags look-alike names on its own.
+      </motion.p>
+      <motion.div {...reveal}>
+        <Link href={href} className="group mt-6 inline-block text-sm font-medium text-ghost">
+          See this pool <span className="inline-block transition group-hover:translate-x-1">→</span>
+        </Link>
+      </motion.div>
+    </section>
+  );
+}
+
+const HEX = "0123456789abcdef";
+
+// The day's fingerprint settles character by character, like a seal being pressed.
+function Fingerprint({ value }: { value: string }) {
+  const ref = useRef<HTMLParagraphElement>(null);
+  const inView = useInView(ref, { once: true, margin: "-100px" });
+  const [settled, setSettled] = useState(0);
+  const [tick, setTick] = useState(0);
+  useEffect(() => {
+    if (!inView) return;
+    const id = setInterval(() => {
+      setSettled((s) => Math.min(value.length, s + 1));
+      setTick((t) => t + 1);
+    }, 28);
+    return () => clearInterval(id);
+  }, [inView, value.length]);
+  const text = [...value].map((c, i) => (i < settled ? c : HEX[(i * i * 31 + i * 7 + tick * 13) % 16])).join("");
+  return (
+    <p ref={ref} className="mx-auto max-w-3xl break-all font-mono text-sm leading-relaxed text-ghost/80 sm:text-base">
+      {text}
+    </p>
+  );
+}
+
+export function Proof({ day, index, sha, href, network }: { day: string; index: string; sha: string; href: string; network: string }) {
+  return (
+    <section className="mx-auto max-w-5xl px-6 py-32 text-center">
+      <motion.h2 {...reveal} className="mx-auto max-w-3xl font-serif text-4xl leading-[1.05] text-cream sm:text-6xl">
+        Written onto Solana, <span className="italic text-ghost">every day.</span>
+      </motion.h2>
+      <motion.p {...reveal} className="mx-auto mt-5 max-w-lg text-mist">
+        Each day the number and a fingerprint of the full data are signed on-chain, so anyone can check they weren&apos;t changed later.
+      </motion.p>
+      <div className="mt-16">
+        <p className="font-serif text-6xl text-cream sm:text-7xl">{index}</p>
+        <p className="mt-2 text-sm text-mist">
+          Ghost Index · {day} · Solana {network}
         </p>
-      </Link>
+        <div className="mt-8">
+          <Fingerprint value={sha} />
+        </div>
+        <a href={href} target="_blank" rel="noreferrer" className="group mt-8 inline-block text-sm font-medium text-ghost">
+          Check the record yourself <span className="inline-block transition group-hover:translate-x-1">↗</span>
+        </a>
+      </div>
     </section>
   );
 }
 
 export function FinalCta() {
   return (
-    <section className="relative py-24 text-center">
-      <div className="pointer-events-none absolute left-1/2 top-1/2 h-64 w-[36rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-emerald-300/10 blur-3xl" />
-      <motion.h2
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.8 }}
-        className="relative mx-auto max-w-2xl font-[family-name:var(--font-display)] text-4xl font-bold leading-tight tracking-[-0.02em] text-zinc-50 sm:text-5xl"
-      >
+    <section className="relative overflow-hidden px-6 pb-16 pt-32 text-center">
+      <div className="pointer-events-none absolute left-1/2 top-1/3 h-80 w-[42rem] max-w-full -translate-x-1/2 rounded-full bg-real/10 blur-3xl" />
+      <motion.h2 {...reveal} className="relative mx-auto max-w-4xl font-serif text-5xl leading-[1.02] text-cream sm:text-7xl">
         Volume is the first number everyone looks at.
         <br />
-        <span className="text-emerald-200">Check it before you trust it.</span>
+        <span className="italic text-real">Check it before you trust it.</span>
       </motion.h2>
-      <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ delay: 0.4, duration: 0.8 }} className="relative mt-8 flex flex-wrap justify-center gap-3">
-        <Link href="/check" className="rounded-full bg-emerald-200 px-6 py-3 text-sm font-semibold text-zinc-950 shadow-[0_0_40px_rgba(167,243,208,0.35)] transition hover:scale-[1.03]">
+      <motion.div {...reveal} className="relative mt-12 flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
+        <Link
+          href="/check"
+          className="rounded-full bg-real px-8 py-4 text-sm font-semibold text-ink shadow-[0_0_48px_rgba(255,181,71,0.35)] transition hover:scale-[1.03]"
+        >
           Check a token
         </Link>
-        <Link href="/today" className="rounded-full px-6 py-3 text-sm font-semibold text-zinc-100 ring-1 ring-white/20 hover:bg-white/5">
-          Today&apos;s index
-        </Link>
-        <Link href="/fleets" className="rounded-full px-6 py-3 text-sm font-semibold text-zinc-100 ring-1 ring-white/20 hover:bg-white/5">
-          Wallet fleets
-        </Link>
-        <Link href="/method" className="rounded-full px-6 py-3 text-sm font-semibold text-zinc-100 ring-1 ring-white/20 hover:bg-white/5">
-          How it&apos;s measured
-        </Link>
+        {[
+          ["/today", "Today's index"],
+          ["/fleets", "Wallet fleets"],
+          ["/method", "How it's measured"],
+        ].map(([href, text]) => (
+          <Link key={href} href={href} className="text-sm font-medium text-cream/80 transition hover:text-cream">
+            {text}
+          </Link>
+        ))}
       </motion.div>
+      <p className="relative mt-32 text-xs text-mist/70">
+        Data by{" "}
+        <a className="underline hover:text-cream" href="https://www.coingecko.com/en/api" target="_blank" rel="noreferrer">
+          CoinGecko API
+        </a>
+        . Organic Score cross-check by{" "}
+        <a className="underline hover:text-cream" href="https://developers.jup.ag" target="_blank" rel="noreferrer">
+          Jupiter
+        </a>
+        . Records on Solana via the Solana Attestation Service.
+      </p>
     </section>
   );
 }

@@ -3,6 +3,7 @@
 import { useMemo, useRef } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { PerspectiveCamera } from "@react-three/drei";
+import type { MotionValue } from "motion/react";
 import * as THREE from "three";
 
 // The lamp switches on in the first ~1.4 s with a short flicker, then stays steady.
@@ -68,7 +69,7 @@ const beamFragment = /* glsl */ `
     float edge = pow(abs(dot(vNormalW, vViewDir)), 1.6);
     float shimmer = 0.92 + 0.08 * sin(uTime * 1.3 + vY * 3.0);
     float a = edge * mix(0.02, 0.32, along) * uLevel * shimmer;
-    gl_FragColor = vec4(vec3(0.75, 1.0, 0.88), a);
+    gl_FragColor = vec4(vec3(1.0, 0.8, 0.52), a);
   }
 `;
 
@@ -84,10 +85,11 @@ const DUST_POSITIONS = (() => {
   return p;
 })();
 
-function Scene() {
+function Scene({ leave }: { leave?: MotionValue<number> }) {
   const ghost = useRef<THREE.Group>(null);
   const spot = useRef<THREE.SpotLight>(null);
   const rim = useRef<THREE.PointLight>(null);
+  const fill = useRef<THREE.DirectionalLight>(null);
   const bulb = useRef<THREE.MeshBasicMaterial>(null);
   const floorGlow = useRef<THREE.MeshBasicMaterial>(null);
   const dust = useRef<THREE.Points>(null);
@@ -109,9 +111,12 @@ function Scene() {
 
   useFrame((state, delta) => {
     const t = state.clock.elapsedTime;
-    const level = lampLevel(t);
+    // As the hero scrolls away the ghost drifts up out of the light and the lamp dims.
+    const p = leave?.get() ?? 0;
+    const level = lampLevel(t) * (1 - p * 0.55);
     if (spot.current) spot.current.intensity = 70 * level;
-    if (rim.current) rim.current.intensity = 6 * level;
+    if (rim.current) rim.current.intensity = 9 * level;
+    if (fill.current) fill.current.intensity = 1.1 * level;
     if (bulb.current) bulb.current.color.setScalar(0.25 + 0.75 * level);
     if (floorGlow.current) floorGlow.current.opacity = 0.28 * level;
     if (beam.current) {
@@ -119,7 +124,8 @@ function Scene() {
       beam.current.uniforms.uTime.value = t;
     }
     if (ghost.current) {
-      ghost.current.position.y = -0.02 + Math.sin(t * 1.1) * 0.08;
+      ghost.current.position.y = -0.02 + Math.sin(t * 1.1) * 0.08 + p * p * 2.6;
+      ghost.current.scale.setScalar(1 - p * 0.18);
       ghost.current.rotation.y = Math.sin(t * 0.4) * 0.18;
       ghost.current.rotation.z = Math.sin(t * 0.8) * 0.025;
     }
@@ -137,8 +143,8 @@ function Scene() {
 
   return (
     <>
-      <fog attach="fog" args={["#05070a", 5, 11]} />
-      <ambientLight intensity={0.08} />
+      <fog attach="fog" args={["#0e0b1a", 6, 13]} />
+      <ambientLight intensity={0.1} color="#8b7cf6" />
       <primitive object={target} position={[0, -0.6, 0]} />
       <spotLight
         ref={spot}
@@ -148,21 +154,28 @@ function Scene() {
         penumbra={0.65}
         decay={1.4}
         distance={9}
-        color="#d9fff0"
+        color="#ffd29a"
         castShadow
         shadow-mapSize={[1024, 1024]}
         shadow-bias={-0.0004}
         shadow-radius={6}
       />
-      <pointLight ref={rim} position={[0, 0.8, -1.6]} color="#5ef0b4" distance={4} />
+      {/* Soft warm fill from the viewer's side, as if the lamp light bounced off the floor. */}
+      <directionalLight ref={fill} position={[-1.5, 0.2, 6]} color="#ffcf94" intensity={0} />
+      <pointLight ref={rim} position={[0, 0.9, -1.7]} color="#8b7cf6" distance={4.5} />
+
+      <mesh position={[0, 4.6, 0.2]}>
+        <cylinderGeometry args={[0.012, 0.012, 3.8, 8]} />
+        <meshStandardMaterial color="#1b1726" roughness={0.8} />
+      </mesh>
 
       <mesh position={[0, 2.72, 0.2]}>
         <cylinderGeometry args={[0.42, 0.5, 0.12, 48]} />
-        <meshStandardMaterial color="#1a1f24" roughness={0.6} metalness={0.4} />
+        <meshStandardMaterial color="#1d1828" roughness={0.55} metalness={0.5} />
       </mesh>
       <mesh position={[0, 2.655, 0.2]} rotation={[Math.PI / 2, 0, 0]}>
         <circleGeometry args={[0.44, 48]} />
-        <meshBasicMaterial ref={bulb} color="#ffffff" />
+        <meshBasicMaterial ref={bulb} color="#ffe2b8" />
       </mesh>
 
       <mesh position={[0, 0.25, 0.2]}>
@@ -181,46 +194,51 @@ function Scene() {
 
       <group ref={ghost}>
         <mesh geometry={geo} castShadow>
-          <meshPhysicalMaterial color="#eefcf6" roughness={0.42} sheen={1} sheenColor="#b8ffe0" sheenRoughness={0.5} clearcoat={0.35} clearcoatRoughness={0.4} emissive="#3fd6a0" emissiveIntensity={0.05} />
+          <meshPhysicalMaterial color="#f1edff" roughness={0.45} sheen={1} sheenColor="#c9bfff" sheenRoughness={0.45} clearcoat={0.3} clearcoatRoughness={0.4} emissive="#8b7cf6" emissiveIntensity={0.07} />
         </mesh>
         {[-0.27, 0.27].map((x) => (
           <mesh key={x} position={[x, 0.78, 0.77]} rotation={[-0.15, x * 0.9, 0]} scale={[0.1, 0.15, 0.06]}>
             <sphereGeometry args={[1, 32, 32]} />
-            <meshStandardMaterial color="#06090c" roughness={0.2} />
+            <meshStandardMaterial color="#0a0714" roughness={0.2} />
           </mesh>
         ))}
       </group>
 
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -1.1, 0]} receiveShadow>
         <planeGeometry args={[14, 14]} />
-        <meshStandardMaterial color="#05070a" roughness={0.95} />
+        <meshStandardMaterial color="#0e0b1a" roughness={0.95} />
       </mesh>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -1.095, 0.2]}>
         <planeGeometry args={[4.4, 4.4]} />
-        <meshBasicMaterial ref={floorGlow} map={dot} color="#9ff0cf" transparent opacity={0} depthWrite={false} blending={THREE.AdditiveBlending} />
+        <meshBasicMaterial ref={floorGlow} map={dot} color="#ffc987" transparent opacity={0} depthWrite={false} blending={THREE.AdditiveBlending} />
       </mesh>
 
       <points ref={dust}>
         <bufferGeometry>
           <bufferAttribute attach="attributes-position" args={[DUST_POSITIONS, 3]} />
         </bufferGeometry>
-        <pointsMaterial map={dot} size={0.035} color="#e6fff5" transparent opacity={0} depthWrite={false} blending={THREE.AdditiveBlending} />
+        <pointsMaterial map={dot} size={0.035} color="#ffe9c9" transparent opacity={0} depthWrite={false} blending={THREE.AdditiveBlending} />
       </points>
     </>
   );
 }
 
+// Wide screens put the lamp and ghost on the right so the headline has the left; phones stack them.
 function FitCamera() {
   const size = useThree((s) => s.size);
   const narrow = size.width / size.height < 1;
-  return <PerspectiveCamera makeDefault fov={narrow ? 42 : 32} position={[0, 0.8, narrow ? 9.6 : 8.4]} rotation={[-0.03, 0, 0]} />;
+  return narrow ? (
+    <PerspectiveCamera makeDefault fov={42} position={[0, -0.3, 9.6]} rotation={[-0.03, 0, 0]} />
+  ) : (
+    <PerspectiveCamera makeDefault fov={32} position={[-2.1, 0.6, 9.2]} rotation={[-0.03, 0, 0]} />
+  );
 }
 
-export default function GhostScene() {
+export default function GhostScene({ leave }: { leave?: MotionValue<number> }) {
   return (
     <Canvas shadows dpr={[1, 1.75]} gl={{ antialias: true, alpha: true, toneMapping: THREE.ACESFilmicToneMapping }}>
       <FitCamera />
-      <Scene />
+      <Scene leave={leave} />
     </Canvas>
   );
 }
