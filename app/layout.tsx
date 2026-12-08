@@ -24,6 +24,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Link href="/check" className="text-zinc-400 hover:text-zinc-100">
               Check a token
             </Link>
+            <Link href="/fleets" className="text-zinc-400 hover:text-zinc-100">
+              Fleets
+            </Link>
             <Link href="/method" className="text-zinc-400 hover:text-zinc-100">
               Method
             </Link>

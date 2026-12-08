@@ -7,6 +7,8 @@ Ghost Index measures how much of the trading volume in Solana's top long-tail po
 - Daily, the top Solana pools by 24h volume are taken from the CoinGecko API pool megafilter (`/onchain/pools/megafilter`, `networks=solana`, sorted by 24h volume).
 - Pools whose base token is SOL, a staked SOL, a stablecoin, a wrapped major or a blue chip are left out (`lib/ghost/majors.ts`).
 
+- For comparison, a second set is scored the same way: up to 40 long-tail pools with at least $50k liquidity, at least 7 days of age and at least $100k of 24h volume (megafilter `reserve_in_usd_min`, `pool_created_hour_min`, `h24_volume_usd_min`). Its index is shown next to the main one, but only the main index is recorded onchain.
+
 ## Sampling
 
 - For each pool, trades are read from six one-hour windows that start 24, 20, 16, 12, 6 and 1 hours ago (`/onchain/networks/solana/pools/{pool}/trades/range`, up to 300 trades per window).

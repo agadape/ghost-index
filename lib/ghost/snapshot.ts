@@ -6,7 +6,7 @@ import { findFleets } from "./fleet";
 import { isLongTail, MAJOR_SYMBOLS } from "./majors";
 import { lookalikeOf } from "./lookalike";
 import { METHOD_VERSION, scorePool, THRESHOLDS } from "./score";
-import type { DailyIndex, PoolScore, ScoredPool, Trade } from "./types";
+import type { DailyIndex, PoolMeta, PoolScore, ScoredPool, Trade } from "./types";
 
 export const WINDOW_STARTS_H = [24, 20, 16, 12, 6, 1];
 const HOUR = 3600_000;
@@ -48,8 +48,12 @@ export interface Snapshot {
   index: DailyIndex;
   pools: PoolRow[];
   fleets: FleetRow[];
+  // Comparison set: pools with at least $50k liquidity, at least 7 days old and $100k+ 24h volume.
+  established?: { index: DailyIndex; pools: PoolRow[] };
   apiCalls: number;
 }
+
+export const ESTABLISHED_FILTER = { reserve_in_usd_min: 50_000, pool_created_hour_min: 168, h24_volume_usd_min: 100_000 } as const;
 
 // Six one-hour windows; if they hold too few trades (bursty pools), the latest 24h trades are added as a fallback.
 export async function samplePool(cg: CoinGeckoClient, address: string, nowMs: number): Promise<PoolScore & { fallback: boolean }> {
@@ -77,15 +81,56 @@ async function mapLimit<T, R>(items: T[], limit: number, fn: (item: T) => Promis
   return out;
 }
 
-export async function buildSnapshot(cg: CoinGeckoClient, opts: { pages?: number; fleetPools?: number } = {}): Promise<Snapshot> {
+type Sampled = ScoredPool & { fallback: boolean };
+
+async function sampleSet(cg: CoinGeckoClient, pools: PoolMeta[], now: number): Promise<Sampled[]> {
+  const sampled = await mapLimit(pools, 3, async (p) => ({ meta: p, s: await samplePool(cg, p.address, now) }));
+  return sampled.map(({ meta, s }) => ({ ...meta, score: s, fallback: s.fallback }));
+}
+
+export async function buildSnapshot(
+  cg: CoinGeckoClient,
+  opts: { pages?: number; fleetPools?: number; establishedPages?: number } = {},
+): Promise<Snapshot> {
   const now = Date.now() - 2 * 60_000;
   const day = new Date(now).toISOString().slice(0, 10);
   const pools = (await cg.topSolanaPools(opts.pages ?? 5)).filter((p) => isLongTail(p.baseSymbol));
+  const scored = await sampleSet(cg, pools, now);
 
-  const sampled = await mapLimit(pools, 3, async (p) => ({ meta: p, s: await samplePool(cg, p.address, now) }));
-  const scored: (ScoredPool & { fallback: boolean })[] = sampled.map(({ meta, s }) => ({ ...meta, score: s, fallback: s.fallback }));
+  const establishedMeta = (await cg.topSolanaPools(opts.establishedPages ?? 2, { ...ESTABLISHED_FILTER })).filter((p) =>
+    isLongTail(p.baseSymbol),
+  );
+  const established = await sampleSet(cg, establishedMeta, now);
 
-  const jup = await jupiterScores([...new Set(scored.map((p) => p.baseTokenAddress).filter(Boolean) as string[])]);
+  const jup = await jupiterScores([
+    ...new Set([...scored, ...established].map((p) => p.baseTokenAddress).filter(Boolean) as string[]),
+  ]);
+  const toRow = (p: Sampled): PoolRow => {
+    const j = p.baseTokenAddress ? jup.get(p.baseTokenAddress) : undefined;
+    return {
+      address: p.address,
+      name: p.name,
+      baseSymbol: p.baseSymbol,
+      baseTokenAddress: p.baseTokenAddress,
+      dex: p.dex,
+      volume24hUsd: p.volume24hUsd,
+      reserveUsd: p.reserveUsd,
+      createdAt: p.createdAt,
+      label: p.score.label,
+      circularShare: p.score.circularShare,
+      top5Share: p.score.top5Share,
+      dustBuyShare: p.score.dustBuyShare,
+      activeWindows: p.score.activeWindows,
+      totalWindows: p.score.totalWindows,
+      sampledTrades: p.score.trades,
+      sampledWallets: p.score.wallets,
+      usedLatestTrades: p.fallback,
+      lookalikeOf: lookalikeOf(p.baseSymbol) ?? lookalikeOf(p.name.split(" / ")[1]),
+      topWallets: p.score.topWallets.map((w) => ({ wallet: w.wallet, buyUsd: w.buyUsd, sellUsd: w.sellUsd, trades: w.trades })),
+      jupiterOrganicScore: j?.organicScore ?? null,
+      jupiterOrganicLabel: j?.organicScoreLabel ?? null,
+    };
+  };
 
   const circular = scored.filter((p) => p.score.label === "circular").slice(0, opts.fleetPools ?? 10);
   const walletPools = new Map<string, Set<string>>();
@@ -108,33 +153,9 @@ export async function buildSnapshot(cg: CoinGeckoClient, opts: { pages?: number;
     methodVersion: METHOD_VERSION,
     generatedAt: new Date().toISOString(),
     index: dailyIndex(day, scored),
-    pools: scored.map((p) => {
-      const j = p.baseTokenAddress ? jup.get(p.baseTokenAddress) : undefined;
-      return {
-        address: p.address,
-        name: p.name,
-        baseSymbol: p.baseSymbol,
-        baseTokenAddress: p.baseTokenAddress,
-        dex: p.dex,
-        volume24hUsd: p.volume24hUsd,
-        reserveUsd: p.reserveUsd,
-        createdAt: p.createdAt,
-        label: p.score.label,
-        circularShare: p.score.circularShare,
-        top5Share: p.score.top5Share,
-        dustBuyShare: p.score.dustBuyShare,
-        activeWindows: p.score.activeWindows,
-        totalWindows: p.score.totalWindows,
-        sampledTrades: p.score.trades,
-        sampledWallets: p.score.wallets,
-        usedLatestTrades: p.fallback,
-        lookalikeOf: lookalikeOf(p.baseSymbol) ?? lookalikeOf(p.name.split(" / ")[1]),
-        topWallets: p.score.topWallets.map((w) => ({ wallet: w.wallet, buyUsd: w.buyUsd, sellUsd: w.sellUsd, trades: w.trades })),
-        jupiterOrganicScore: j?.organicScore ?? null,
-        jupiterOrganicLabel: j?.organicScoreLabel ?? null,
-      };
-    }),
+    pools: scored.map(toRow),
     fleets,
+    established: { index: dailyIndex(day, established), pools: established.map(toRow) },
     apiCalls: cg.calls,
   };
 }

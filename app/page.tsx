@@ -1,15 +1,16 @@
 import Link from "next/link";
-import { LabelChip } from "@/components/LabelChip";
 import { OnchainRecord } from "@/components/OnchainRecord";
+import { PoolTable } from "@/components/PoolTable";
 import { latestRecord, snapshot } from "@/lib/data";
-import { age, pct, usd } from "@/lib/format";
+import { pct, usd } from "@/lib/format";
 
 export default function Today() {
-  const { index, pools, fleets, generatedAt } = snapshot;
+  const { index, pools, fleets, generatedAt, established } = snapshot;
   const at = Date.parse(generatedAt);
-  const ranked = [...pools].sort((a, b) => b.volume24hUsd - a.volume24hUsd);
-  const labeled = ranked.filter((p) => p.label !== "insufficient_data");
-  const thin = ranked.filter((p) => p.label === "insufficient_data");
+  const byVolume = <T extends { volume24hUsd: number }>(xs: T[]) => [...xs].sort((a, b) => b.volume24hUsd - a.volume24hUsd);
+  const labeled = byVolume(pools.filter((p) => p.label !== "insufficient_data"));
+  const thin = byVolume(pools.filter((p) => p.label === "insufficient_data"));
+  const est = established ? byVolume(established.pools.filter((p) => p.label !== "insufficient_data")) : [];
   const biggestFleet = fleets[0];
 
   return (
@@ -36,64 +37,44 @@ export default function Today() {
             <b className="text-emerald-300">{index.organicPools}</b> organic
           </span>
           {biggestFleet && (
-            <span>
+            <Link href="/fleets" className="hover:text-zinc-200">
               largest fleet: <b className="text-zinc-200">{biggestFleet.wallets.length}</b> wallets sharing{" "}
-              <b className="text-zinc-200">{biggestFleet.sharedTokenCount}</b> tokens
-            </span>
+              <b className="text-zinc-200">{biggestFleet.sharedTokenCount}</b> tokens →
+            </Link>
           )}
         </div>
         <OnchainRecord record={latestRecord} ghostIndexBps={Math.round(index.ghostIndex * 10_000)} />
       </section>
 
+      {established && established.index.poolsScored > 0 && (
+        <section className="grid gap-3 sm:grid-cols-2">
+          <div className="rounded-lg bg-rose-500/10 p-4 ring-1 ring-rose-500/20">
+            <p className="text-xs uppercase tracking-wide text-rose-200/80">Top-volume long-tail pools</p>
+            <p className="mt-1 font-mono text-3xl text-rose-100">{pct(index.ghostIndex, 1)}</p>
+            <p className="text-sm text-zinc-400">circular · {index.poolsScored} pools · {usd(index.volumeUsd)}</p>
+          </div>
+          <div className="rounded-lg bg-emerald-500/10 p-4 ring-1 ring-emerald-500/20">
+            <p className="text-xs uppercase tracking-wide text-emerald-200/80">Established pools (≥ $50k liquidity, ≥ 7 days)</p>
+            <p className="mt-1 font-mono text-3xl text-emerald-100">{pct(established.index.ghostIndex, 1)}</p>
+            <p className="text-sm text-zinc-400">
+              circular · {established.index.poolsScored} pools · {usd(established.index.volumeUsd)}
+            </p>
+          </div>
+          <p className="text-sm text-zinc-400 sm:col-span-2">
+            The pools at the top of the volume rankings are mostly hours old and trade with themselves. Pools that have held liquidity for a
+            week look very different.
+          </p>
+        </section>
+      )}
+
       <section className="space-y-3">
         <div className="flex items-baseline justify-between gap-4">
-          <h2 className="text-lg font-semibold text-zinc-100">Today&apos;s pools</h2>
+          <h2 className="text-lg font-semibold text-zinc-100">Top-volume pools</h2>
           <Link href="/check" className="text-sm text-zinc-400 underline hover:text-zinc-100">
             Check a token before you buy →
           </Link>
         </div>
-        <div className="overflow-x-auto rounded-lg ring-1 ring-white/10">
-          <table className="w-full min-w-[720px] text-sm">
-            <thead className="bg-white/5 text-left text-xs uppercase tracking-wide text-zinc-400">
-              <tr>
-                <th className="px-3 py-2">Pool</th>
-                <th className="px-3 py-2">Label</th>
-                <th className="px-3 py-2 text-right">Circular</th>
-                <th className="px-3 py-2 text-right">24h volume</th>
-                <th className="px-3 py-2 text-right">Age</th>
-                <th className="px-3 py-2 text-right">Active hours</th>
-                <th className="px-3 py-2 text-right">Jupiter organic</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-white/5">
-              {labeled.map((p) => (
-                <tr key={p.address} className="hover:bg-white/5">
-                  <td className="px-3 py-2">
-                    <Link href={`/pool/${p.address}`} className="text-zinc-100 hover:underline">
-                      {p.name}
-                    </Link>
-                    <span className="ml-2 text-xs text-zinc-500">{p.dex}</span>
-                    {p.lookalikeOf && (
-                      <span className="ml-2 rounded bg-rose-500/15 px-1.5 py-0.5 text-xs text-rose-300">not {p.lookalikeOf}</span>
-                    )}
-                  </td>
-                  <td className="px-3 py-2">
-                    <LabelChip label={p.label} />
-                  </td>
-                  <td className="px-3 py-2 text-right font-mono">{pct(p.circularShare)}</td>
-                  <td className="px-3 py-2 text-right font-mono">{usd(p.volume24hUsd)}</td>
-                  <td className="px-3 py-2 text-right font-mono">{age(p.createdAt, at)}</td>
-                  <td className="px-3 py-2 text-right font-mono">
-                    {p.activeWindows}/{p.totalWindows}
-                  </td>
-                  <td className="px-3 py-2 text-right font-mono">
-                    {p.jupiterOrganicScore === null ? "—" : Math.round(p.jupiterOrganicScore)}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <PoolTable pools={labeled} at={at} />
         {thin.length > 0 && (
           <details className="text-sm text-zinc-400">
             <summary className="cursor-pointer">
@@ -109,13 +90,21 @@ export default function Today() {
             </ul>
           </details>
         )}
-        <p className="text-xs text-zinc-500">
-          Snapshot taken {new Date(generatedAt).toUTCString()}. Labels describe trading patterns only, not who is behind a wallet.{" "}
-          <Link href="/method" className="underline hover:text-zinc-300">
-            How it is measured
-          </Link>
-        </p>
       </section>
+
+      {est.length > 0 && (
+        <section className="space-y-3">
+          <h2 className="text-lg font-semibold text-zinc-100">Established pools</h2>
+          <PoolTable pools={est} at={at} />
+        </section>
+      )}
+
+      <p className="text-xs text-zinc-500">
+        Snapshot taken {new Date(generatedAt).toUTCString()}. Labels describe trading patterns only, not who is behind a wallet.{" "}
+        <Link href="/method" className="underline hover:text-zinc-300">
+          How it is measured
+        </Link>
+      </p>
     </div>
   );
 }

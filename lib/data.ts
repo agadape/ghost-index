@@ -14,8 +14,10 @@ export const latestRecord: AttestationRecord | undefined = [...records]
   .sort((a, b) => (a.network === b.network ? 0 : a.network === "mainnet" ? -1 : 1))
   .find((r) => r.day === snapshot.index.day && r.ghostIndexBps === Math.round(snapshot.index.ghostIndex * 10_000));
 
+export const allPools = [...snapshot.pools, ...(snapshot.established?.pools ?? [])];
+
 export function poolByAddress(address: string) {
-  return snapshot.pools.find((p) => p.address === address);
+  return allPools.find((p) => p.address === address);
 }
 
 export function fleetForPool(address: string) {

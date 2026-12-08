@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { LabelChip } from "@/components/LabelChip";
-import { fleetForPool, poolByAddress, snapshot } from "@/lib/data";
+import { allPools, fleetForPool, poolByAddress, snapshot } from "@/lib/data";
 import { age, pct, short, usd } from "@/lib/format";
 
 export function generateStaticParams() {
-  return snapshot.pools.map((p) => ({ address: p.address }));
+  return [...new Set(allPools.map((p) => p.address))].map((address) => ({ address }));
 }
 
 export default async function PoolPage({ params }: PageProps<"/pool/[address]">) {
