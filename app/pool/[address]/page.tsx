@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { LabelChip } from "@/components/LabelChip";
+import { ShareOnX } from "@/components/ShareOnX";
 import { allPools, fleetForPool, poolByAddress, snapshot } from "@/lib/data";
 import { age, pct, short, usd } from "@/lib/format";
 
@@ -28,6 +29,10 @@ export default async function PoolPage({ params }: PageProps<"/pool/[address]">)
           <LabelChip label={pool.label} />
         </div>
         <p className="font-mono text-xs text-zinc-500">{pool.address}</p>
+        <ShareOnX
+          path={`/pool/${pool.address}`}
+          text={`${pool.lookalikeOf ? `A fake "${pool.lookalikeOf}" pool` : pool.name}: ${pct(pool.circularShare)} of its sampled volume is wallets buying and selling back (${usd(pool.volume24hUsd)} reported 24h volume). Ghost Index, built on @coingecko_api data.`}
+        />
         {pool.lookalikeOf && (
           <p className="rounded-md bg-rose-500/10 px-3 py-2 text-sm text-rose-200 ring-1 ring-rose-500/30">
             This symbol is spelled with look-alike letters from other alphabets. It is not {pool.lookalikeOf}.

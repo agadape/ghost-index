@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { OnchainRecord } from "@/components/OnchainRecord";
 import { PoolTable } from "@/components/PoolTable";
+import { ShareOnX } from "@/components/ShareOnX";
 import { latestRecord, snapshot } from "@/lib/data";
 import { pct, usd } from "@/lib/format";
 
@@ -44,6 +45,12 @@ export default function Today() {
           )}
         </div>
         <OnchainRecord record={latestRecord} ghostIndexBps={Math.round(index.ghostIndex * 10_000)} />
+        <ShareOnX
+          path="/"
+          text={`${pct(index.ghostIndex, 1)} of the ${usd(index.volumeUsd)} traded in Solana's top long-tail pools on ${index.day} was the same wallets buying and selling back.${
+            established && established.index.poolsScored > 0 ? ` Established pools: ${pct(established.index.ghostIndex, 1)}.` : ""
+          } Built on @coingecko_api data.`}
+        />
       </section>
 
       {established && established.index.poolsScored > 0 && (
