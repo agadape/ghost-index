@@ -1,9 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { CountUp, Meter, Reveal } from "@/components/app/motion";
+import { WalletFlows } from "@/components/app/WalletFlows";
+import { Heading } from "@/components/landing/Heading";
 import { LabelChip } from "@/components/LabelChip";
 import { ShareOnX } from "@/components/ShareOnX";
 import { allPools, fleetForPool, poolByAddress, snapshot } from "@/lib/data";
-import { age, pct, short, usd } from "@/lib/format";
+import { age, pct, usd } from "@/lib/format";
 
 export function generateStaticParams() {
   return [...new Set(allPools.map((p) => p.address))].map((address) => ({ address }));
@@ -17,100 +20,105 @@ export default async function PoolPage({ params }: PageProps<"/pool/[address]">)
   const at = Date.parse(snapshot.generatedAt);
   const sampledIn = pool.topWallets.reduce((s, w) => s + w.buyUsd, 0);
   const sampledOut = pool.topWallets.reduce((s, w) => s + w.sellUsd, 0);
+  const n = (v: string) => <span className="font-display text-[1.35em] text-cream">{v}</span>;
 
   return (
-    <div className="space-y-8">
-      <div className="space-y-2">
-        <Link href="/today" className="text-sm text-zinc-400 hover:text-zinc-100">
-          ← {snapshot.index.day}
+    <div className="space-y-32">
+      <section>
+        <Link href="/today" className="group inline-flex items-center gap-2 text-sm text-mist transition hover:text-cream">
+          <span className="transition group-hover:-translate-x-1">←</span> All pools on {snapshot.index.day}
         </Link>
-        <div className="flex flex-wrap items-center gap-3">
-          <h1 className="text-3xl font-semibold text-zinc-50">{pool.name}</h1>
+        <div className="mt-10 flex flex-wrap items-center gap-4">
+          <Heading as="h1" parts={[pool.name]} className="text-5xl leading-[1] sm:text-7xl" />
           <LabelChip label={pool.label} />
         </div>
-        <p className="font-mono text-xs text-zinc-500">{pool.address}</p>
-        <ShareOnX
-          path={`/pool/${pool.address}`}
-          text={`${pool.lookalikeOf ? `A look-alike "${pool.lookalikeOf}" pool` : pool.name}: ${pct(pool.circularShare)} of its sampled volume is wallets buying and selling back (${usd(pool.volume24hUsd)} reported 24h volume). Ghost Index, built on @coingecko_api data.`}
-        />
-        {pool.lookalikeOf && (
-          <p className="rounded-md bg-rose-500/10 px-3 py-2 text-sm text-rose-200 ring-1 ring-rose-500/30">
-            This symbol is spelled with look-alike letters from other alphabets. It is not {pool.lookalikeOf}.
-          </p>
-        )}
-      </div>
-
-      <div className="grid gap-3 sm:grid-cols-4">
-        <Stat label="Circular share" value={pct(pool.circularShare)} />
-        <Stat label="24h volume" value={usd(pool.volume24hUsd)} />
-        <Stat label="Pool age" value={age(pool.createdAt, at)} />
-        <Stat label="Jupiter organic" value={pool.jupiterOrganicScore === null ? "—" : String(Math.round(pool.jupiterOrganicScore))} />
-      </div>
-
-      <section className="space-y-2">
-        <h2 className="text-lg font-semibold text-zinc-100">What the sample shows</h2>
-        <ul className="list-disc space-y-1 pl-5 text-zinc-300">
-          <li>
-            {pool.sampledTrades} trades from {pool.sampledWallets} wallets, in {pool.activeWindows} of {pool.totalWindows} one-hour windows over the last 24h
-            {pool.usedLatestTrades ? ", plus the pool's latest trades because the windows were thin" : ""}.
-          </li>
-          <li>
-            The five largest wallets bought {usd(sampledIn)} and sold {usd(sampledOut)}: {pct(pool.top5Share)} of sampled volume.
-          </li>
-          <li>{pct(pool.dustBuyShare)} of buys were worth less than $1.</li>
-          {fleet && (
-            <li>
-              Part of a fleet: {fleet.wallets.length} wallets that traded {fleet.sharedTokenCount} of the same long-tail tokens, seen in {fleet.pools.length} of today&apos;s pools.
-            </li>
-          )}
-        </ul>
-      </section>
-
-      <section className="space-y-2">
-        <h2 className="text-lg font-semibold text-zinc-100">Largest wallets in the sample</h2>
-        <div className="overflow-x-auto rounded-lg ring-1 ring-white/10">
-          <table className="w-full min-w-[520px] text-sm">
-            <thead className="bg-white/5 text-left text-xs uppercase tracking-wide text-zinc-400">
-              <tr>
-                <th className="px-3 py-2">Wallet</th>
-                <th className="px-3 py-2 text-right">Bought</th>
-                <th className="px-3 py-2 text-right">Sold</th>
-                <th className="px-3 py-2 text-right">Trades</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-white/5 font-mono">
-              {pool.topWallets.map((w) => (
-                <tr key={w.wallet}>
-                  <td className="px-3 py-2">
-                    <a className="hover:underline" href={`https://solscan.io/account/${w.wallet}`} target="_blank" rel="noreferrer">
-                      {short(w.wallet)}
-                    </a>
-                  </td>
-                  <td className="px-3 py-2 text-right">{usd(w.buyUsd)}</td>
-                  <td className="px-3 py-2 text-right">{usd(w.sellUsd)}</td>
-                  <td className="px-3 py-2 text-right">{w.trades}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p className="text-xs text-zinc-500">
-          Open the pool on{" "}
-          <a className="underline" href={`https://www.geckoterminal.com/solana/pools/${pool.address}`} target="_blank" rel="noreferrer">
-            GeckoTerminal
-          </a>
-          .
+        <p className="mt-4 break-all font-mono text-xs text-mist/60">
+          {pool.address}
+          {pool.dex ? ` · ${pool.dex}` : ""}
         </p>
-      </section>
-    </div>
-  );
-}
+        {pool.lookalikeOf && (
+          <Reveal className="mt-8 max-w-2xl border-l-2 border-ghost/60 pl-5 text-lg text-cream/90">
+            This symbol is spelled with look-alike letters from other alphabets.{" "}
+            <span className="font-serif text-[1.15em] italic text-ghost">It is not {pool.lookalikeOf}.</span>
+          </Reveal>
+        )}
 
-function Stat({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="rounded-lg bg-white/5 p-4 ring-1 ring-white/10">
-      <p className="text-xs uppercase tracking-wide text-zinc-400">{label}</p>
-      <p className="mt-1 font-mono text-2xl text-zinc-50">{value}</p>
+        {pool.label === "insufficient_data" ? (
+          <Reveal delay={0.2} className="mt-16 max-w-3xl">
+            <p className="font-display text-5xl font-medium leading-[1] tracking-[-0.04em] text-mist sm:text-6xl">Too few trades to judge.</p>
+            <p className="mt-5 text-xl text-mist">
+              Only {pool.sampledTrades} trades turned up in the last 24 hours, so there is no circular share to show. The volume number stands on its own here.
+            </p>
+          </Reveal>
+        ) : (
+        <Reveal delay={0.2} className="mt-16 max-w-4xl">
+          <p className={`font-display text-[clamp(4.5rem,13vw,9rem)] font-medium leading-[0.85] tracking-[-0.05em] ${pool.circularShare >= 0.5 ? "text-ghost [text-shadow:0_0_50px_rgba(201,191,255,0.35)]" : "text-real"}`}>
+            <CountUp to={pool.circularShare} kind="pct" />
+          </p>
+          <p className="mt-4 text-xl text-mist">of the sampled volume was wallets buying and selling back to where they started.</p>
+          <Meter ghost={pool.circularShare} className="mt-10 h-3" delay={0.3} />
+        </Reveal>
+        )}
+
+        <Reveal delay={0.3} className="mt-12 max-w-4xl text-lg leading-relaxed text-mist sm:leading-loose">
+          It reported {n(usd(pool.volume24hUsd))} in 24 hours, is {n(age(pool.createdAt, at))} old
+          {pool.reserveUsd > 1 ? <> and holds {n(usd(pool.reserveUsd))} of liquidity</> : null}. Jupiter&apos;s organic score:{" "}
+          {n(pool.jupiterOrganicScore === null ? "none" : String(Math.round(pool.jupiterOrganicScore)))}.
+        </Reveal>
+        <Reveal delay={0.4} className="mt-10">
+          <ShareOnX
+            path={`/pool/${pool.address}`}
+            text={`${pool.lookalikeOf ? `A look-alike "${pool.lookalikeOf}" pool` : pool.name}: ${pct(pool.circularShare)} of its sampled volume is wallets buying and selling back (${usd(pool.volume24hUsd)} reported 24h volume). Ghost Index, built on @coingecko_api data.`}
+          />
+        </Reveal>
+      </section>
+
+      <section>
+        <Heading parts={["Follow ", ["the money.", "text-real"]]} className="text-4xl leading-[1.05] sm:text-6xl" />
+        <Reveal delay={0.2} className="mt-6 max-w-2xl text-lg leading-relaxed text-mist">
+          The largest wallets in the sample. When the two wings match, the wallet sold back what it bought and ended where it started.
+        </Reveal>
+        <Reveal delay={0.3} className="mt-12">
+          <WalletFlows flows={pool.topWallets} />
+        </Reveal>
+        <Reveal className="mt-6 text-sm text-mist/70">
+          Open the pool on{" "}
+          <a className="text-mist underline decoration-white/20 underline-offset-4 hover:text-cream" href={`https://www.geckoterminal.com/solana/pools/${pool.address}`} target="_blank" rel="noreferrer">
+            GeckoTerminal ↗
+          </a>
+        </Reveal>
+      </section>
+
+      <section>
+        <Heading parts={["What the ", ["sample", "text-ghost"], " shows."]} className="text-4xl leading-[1.05] sm:text-6xl" />
+        <div className="mt-12 max-w-3xl divide-y divide-white/[0.06] border-y border-white/[0.06]">
+          {[
+            <>
+              {n(String(pool.sampledTrades))} trades from {n(String(pool.sampledWallets))} wallets, in {pool.activeWindows} of {pool.totalWindows} one-hour windows over the last 24
+              hours{pool.usedLatestTrades ? ", plus the pool's latest trades because the windows were thin" : ""}.
+            </>,
+            <>
+              The five largest wallets bought {n(usd(sampledIn))} and sold {n(usd(sampledOut))}: {pct(pool.top5Share)} of sampled volume.
+            </>,
+            <>{n(pct(pool.dustBuyShare))} of buys were worth less than $1.</>,
+            ...(fleet
+              ? [
+                  <>
+                    Part of a fleet: {n(String(fleet.wallets.length))} wallets that traded {n(String(fleet.sharedTokenCount))} of the same long-tail tokens, seen in{" "}
+                    {fleet.pools.length} of today&apos;s pools.{" "}
+                    <Link href="/fleets" className="text-ghost hover:underline">
+                      See the fleet →
+                    </Link>
+                  </>,
+                ]
+              : []),
+          ].map((line, i) => (
+            <Reveal key={i} delay={i * 0.08} className="py-6 text-lg leading-relaxed text-mist">
+              {line}
+            </Reveal>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

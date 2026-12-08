@@ -35,33 +35,46 @@ export function OnchainRecord({ record, ghostIndexBps }: { record?: AttestationR
     };
   }, [record, ghostIndexBps]);
 
-  if (state.kind === "none") return <p className="text-xs text-zinc-500">This snapshot is not recorded on Solana yet.</p>;
+  if (state.kind === "none") return <p className="text-sm text-mist/70">This snapshot is not recorded on Solana yet.</p>;
   if (!record) return null;
   const net = record.network === "mainnet" ? "Solana mainnet" : "Solana devnet";
+  const tone = state.kind === "ok" ? (state.matches ? "bg-real" : "bg-ghost") : state.kind === "error" ? "bg-mist" : "bg-ghost";
+  const link = "text-mist underline decoration-white/20 underline-offset-4 transition hover:text-cream";
   return (
-    <div className="rounded-lg bg-white/5 p-3 text-sm ring-1 ring-white/10">
-      {state.kind === "loading" && <p className="text-zinc-400">Reading this day&apos;s record from {net}…</p>}
-      {state.kind === "error" && <p className="text-amber-300">Could not read the record from {net}: {state.message}</p>}
-      {state.kind === "ok" && (
-        <p className={state.matches ? "text-emerald-300" : "text-rose-300"}>
-          {state.matches ? "✓" : "✗"} Read just now from {net}: {(state.data.ghost_index_bps / 100).toFixed(2)}% on {state.data.day}, method{" "}
-          {state.data.method}, snapshot hash {state.data.snapshot_sha256.slice(0, 12)}…{" "}
-          {state.matches ? "matches this page." : "does not match this page."}
+    <div className="flex gap-4 border-l border-white/10 pl-5">
+      <span className="relative mt-2 flex h-2 w-2 shrink-0">
+        {state.kind === "loading" && <span className={`absolute inline-flex h-full w-full animate-ping rounded-full opacity-60 ${tone}`} />}
+        <span className={`relative h-2 w-2 rounded-full ${tone} shadow-[0_0_10px_currentColor]`} />
+      </span>
+      <div className="space-y-1.5">
+        {state.kind === "loading" && <p className="text-mist">Reading this day&apos;s record from {net}…</p>}
+        {state.kind === "error" && <p className="text-mist">Could not read the record from {net}: {state.message}</p>}
+        {state.kind === "ok" && (
+          <p className="leading-relaxed text-cream/90">
+            {state.matches ? "Read just now from " : "Read from "}
+            {net}: <span className={state.matches ? "text-real" : "text-ghost"}>{(state.data.ghost_index_bps / 100).toFixed(2)}%</span> on {state.data.day}, method{" "}
+            {state.data.method}, fingerprint <span className="font-mono text-sm text-mist">{state.data.snapshot_sha256.slice(0, 12)}…</span>{" "}
+            {state.matches ? (
+              <span className="font-serif text-[1.05em] italic text-real">matches this page.</span>
+            ) : (
+              <span className="font-serif text-[1.05em] italic text-ghost">does not match this page.</span>
+            )}
+          </p>
+        )}
+        <p className="text-xs text-mist/70">
+          <a className={link} href={explorerAccount(record.attestation, record.network)} target="_blank" rel="noreferrer">
+            Attestation account
+          </a>{" "}
+          ·{" "}
+          <a className={link} href={explorerTx(record.signature, record.network)} target="_blank" rel="noreferrer">
+            Transaction
+          </a>{" "}
+          · Solana Attestation Service · snapshot{" "}
+          <a className={link} href={`https://github.com/agadape/ghost-index/blob/main/daily/${record.snapshotFile}`} target="_blank" rel="noreferrer">
+            daily/{record.snapshotFile}
+          </a>
         </p>
-      )}
-      <p className="mt-1 text-xs text-zinc-500">
-        <a className="underline hover:text-zinc-300" href={explorerAccount(record.attestation, record.network)} target="_blank" rel="noreferrer">
-          Attestation account
-        </a>{" "}
-        ·{" "}
-        <a className="underline hover:text-zinc-300" href={explorerTx(record.signature, record.network)} target="_blank" rel="noreferrer">
-          Transaction
-        </a>{" "}
-        · Solana Attestation Service · snapshot file{" "}
-        <a className="underline hover:text-zinc-300" href={`https://github.com/agadape/ghost-index/blob/main/daily/${record.snapshotFile}`} target="_blank" rel="noreferrer">
-          daily/{record.snapshotFile}
-        </a>
-      </p>
+      </div>
     </div>
   );
 }

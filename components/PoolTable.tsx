@@ -3,41 +3,53 @@ import { LabelChip } from "@/components/LabelChip";
 import { age, pct, usd } from "@/lib/format";
 import type { PoolRow } from "@/lib/ghost/snapshot";
 
+// A ledger rather than a boxed table: hairline rows, and each pool's volume drawn as real (amber) vs circular (lilac).
 export function PoolTable({ pools, at }: { pools: PoolRow[]; at: number }) {
   return (
-    <div className="overflow-x-auto rounded-lg ring-1 ring-white/10">
-      <table className="w-full min-w-[720px] text-sm">
-        <thead className="bg-white/5 text-left text-xs uppercase tracking-wide text-zinc-400">
-          <tr>
-            <th className="px-3 py-2">Pool</th>
-            <th className="px-3 py-2">Label</th>
-            <th className="px-3 py-2 text-right">Circular</th>
-            <th className="px-3 py-2 text-right">24h volume</th>
-            <th className="px-3 py-2 text-right">Liquidity</th>
-            <th className="px-3 py-2 text-right">Age</th>
-            <th className="px-3 py-2 text-right">Jupiter organic</th>
+    <div className="-mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0">
+      <table className="w-full min-w-[760px] text-sm">
+        <thead className="text-left text-[13px] text-mist/70">
+          <tr className="border-b border-white/[0.08]">
+            <th className="py-3 pr-4 font-normal">Pool</th>
+            <th className="py-3 pr-4 font-normal">Pattern</th>
+            <th className="w-[22%] py-3 pr-4 font-normal">Real vs circular</th>
+            <th className="py-3 pr-4 text-right font-normal">24h volume</th>
+            <th className="py-3 pr-4 text-right font-normal">Liquidity</th>
+            <th className="py-3 pr-4 text-right font-normal">Age</th>
+            <th className="py-3 text-right font-normal">Jupiter</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-white/5">
-          {pools.map((p) => (
-            <tr key={p.address} className="hover:bg-white/5">
-              <td className="px-3 py-2">
-                <Link href={`/pool/${p.address}`} className="text-zinc-100 hover:underline">
-                  {p.name}
-                </Link>
-                <span className="ml-2 text-xs text-zinc-500">{p.dex}</span>
-                {p.lookalikeOf && <span className="ml-2 rounded bg-rose-500/15 px-1.5 py-0.5 text-xs text-rose-300">not {p.lookalikeOf}</span>}
-              </td>
-              <td className="px-3 py-2">
-                <LabelChip label={p.label} />
-              </td>
-              <td className="px-3 py-2 text-right font-mono">{pct(p.circularShare)}</td>
-              <td className="px-3 py-2 text-right font-mono">{usd(p.volume24hUsd)}</td>
-              <td className="px-3 py-2 text-right font-mono">{p.reserveUsd > 1 ? usd(p.reserveUsd) : "—"}</td>
-              <td className="px-3 py-2 text-right font-mono">{age(p.createdAt, at)}</td>
-              <td className="px-3 py-2 text-right font-mono">{p.jupiterOrganicScore === null ? "—" : Math.round(p.jupiterOrganicScore)}</td>
-            </tr>
-          ))}
+        <tbody>
+          {pools.map((p) => {
+            const real = Math.max(0, 1 - p.circularShare);
+            return (
+              <tr key={p.address} className="group border-b border-white/[0.05] transition-colors hover:bg-white/[0.025]">
+                <td className="py-3.5 pr-4">
+                  <Link href={`/pool/${p.address}`} className="inline-flex items-baseline gap-2">
+                    <span className="font-display text-[15px] font-medium tracking-[-0.01em] text-cream transition group-hover:text-ghost">{p.name}</span>
+                    <span className="text-xs text-mist/50">{p.dex}</span>
+                  </Link>
+                  {p.lookalikeOf && <span className="ml-2 font-serif text-sm italic text-ghost">not {p.lookalikeOf}</span>}
+                </td>
+                <td className="py-3.5 pr-4">
+                  <LabelChip label={p.label} />
+                </td>
+                <td className="py-3.5 pr-4">
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-1.5 flex-1 overflow-hidden rounded-full bg-white/[0.05]">
+                      <span className="h-full bg-real" style={{ width: `${real * 100}%` }} />
+                      <span className="h-full bg-ghost/70" style={{ width: `${p.circularShare * 100}%` }} />
+                    </div>
+                    <span className="w-10 text-right font-mono text-xs text-mist">{pct(p.circularShare)}</span>
+                  </div>
+                </td>
+                <td className="py-3.5 pr-4 text-right font-mono text-cream/90">{usd(p.volume24hUsd)}</td>
+                <td className="py-3.5 pr-4 text-right font-mono text-mist">{p.reserveUsd > 1 ? usd(p.reserveUsd) : "—"}</td>
+                <td className="py-3.5 pr-4 text-right font-mono text-mist">{age(p.createdAt, at)}</td>
+                <td className="py-3.5 text-right font-mono text-mist">{p.jupiterOrganicScore === null ? "—" : Math.round(p.jupiterOrganicScore)}</td>
+              </tr>
+            );
+          })}
         </tbody>
       </table>
     </div>

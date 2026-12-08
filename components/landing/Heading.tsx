@@ -9,8 +9,8 @@ const ACCENT = "font-serif font-normal italic tracking-normal text-[1.08em]";
 type Part = string | [string, string];
 
 // Headings rise word by word out of a mask, the way a title card comes up in a film.
-export function Heading({ parts, className = "", as = "h2" }: { parts: Part[]; className?: string; as?: "h2" | "p" }) {
-  const Tag = as === "h2" ? motion.h2 : motion.p;
+export function Heading({ parts, className = "", as = "h2" }: { parts: Part[]; className?: string; as?: "h1" | "h2" | "p" }) {
+  const Tag = as === "h1" ? motion.h1 : as === "h2" ? motion.h2 : motion.p;
   let n = 0;
   return (
     <Tag

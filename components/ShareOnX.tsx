@@ -7,9 +7,9 @@ export function ShareOnX({ text, path }: { text: string; path: string }) {
       href={href}
       target="_blank"
       rel="noreferrer"
-      className="inline-flex items-center gap-2 rounded-md bg-zinc-100 px-3 py-1.5 text-sm font-medium text-zinc-900 hover:bg-white"
+      className="group inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium text-cream ring-1 ring-white/15 transition hover:bg-white/[0.06] hover:ring-white/30"
     >
-      Share on X
+      Share on X <span className="inline-block transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
     </a>
   );
 }

@@ -1,12 +1,17 @@
 import Link from "next/link";
+import { CountUp, Meter, Reveal } from "@/components/app/motion";
+import { PoolCrowd } from "@/components/app/PoolCrowd";
+import { Heading } from "@/components/landing/Heading";
 import { OnchainRecord } from "@/components/OnchainRecord";
 import { PoolTable } from "@/components/PoolTable";
 import { ShareOnX } from "@/components/ShareOnX";
+import { TrendChart } from "@/components/TrendChart";
 import { crossCheck, JUP_HIGH, JUP_LOW } from "@/lib/crosscheck";
 import { latestRecord, snapshot } from "@/lib/data";
 import { pct, usd } from "@/lib/format";
 import { readHistory } from "@/lib/history";
-import { TrendChart } from "@/components/TrendChart";
+
+export const metadata = { title: "Today · Ghost Index" };
 
 // The committed daily snapshots do not change between requests, so they are read once.
 const history = readHistory();
@@ -20,136 +25,182 @@ export default function Today() {
   const est = established ? byVolume(established.pools.filter((p) => p.label !== "insufficient_data")) : [];
   const biggestFleet = fleets[0];
   const xc = crossCheck([...pools, ...(established?.pools ?? [])].filter((p, i, all) => all.findIndex((q) => q.address === p.address) === i));
+  const ghostVolume = index.volumeUsd * index.ghostIndex;
+  const realVolume = index.volumeUsd - ghostVolume;
+  const hasEstablished = !!established && established.index.poolsScored > 0;
 
   return (
-    <div className="space-y-10">
-      <section className="space-y-3">
-        <p className="text-sm text-zinc-400">
-          {index.day} · {index.poolsScored} long-tail Solana pools with the most 24h volume
+    <div className="space-y-40">
+      <section>
+        <p className="breathe font-display text-[clamp(5.5rem,19vw,14rem)] font-medium leading-[0.82] tracking-[-0.06em] text-ghost [text-shadow:0_0_60px_rgba(201,191,255,0.35)]">
+          <CountUp to={index.ghostIndex} kind="pct" digits={1} />
         </p>
-        <h1 className="text-6xl font-semibold tracking-tight text-zinc-50 sm:text-7xl">{pct(index.ghostIndex, 1)}</h1>
-        <p className="max-w-2xl text-lg text-zinc-300">
-          of their {usd(index.volumeUsd)} in 24h volume came from wallets that bought and then sold back to where they started.
-        </p>
-        <div className="flex flex-wrap gap-6 pt-2 text-sm text-zinc-400">
-          <span>
-            <b className="text-rose-300">{index.circularPools}</b> circular pools ({usd(index.circularVolumeUsd)})
-          </span>
-          <span>
-            <b className="text-violet-300">{index.dustPools ?? 0}</b> dust buys
-          </span>
-          <span>
-            <b className="text-amber-300">{index.botDominatedPools}</b> bot-dominated
-          </span>
-          <span>
-            <b className="text-emerald-300">{index.organicPools}</b> organic
-          </span>
-          {biggestFleet && (
-            <Link href="/fleets" className="hover:text-zinc-200">
-              largest fleet: <b className="text-zinc-200">{biggestFleet.wallets.length}</b> wallets sharing{" "}
-              <b className="text-zinc-200">{biggestFleet.sharedTokenCount}</b> tokens →
-            </Link>
-          )}
-        </div>
-        <OnchainRecord record={latestRecord} ghostIndexBps={Math.round(index.ghostIndex * 10_000)} />
-        <ShareOnX
-          path="/"
-          text={`${pct(index.ghostIndex, 1)} of the ${usd(index.volumeUsd)} traded in Solana's top long-tail pools on ${index.day} was the same wallets buying and selling back.${
-            established && established.index.poolsScored > 0 ? ` Established pools: ${pct(established.index.ghostIndex, 1)}.` : ""
-          } Built on @coingecko_api data.`}
+        <Heading
+          as="h1"
+          parts={[`of the ${usd(index.volumeUsd)} traded in Solana's ${index.poolsScored} busiest long-tail pools on ${index.day} `, ["went in a circle.", "text-ghost"]]}
+          className="mt-8 max-w-4xl text-3xl leading-[1.1] sm:text-5xl"
         />
-      </section>
-
-      {established && established.index.poolsScored > 0 && (
-        <section className="grid gap-3 sm:grid-cols-2">
-          <div className="rounded-lg bg-rose-500/10 p-4 ring-1 ring-rose-500/20">
-            <p className="text-xs uppercase tracking-wide text-rose-200/80">Top-volume long-tail pools</p>
-            <p className="mt-1 font-mono text-3xl text-rose-100">{pct(index.ghostIndex, 1)}</p>
-            <p className="text-sm text-zinc-400">circular · {index.poolsScored} pools · {usd(index.volumeUsd)}</p>
-          </div>
-          <div className="rounded-lg bg-emerald-500/10 p-4 ring-1 ring-emerald-500/20">
-            <p className="text-xs uppercase tracking-wide text-emerald-200/80">Established pools (≥ $50k liquidity, ≥ 7 days)</p>
-            <p className="mt-1 font-mono text-3xl text-emerald-100">{pct(established.index.ghostIndex, 1)}</p>
-            <p className="text-sm text-zinc-400">
-              circular · {established.index.poolsScored} pools · {usd(established.index.volumeUsd)}
+        <Reveal delay={0.3} className="mt-14 max-w-4xl">
+          <Meter ghost={index.ghostIndex} className="h-3" delay={0.2} />
+          <div className="mt-4 flex flex-wrap justify-between gap-4 text-mist">
+            <p>
+              <span className="font-display text-2xl text-real">{usd(realVolume)}</span> stayed real
+            </p>
+            <p>
+              <span className="font-display text-2xl text-ghost">{usd(ghostVolume)}</span> bought and sold back by the same wallets
             </p>
           </div>
-          <p className="text-sm text-zinc-400 sm:col-span-2">
-            The pools at the top of the volume rankings are mostly hours old and trade with themselves. Pools that have held liquidity for a
-            week look very different.
-          </p>
+        </Reveal>
+        <Reveal delay={0.5} className="mt-14 max-w-3xl space-y-8">
+          <OnchainRecord record={latestRecord} ghostIndexBps={Math.round(index.ghostIndex * 10_000)} />
+          <div className="flex flex-wrap items-center gap-4">
+            <Link href="/check" className="rounded-full bg-real px-6 py-3 text-sm font-semibold text-ink shadow-[0_0_30px_rgba(255,181,71,0.35)] transition hover:bg-[#ffc46b]">
+              Check a token
+            </Link>
+            <ShareOnX
+              path="/"
+              text={`${pct(index.ghostIndex, 1)} of the ${usd(index.volumeUsd)} traded in Solana's top long-tail pools on ${index.day} was the same wallets buying and selling back.${
+                hasEstablished ? ` Established pools: ${pct(established.index.ghostIndex, 1)}.` : ""
+              } Built on @coingecko_api data.`}
+            />
+          </div>
+        </Reveal>
+      </section>
+
+      <section>
+        <Heading parts={[`${labeled.length} pools, `, ["one figure each.", "text-ghost"]]} className="text-4xl leading-[1.05] sm:text-6xl" />
+        <Reveal delay={0.2} className="mt-6 max-w-2xl text-lg leading-relaxed text-mist">
+          Each pool that had enough trades to judge, sized by what it reported in 24 hours. Hover one to see its name, click it to see its wallets.
+        </Reveal>
+        <Reveal delay={0.3} className="mt-14">
+          <PoolCrowd pools={labeled.map((p) => ({ address: p.address, name: p.name, label: p.label, volume: p.volume24hUsd }))} />
+        </Reveal>
+        {biggestFleet && (
+          <Reveal delay={0.2} className="mt-12">
+            <Link href="/fleets" className="group inline-flex flex-wrap items-baseline gap-x-2 text-lg text-mist">
+              The largest fleet today:
+              <span className="font-display text-2xl text-cream">{biggestFleet.wallets.length}</span> wallets sharing
+              <span className="font-display text-2xl text-cream">{biggestFleet.sharedTokenCount}</span> tokens
+              <span className="text-ghost transition group-hover:translate-x-1">→</span>
+            </Link>
+          </Reveal>
+        )}
+      </section>
+
+      {hasEstablished && (
+        <section>
+          <Heading parts={["Give a pool a week, ", ["and the ghosts leave.", "text-real"]]} className="max-w-4xl text-4xl leading-[1.05] sm:text-6xl" />
+          <div className="mt-16 space-y-14">
+            {[
+              { name: "Top-volume long-tail pools", note: `${index.poolsScored} pools · ${usd(index.volumeUsd)} · most are hours old`, share: index.ghostIndex },
+              { name: "Established pools", note: `${established.index.poolsScored} pools · ${usd(established.index.volumeUsd)} · at least $50k liquidity and 7 days old`, share: established.index.ghostIndex },
+            ].map((row, i) => (
+              <Reveal key={row.name} delay={i * 0.15}>
+                <div className="flex flex-wrap items-end justify-between gap-4">
+                  <div>
+                    <p className="font-display text-2xl tracking-[-0.02em] text-cream">{row.name}</p>
+                    <p className="mt-1 text-mist">{row.note}</p>
+                  </div>
+                  <p className={`font-display text-6xl font-medium tracking-[-0.04em] sm:text-7xl ${row.share >= 0.5 ? "text-ghost" : "text-real"}`}>
+                    <CountUp to={row.share} kind="pct" digits={1} delay={0.2 + i * 0.15} />
+                  </p>
+                </div>
+                <Meter ghost={row.share} className="mt-5 h-2.5" delay={0.2 + i * 0.15} />
+              </Reveal>
+            ))}
+          </div>
+          <Reveal className="mt-10 max-w-2xl text-lg leading-relaxed text-mist">
+            The pools at the top of the volume rankings are mostly hours old and trade with themselves. Pools that have held liquidity for a week look very
+            different.
+          </Reveal>
         </section>
       )}
 
-      <section className="space-y-3">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="text-lg font-semibold text-zinc-100">By day</h2>
-          <p className="text-xs text-zinc-400">
-            <span className="text-rose-300">●</span> top-volume pools <span className="ml-3 text-emerald-300">●</span> established pools
-          </p>
-        </div>
-        <TrendChart points={history} />
+      <section>
+        <Heading parts={["The index, ", ["day by day.", "text-ghost"]]} className="text-4xl leading-[1.05] sm:text-6xl" />
+        <Reveal delay={0.2} className="mt-6 max-w-2xl text-lg leading-relaxed text-mist">
+          A new point lands every day at 00:30 UTC, and each one is signed onto Solana the same morning.
+        </Reveal>
+        <Reveal delay={0.3} className="mt-12">
+          <TrendChart points={history} />
+        </Reveal>
       </section>
 
-      <section className="space-y-3">
-        <div className="flex items-baseline justify-between gap-4">
-          <h2 className="text-lg font-semibold text-zinc-100">Top-volume pools</h2>
-          <Link href="/check" className="text-sm text-zinc-400 underline hover:text-zinc-100">
-            Check a token before you buy →
+      <section>
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <Heading parts={["Every pool, ", ["ranked by what it claims.", "text-ghost"]]} className="max-w-3xl text-4xl leading-[1.05] sm:text-6xl" />
+          <Link href="/check" className="group text-sm font-medium text-ghost">
+            Check a token before you buy <span className="inline-block transition group-hover:translate-x-1">→</span>
           </Link>
         </div>
-        <PoolTable pools={labeled} at={at} />
+        <Reveal delay={0.2} className="mt-12">
+          <PoolTable pools={labeled} at={at} />
+        </Reveal>
         {thin.length > 0 && (
-          <details className="text-sm text-zinc-400">
-            <summary className="cursor-pointer">
-              {thin.length} more pools had too few trades to label ({usd(thin.reduce((s, p) => s + p.volume24hUsd, 0))} reported 24h volume)
-            </summary>
-            <ul className="mt-2 grid gap-1 sm:grid-cols-2">
-              {thin.map((p) => (
-                <li key={p.address}>
-                  {p.name} · {usd(p.volume24hUsd)} · {p.sampledTrades} trades
-                  {p.lookalikeOf && <span className="ml-2 text-rose-300">not {p.lookalikeOf}</span>}
-                </li>
-              ))}
-            </ul>
-          </details>
+          <Reveal className="mt-8">
+            <details className="group text-mist">
+              <summary className="cursor-pointer list-none text-sm transition hover:text-cream">
+                <span className="mr-2 inline-block transition group-open:rotate-90">›</span>
+                {thin.length} more pools had too few trades to label ({usd(thin.reduce((s, p) => s + p.volume24hUsd, 0))} reported 24h volume)
+              </summary>
+              <ul className="mt-4 grid gap-x-8 gap-y-2 text-sm sm:grid-cols-2 lg:grid-cols-3">
+                {thin.map((p) => (
+                  <li key={p.address} className="flex items-baseline justify-between gap-3 border-b border-white/[0.05] pb-2">
+                    <Link href={`/pool/${p.address}`} className="text-cream/80 hover:text-cream">
+                      {p.name}
+                      {p.lookalikeOf && <span className="ml-2 font-serif italic text-ghost">not {p.lookalikeOf}</span>}
+                    </Link>
+                    <span className="font-mono text-xs text-mist/70">
+                      {usd(p.volume24hUsd)} · {p.sampledTrades} trades
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          </Reveal>
         )}
       </section>
 
       {est.length > 0 && (
-        <section className="space-y-3">
-          <h2 className="text-lg font-semibold text-zinc-100">Established pools</h2>
-          <PoolTable pools={est} at={at} />
+        <section>
+          <Heading parts={["The ", ["established", "text-real"], " pools."]} className="text-4xl leading-[1.05] sm:text-6xl" />
+          <Reveal delay={0.2} className="mt-12">
+            <PoolTable pools={est} at={at} />
+          </Reveal>
         </section>
       )}
 
-      <section className="space-y-3">
-        <h2 className="text-lg font-semibold text-zinc-100">Cross-check with Jupiter</h2>
-        <p className="max-w-3xl text-sm text-zinc-300">
-          Jupiter&apos;s Organic Score rates the same tokens with its own method, which is not public. Of {xc.circularWithScore} pools we label
-          Circular, <b className="text-zinc-100">{xc.circularJupLow}</b> also get a Jupiter score under {JUP_LOW}. Of {xc.organicWithScore} pools we
-          label Organic, <b className="text-zinc-100">{xc.organicJupHigh}</b> get {JUP_HIGH} or more. Where the two disagree, the evidence is one
-          click away:
-        </p>
-        {xc.disagreements.length > 0 ? (
-          <ul className="space-y-1 text-sm text-zinc-300">
-            {xc.disagreements.slice(0, 6).map(({ pool, reason }) => (
-              <li key={pool.address}>
-                <Link href={`/pool/${pool.address}`} className="text-zinc-100 underline">
-                  {pool.name}
-                </Link>{" "}
-                ({pool.dex}): {reason}.
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p className="text-sm text-zinc-400">No disagreements today.</p>
-        )}
+      <section>
+        <Heading parts={["A second opinion ", ["from Jupiter.", "text-real"]]} className="text-4xl leading-[1.05] sm:text-6xl" />
+        <Reveal delay={0.2} className="mt-6 max-w-3xl text-lg leading-relaxed text-mist">
+          Jupiter&apos;s Organic Score rates the same tokens with its own method, which is not public. Of {xc.circularWithScore} pools labelled Circular here,{" "}
+          <span className="font-display text-2xl text-ghost">{xc.circularJupLow}</span> also score under {JUP_LOW} on Jupiter. Of {xc.organicWithScore} labelled
+          Organic, <span className="font-display text-2xl text-real">{xc.organicJupHigh}</span> score {JUP_HIGH} or more. Where the two disagree, the evidence is
+          one click away.
+        </Reveal>
+        <Reveal delay={0.3} className="mt-10">
+          {xc.disagreements.length > 0 ? (
+            <ul className="max-w-4xl">
+              {xc.disagreements.slice(0, 6).map(({ pool, reason }) => (
+                <li key={pool.address} className="border-b border-white/[0.06]">
+                  <Link href={`/pool/${pool.address}`} className="group flex flex-wrap items-baseline gap-x-4 gap-y-1 py-4">
+                    <span className="font-display text-xl text-cream transition group-hover:text-ghost">{pool.name}</span>
+                    <span className="text-sm text-mist/60">{pool.dex}</span>
+                    <span className="flex-1 text-mist">{reason}</span>
+                    <span className="text-ghost transition group-hover:translate-x-1">→</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="text-mist">No disagreements today.</p>
+          )}
+        </Reveal>
       </section>
 
-      <p className="text-xs text-zinc-500">
+      <p className="max-w-3xl text-sm text-mist/60">
         Snapshot taken {new Date(generatedAt).toUTCString()}. Labels describe trading patterns only, not who is behind a wallet.{" "}
-        <Link href="/method" className="underline hover:text-zinc-300">
+        <Link href="/method" className="text-mist underline decoration-white/20 underline-offset-4 hover:text-cream">
           How it is measured
         </Link>
       </p>

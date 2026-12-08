@@ -16,12 +16,22 @@ export const LABEL_TEXT: Record<string, string> = {
   insufficient_data: "Not enough data",
 };
 
+// The landing's colours: lilac is volume that went in a circle, amber is volume that stayed real.
 export const LABEL_CLASS: Record<string, string> = {
-  circular: "bg-rose-500/15 text-rose-300 ring-rose-500/30",
-  dust: "bg-violet-500/15 text-violet-300 ring-violet-500/30",
-  bot_dominated: "bg-amber-500/15 text-amber-300 ring-amber-500/30",
-  organic: "bg-emerald-500/15 text-emerald-300 ring-emerald-500/30",
-  insufficient_data: "bg-zinc-500/15 text-zinc-400 ring-zinc-500/30",
+  circular: "bg-ghost/[0.12] text-ghost ring-ghost/30",
+  dust: "bg-ghost-deep/[0.16] text-[#b4a9ff] ring-ghost-deep/40",
+  bot_dominated: "bg-cream/[0.08] text-cream/90 ring-cream/25",
+  organic: "bg-real/[0.12] text-real ring-real/35",
+  insufficient_data: "bg-white/[0.04] text-mist/70 ring-white/10",
+};
+
+// Solid colour per label, for glyphs and dots.
+export const LABEL_COLOR: Record<string, string> = {
+  circular: "#c9bfff",
+  dust: "#8b7cf6",
+  bot_dominated: "#e9e3d6",
+  organic: "#ffb547",
+  insufficient_data: "#5d5873",
 };
 
 export function ageHours(createdAt?: string, at = Date.now()): number | null {

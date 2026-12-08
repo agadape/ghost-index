@@ -1,4 +1,6 @@
 import { snapshot } from "@/lib/data";
+import { Reveal } from "@/components/app/motion";
+import { Heading } from "@/components/landing/Heading";
 import { Checker } from "./Checker";
 
 export const metadata = { title: "Check a token · Ghost Index" };
@@ -18,15 +20,15 @@ function examples() {
 
 export default function CheckPage() {
   return (
-    <div className="space-y-6">
-      <div className="space-y-2">
-        <h1 className="text-3xl font-semibold text-zinc-50">Check a token before you buy</h1>
-        <p className="max-w-2xl text-zinc-300">
-          Paste a Solana token mint or pool address. Ghost Index reads its last 24 hours of trades from CoinGecko and shows how much of the
-          volume came from wallets that bought and sold back to flat.
-        </p>
-      </div>
-      <Checker examples={examples()} />
+    <div className="max-w-5xl">
+      <Heading as="h1" parts={["Check a token ", ["before you trust its volume.", "text-ghost"]]} className="max-w-4xl text-5xl leading-[1.02] sm:text-7xl" />
+      <Reveal delay={0.25} className="mt-8 max-w-2xl text-lg leading-relaxed text-mist">
+        Paste a Solana token mint or pool address. Ghost Index reads its last 24 hours of trades from the CoinGecko API and shows how much of the volume came
+        from wallets that bought and sold back to where they started.
+      </Reveal>
+      <Reveal delay={0.4} className="mt-16">
+        <Checker examples={examples()} />
+      </Reveal>
     </div>
   );
 }
