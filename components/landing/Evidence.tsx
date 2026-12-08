@@ -189,9 +189,12 @@ export function Fleet({ wallets, featured, tokens, pools }: { wallets: number; f
         That wallet is one of {wallets} that trade the same {tokens} long-tail tokens between them. Ghost Index finds groups like this every day.
       </motion.p>
 
+      {/* The constellation turns as one composited layer (the rotation sits on the <svg> itself, which
+          the GPU can spin without repainting ~300 shapes). The clip box matches the old SVG viewport. */}
+      <div className="relative mx-auto mt-8 w-full max-w-5xl overflow-hidden">
       <motion.svg
         viewBox="0 0 800 560"
-        className="mx-auto mt-8 w-full max-w-5xl"
+        className="block w-full animate-[spin_240s_linear_infinite] will-change-transform motion-reduce:animate-none"
         role="img"
         aria-label={`${wallets} wallets connected to ${tokens} tokens`}
         initial="hidden"
@@ -205,7 +208,7 @@ export function Fleet({ wallets, featured, tokens, pools }: { wallets: number; f
           </radialGradient>
         </defs>
         <circle cx={cx} cy={cy} r="200" fill="url(#fleet-glow)" />
-        <g className="origin-center animate-[spin_240s_linear_infinite] motion-reduce:animate-none" style={{ transformOrigin: `${cx}px ${cy}px` }}>
+        <g>
           {edges.map(([t, w], k) => (
             <motion.line
               key={k}
@@ -237,10 +240,13 @@ export function Fleet({ wallets, featured, tokens, pools }: { wallets: number; f
             </motion.g>
           ))}
         </g>
+      </motion.svg>
+      <svg viewBox="0 0 800 560" className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden>
         <text x={cx} y={cy + 44} textAnchor="middle" className="fill-real font-mono text-[12px]">
           {featured}
         </text>
-      </motion.svg>
+      </svg>
+      </div>
 
       <div className="mt-4 flex flex-wrap items-baseline justify-center gap-x-10 gap-y-3 text-mist">
         <p>

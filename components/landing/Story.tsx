@@ -186,7 +186,7 @@ function Seal({ text, children }: { text: string; children: React.ReactNode }) {
   return (
     <div className="relative mx-auto flex h-[300px] w-[300px] items-center justify-center sm:h-[380px] sm:w-[380px]">
       <div className="absolute inset-10 rounded-full bg-[radial-gradient(circle,rgba(139,124,246,0.22),transparent_70%)]" />
-      <svg viewBox="0 0 400 400" className="absolute inset-0 h-full w-full animate-[spin_70s_linear_infinite] motion-reduce:animate-none" aria-hidden>
+      <svg viewBox="0 0 400 400" className="absolute inset-0 h-full w-full animate-[spin_70s_linear_infinite] will-change-transform motion-reduce:animate-none" aria-hidden>
         <defs>
           <path id="seal-ring" d="M200,200 m-168,0 a168,168 0 1,1 336,0 a168,168 0 1,1 -336,0" />
         </defs>

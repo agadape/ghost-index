@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { PerspectiveCamera } from "@react-three/drei";
 import { Bloom, EffectComposer, Vignette } from "@react-three/postprocessing";
@@ -17,6 +17,11 @@ function lampLevel(t: number) {
   if (t < 0.9) return 0.45;
   return Math.min(1, 0.6 + (t - 0.9) * 0.8);
 }
+
+// Scene time from page load. R3F's own clock restarts whenever rendering pauses (hero off screen),
+// which would replay the lamp's switch-on; this one keeps going.
+const T0 = typeof performance === "undefined" ? 0 : performance.now();
+const now = () => (performance.now() - T0) / 1000;
 
 // The sheet's hem ripples like cloth; the time uniform is shared with the material's shader.
 const CLOTH = { uTime: { value: 0 } };
@@ -115,8 +120,8 @@ const FAR: [number, number, number, number][] = [
 
 function FarGhosts({ geo }: { geo: THREE.BufferGeometry }) {
   const meshes = useRef<THREE.Mesh[]>([]);
-  useFrame(({ clock }) => {
-    const t = clock.elapsedTime;
+  useFrame(() => {
+    const t = now();
     meshes.current.forEach((m, i) => {
       const [x, y] = FAR[i];
       m.position.x = x + Math.sin(t * 0.22 + i * 2.1) * 0.35;
@@ -167,8 +172,8 @@ function Scene({ leave }: { leave?: MotionValue<number> }) {
     return new THREE.CanvasTexture(c);
   }, []);
 
-  useFrame((state, delta) => {
-    const t = state.clock.elapsedTime;
+  useFrame((_, delta) => {
+    const t = now();
     // As the hero scrolls away the ghost drifts up out of the light and the lamp dims.
     const p = leave?.get() ?? 0;
     const level = lampLevel(t - INTRO) * (1 - p * 0.55);
@@ -190,9 +195,11 @@ function Scene({ leave }: { leave?: MotionValue<number> }) {
     }
     if (dust.current) {
       const arr = (dust.current.geometry.getAttribute("position") as THREE.BufferAttribute).array as Float32Array;
+      // Clamped so a long pause (hero off screen) doesn't make the dust jump on return.
+      const d = Math.min(delta, 0.1);
       for (let i = 0; i < arr.length; i += 3) {
-        arr[i + 1] += delta * (0.05 + (i % 7) * 0.006);
-        arr[i] += Math.sin(t * 0.5 + i) * delta * 0.02;
+        arr[i + 1] += d * (0.05 + (i % 7) * 0.006);
+        arr[i] += Math.sin(t * 0.5 + i) * d * 0.02;
         if (arr[i + 1] > 2.2) arr[i + 1] = -1.4;
       }
       dust.current.geometry.getAttribute("position").needsUpdate = true;
@@ -302,14 +309,28 @@ function FitCamera() {
 }
 
 export default function GhostScene({ leave }: { leave?: MotionValue<number> }) {
+  // Stop rendering once the hero is scrolled out of view; the rest of the page gets the GPU.
+  const wrap = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(true);
+  useEffect(() => {
+    const el = wrap.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting));
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   return (
-    <Canvas shadows dpr={[1, 1.75]} gl={{ antialias: true, alpha: true, toneMapping: THREE.ACESFilmicToneMapping }}>
-      <FitCamera />
-      <Scene leave={leave} />
-      <EffectComposer multisampling={0}>
-        <Bloom mipmapBlur luminanceThreshold={1} luminanceSmoothing={0.15} intensity={1.1} />
-        <Vignette offset={0.25} darkness={0.75} />
-      </EffectComposer>
-    </Canvas>
+    <div ref={wrap} className="h-full w-full">
+      {/* The composer renders without MSAA, so antialiasing the outer canvas would only cost time. */}
+      <Canvas shadows frameloop={visible ? "always" : "never"} dpr={[1, 1.5]} gl={{ antialias: false, alpha: true, powerPreference: "high-performance", toneMapping: THREE.ACESFilmicToneMapping }}>
+        <FitCamera />
+        <Scene leave={leave} />
+        <EffectComposer multisampling={0}>
+          <Bloom mipmapBlur luminanceThreshold={1} luminanceSmoothing={0.15} intensity={1.1} />
+          <Vignette offset={0.25} darkness={0.75} />
+        </EffectComposer>
+      </Canvas>
+    </div>
   );
 }

@@ -44,8 +44,37 @@ const MOTES: Mote[] = Array.from({ length: 70 }, () => ({
   phase: rnd() * Math.PI * 2,
 }));
 
+// Each drifting ghost, glow included, is drawn once into a small sprite; frames just stamp it.
+const SPRITES = new Map<number, HTMLCanvasElement>();
+const PAD = 20;
+function sprite(d: Drifter, dpr: number) {
+  const key = DRIFTERS.indexOf(d) * 10 + dpr;
+  let c = SPRITES.get(key);
+  if (c) return c;
+  c = document.createElement("canvas");
+  c.width = Math.ceil((d.size + PAD * 2) * dpr);
+  c.height = Math.ceil((d.size * 1.35 + PAD * 2) * dpr);
+  const ctx = c.getContext("2d")!;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.save();
+  ctx.shadowColor = "rgba(201,191,255,0.6)";
+  ctx.shadowBlur = 16; // shadowBlur ignores the transform, so this matches the old device-pixel glow
+  ctx.fillStyle = "rgb(201,191,255)";
+  ghostPath(ctx, PAD, PAD, d.size, d.size * 1.35, 1);
+  ctx.fill();
+  ctx.restore();
+  ctx.fillStyle = "rgba(14,11,26,1)";
+  for (const ex of [0.34, 0.66]) {
+    ctx.beginPath();
+    ctx.ellipse(PAD + d.size * ex, PAD + d.size * 0.48, d.size * 0.075, d.size * 0.11, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  SPRITES.set(key, c);
+  return c;
+}
+
 function paint(canvas: HTMLCanvasElement, t: number) {
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
   const W = canvas.clientWidth;
   const H = canvas.clientHeight;
   if (canvas.width !== Math.round(W * dpr)) canvas.width = Math.round(W * dpr);
@@ -81,20 +110,10 @@ function paint(canvas: HTMLCanvasElement, t: number) {
     const y = (((d.y - t * d.speed) % 1.2) + 1.2) % 1.2 - 0.1;
     const x = d.x * W + Math.sin(t * 0.3 + d.phase) * 24;
     const top = y * H + Math.sin(t * 0.9 + d.phase) * 6;
-    ctx.save();
-    ctx.shadowColor = "rgba(201,191,255,0.6)";
-    ctx.shadowBlur = 16;
-    ctx.fillStyle = `rgba(201,191,255,${d.alpha})`;
-    ghostPath(ctx, x, top, d.size, d.size * 1.35, 1);
-    ctx.fill();
-    ctx.restore();
-    ctx.fillStyle = `rgba(14,11,26,${d.alpha * 2.2})`;
-    for (const ex of [0.34, 0.66]) {
-      ctx.beginPath();
-      ctx.ellipse(x + d.size * ex, top + d.size * 0.48, d.size * 0.075, d.size * 0.11, 0, 0, Math.PI * 2);
-      ctx.fill();
-    }
+    ctx.globalAlpha = d.alpha;
+    ctx.drawImage(sprite(d, dpr), x - PAD, top - PAD, d.size + PAD * 2, d.size * 1.35 + PAD * 2);
   }
+  ctx.globalAlpha = 1;
 }
 
 // A faint living room behind the lower sections: drifting ghosts, dust and slow coloured light.
@@ -108,8 +127,13 @@ export function Ambient({ children }: { children: React.ReactNode }) {
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let raf = 0;
     let on = false;
-    const loop = () => {
-      if (canvas.current) paint(canvas.current, performance.now() / 1000);
+    let last = 0;
+    // Everything here drifts slowly, so ~30 fps looks the same and costs half.
+    const loop = (now = performance.now()) => {
+      if (now - last > 30 && canvas.current) {
+        paint(canvas.current, now / 1000);
+        last = now;
+      }
       if (on && !still) raf = requestAnimationFrame(loop);
     };
     const io = new IntersectionObserver(([e]) => {

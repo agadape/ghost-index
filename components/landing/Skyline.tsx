@@ -25,8 +25,33 @@ const rand = (i: number) => {
   return x - Math.floor(x);
 };
 
+// Bars and ghosts are drawn flat onto two offscreen layers, then each layer gets its glow in a
+// single shadow pass. One blur per layer instead of one per bar keeps scrolling smooth.
+const LAYERS = new WeakMap<HTMLCanvasElement, [HTMLCanvasElement, HTMLCanvasElement]>();
+function layersFor(canvas: HTMLCanvasElement) {
+  let l = LAYERS.get(canvas);
+  if (!l) {
+    l = [document.createElement("canvas"), document.createElement("canvas")];
+    LAYERS.set(canvas, l);
+  }
+  for (const c of l) {
+    if (c.width !== canvas.width) c.width = canvas.width;
+    if (c.height !== canvas.height) c.height = canvas.height;
+  }
+  return l;
+}
+
+let FONTS: [string, string] | null = null;
+function fonts() {
+  if (!FONTS) {
+    const display = getComputedStyle(document.documentElement).getPropertyValue("--font-display-face") || "sans-serif";
+    FONTS = [display, getComputedStyle(document.body).fontFamily];
+  }
+  return FONTS;
+}
+
 function draw(canvas: HTMLCanvasElement, bars: SkyBar[], p: number, t: number) {
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
   const W = canvas.clientWidth;
   const H = canvas.clientHeight;
   if (canvas.width !== Math.round(W * dpr)) canvas.width = Math.round(W * dpr);
@@ -34,6 +59,16 @@ function draw(canvas: HTMLCanvasElement, bars: SkyBar[], p: number, t: number) {
   const ctx = canvas.getContext("2d")!;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, W, H);
+  const [realLayer, ghostLayer] = layersFor(canvas);
+  const rctx = realLayer.getContext("2d")!;
+  const gctx = ghostLayer.getContext("2d")!;
+  for (const c of [rctx, gctx]) {
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    c.clearRect(0, 0, realLayer.width, realLayer.height);
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  let liftSum = 0;
+  let liftCount = 0;
 
   const n = bars.length;
   const max = Math.max(...bars.map((b) => b.volume));
@@ -72,14 +107,12 @@ function draw(canvas: HTMLCanvasElement, bars: SkyBar[], p: number, t: number) {
       ctx.setLineDash([]);
     }
     if (real > 0.3) {
-      ctx.save();
-      ctx.shadowColor = rgba(REAL, 0.7);
-      ctx.shadowBlur = 24 * named;
-      ctx.fillStyle = rgba(mix(CREAM, REAL, lift), 0.95);
-      ctx.fillRect(x, base - real, w, real);
-      ctx.restore();
+      rctx.fillStyle = rgba(mix(CREAM, REAL, lift), 0.95);
+      rctx.fillRect(x, base - real, w, real);
     }
     if (ghost < 0.3) return;
+    liftSum += lift;
+    liftCount++;
 
     // While lifting, the column condenses into a small ghost: wider, shorter, with a round head.
     const gw = w + (Math.max(w * 1.6, 16) - w) * lift;
@@ -92,32 +125,43 @@ function draw(canvas: HTMLCanvasElement, bars: SkyBar[], p: number, t: number) {
     const alpha = (1 - lift * 0.35) * (1 - fall * 0.8);
     const c = mix(CREAM, GHOST, lift);
 
-    ctx.save();
-    ctx.translate(sway, 0);
-    ctx.shadowColor = rgba(GHOST, 0.8);
-    ctx.shadowBlur = 20 * lift;
-    ctx.fillStyle = rgba(c, alpha);
-    ghostPath(ctx, gx, top, gw, gh, lift);
-    ctx.fill();
-    ctx.shadowBlur = 0;
+    gctx.save();
+    gctx.translate(sway, 0);
+    gctx.fillStyle = rgba(c, alpha);
+    ghostPath(gctx, gx, top, gw, gh, lift);
+    gctx.fill();
     if (lift > 0.6 && gw >= 10) {
-      ctx.fillStyle = rgba([14, 11, 26], ((lift - 0.6) / 0.4) * alpha);
+      gctx.fillStyle = rgba([14, 11, 26], ((lift - 0.6) / 0.4) * alpha);
       const ey = top + gw * 0.48;
       const er = Math.max(1.2, gw * 0.085);
       for (const ex of [0.34, 0.66]) {
-        ctx.beginPath();
-        ctx.ellipse(gx + gw * ex, ey, er, er * 1.45, 0, 0, Math.PI * 2);
-        ctx.fill();
+        gctx.beginPath();
+        gctx.ellipse(gx + gw * ex, ey, er, er * 1.45, 0, 0, Math.PI * 2);
+        gctx.fill();
       }
     }
-    ctx.restore();
+    gctx.restore();
   });
+
+  // Composite the two layers, each with its glow, in device pixels like the per-bar shadows were.
+  ctx.save();
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  if (named > 0) {
+    ctx.shadowColor = rgba(REAL, 0.7);
+    ctx.shadowBlur = 24 * named;
+  }
+  ctx.drawImage(realLayer, 0, 0);
+  const lift = liftCount ? liftSum / liftCount : 0;
+  if (liftCount) {
+    ctx.shadowColor = rgba(GHOST, 0.8);
+    ctx.shadowBlur = 20 * lift;
+    ctx.drawImage(ghostLayer, 0, 0);
+  }
+  ctx.restore();
 
   // Name the pools that still have real volume standing, biggest first, each with a leader line.
   if (named > 0) {
-    const css = getComputedStyle(document.documentElement);
-    const display = css.getPropertyValue("--font-display-face") || "sans-serif";
-    const body = getComputedStyle(document.body).fontFamily;
+    const [display, body] = fonts();
     const big = W < 640 ? 18 : 26;
     const small = W < 640 ? 11 : 14;
     const standing = bars
@@ -175,8 +219,10 @@ export function Skyline({ bars, total, real }: { bars: SkyBar[]; total: number; 
   const numberColor = useTransform(p, [0.3, 0.6], ["#f4efe6", "#ffb547"]);
   const numberOpacity = useTransform(p, [0, 0.05, 0.9, 1], [0, 1, 1, 0.6]);
 
+  // The loop below already redraws every frame; scroll only draws when it isn't running.
+  const looping = useRef(false);
   useMotionValueEvent(p, "change", (v) => {
-    if (canvas.current) draw(canvas.current, bars, v, performance.now() / 1000);
+    if (!looping.current && canvas.current) draw(canvas.current, bars, v, performance.now() / 1000);
   });
 
   // Keep the floating ghosts gently moving while the section is on screen.
@@ -191,12 +237,14 @@ export function Skyline({ bars, total, real }: { bars: SkyBar[]; total: number; 
     };
     const io = new IntersectionObserver(([e]) => {
       on = e.isIntersecting && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      looping.current = on;
       cancelAnimationFrame(raf);
       if (e.isIntersecting) loop();
     });
     io.observe(el);
     return () => {
       on = false;
+      looping.current = false;
       cancelAnimationFrame(raf);
       io.disconnect();
     };
