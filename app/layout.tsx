@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import Link from "next/link";
+import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { Attribution } from "@/components/Attribution";
+import { SiteHeader } from "@/components/SiteHeader";
 import "./globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
+const display = Bricolage_Grotesque({ variable: "--font-display-face", subsets: ["latin"], weight: ["500", "600", "700", "800"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://ghost-index-three.vercel.app"),
@@ -17,28 +18,9 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${display.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
-        <header className="sticky top-0 z-20 border-b border-white/[0.06] bg-[#05070a]/70 backdrop-blur-md">
-          <nav className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-4 gap-y-1 px-4 py-3 text-sm sm:gap-x-6">
-            <Link href="/" className="flex items-center gap-2 font-semibold tracking-tight text-zinc-100">
-              <span className="h-2 w-2 rounded-full bg-emerald-200 shadow-[0_0_10px_2px_rgba(167,243,208,0.7)]" />
-              Ghost Index
-            </Link>
-            <Link href="/today" className="text-zinc-400 hover:text-zinc-100">
-              Today
-            </Link>
-            <Link href="/check" className="text-zinc-400 hover:text-zinc-100">
-              Check a token
-            </Link>
-            <Link href="/fleets" className="text-zinc-400 hover:text-zinc-100">
-              Fleets
-            </Link>
-            <Link href="/method" className="text-zinc-400 hover:text-zinc-100">
-              Method
-            </Link>
-          </nav>
-        </header>
+        <SiteHeader />
         <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8">{children}</main>
         <footer className="border-t border-white/10">
           <div className="mx-auto max-w-5xl px-4 py-4">
