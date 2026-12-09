@@ -34,5 +34,29 @@
   "snapshotSha256": "750a3d9b72bac745f989e9e89f926d266d9cac8138322ba000a4943e158c6cf8",
   "ghostIndexBps": 9763,
   "recordedAt": "2026-12-09T08:07:41.173Z"
+ },
+ {
+  "day": "2026-12-08",
+  "network": "mainnet",
+  "attestation": "CUFZQjWnpZ3rahELcYD64w4KExc9kYvDjcmzt2CxorUo",
+  "credential": "3mZNgv9mb9r6WvBEdcZqVPPc812LVdiAvi3Hdp71ayeg",
+  "schema": "9LRdzFR6Z1kJig5g3ydFseRbFyVYWn51MYcPcXsQghPu",
+  "signature": "4sd5TZM6ziu1xMn29vLV2ecXvsvFE1b98WsiU1d4chBUjxpcGgRULFC5koR1CetLUn32Pk8Wh1iQ82iZtArXjCMW",
+  "snapshotFile": "2026-12-08.json",
+  "snapshotSha256": "7c41d1ecb7842eaae457b278c90439ae217ae598c507569876b14bf55296b1ba",
+  "ghostIndexBps": 9814,
+  "recordedAt": "2026-12-09T11:07:14.352Z"
+ },
+ {
+  "day": "2026-12-09",
+  "network": "mainnet",
+  "attestation": "79M2ANcYcBAKmupvFmxEsEYD6tquA6oYASrUedHKo1iw",
+  "credential": "3mZNgv9mb9r6WvBEdcZqVPPc812LVdiAvi3Hdp71ayeg",
+  "schema": "9LRdzFR6Z1kJig5g3ydFseRbFyVYWn51MYcPcXsQghPu",
+  "signature": "8Dbk9vBQhaHDXqraBD73eyZ165CsB72hx98RrnzsXnFtZyAozBm3geev9hKxanQNzu1qTPb68Yp5LkYfBCHgRF2",
+  "snapshotFile": "2026-12-09.json",
+  "snapshotSha256": "750a3d9b72bac745f989e9e89f926d266d9cac8138322ba000a4943e158c6cf8",
+  "ghostIndexBps": 9763,
+  "recordedAt": "2026-12-09T11:07:23.321Z"
  }
 ]

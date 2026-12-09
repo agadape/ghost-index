@@ -45,7 +45,7 @@ jobs:
         run: npx tsx scripts/attest.ts
         env:
           ATTESTER_KEYPAIR: ${{ secrets.ATTESTER_KEYPAIR }}
-          SOLANA_NETWORK: devnet
+          SOLANA_NETWORK: mainnet
       - name: Commit snapshot
         if: steps.today.outputs.done != 'true'
         run: |

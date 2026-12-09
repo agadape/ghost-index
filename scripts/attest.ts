@@ -1,6 +1,7 @@
 // Records the latest daily snapshot on Solana through the Solana Attestation Service.
 // Env: ATTESTER_KEYPAIR (64-byte JSON array) or ATTESTER_KEYPAIR_FILE, SOLANA_NETWORK (devnet|mainnet, default devnet),
-//      optional SOLANA_RPC_URL / SOLANA_WS_URL, AIRDROP=1 on devnet to top up the attester.
+//      optional SOLANA_RPC_URL / SOLANA_WS_URL, AIRDROP=1 on devnet to top up the attester,
+//      SNAPSHOT_DAY=YYYY-MM-DD to record an earlier day instead of the latest.
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import path from "node:path";
@@ -111,7 +112,10 @@ async function main() {
   }
 
   const dailyDir = path.join(process.cwd(), "daily");
-  const snap = JSON.parse(readFileSync(path.join(dailyDir, "latest.json"), "utf8")) as Snapshot;
+  // SNAPSHOT_DAY=YYYY-MM-DD records an earlier day's file, e.g. to backfill a network; default is the latest snapshot.
+  const day = process.env.SNAPSHOT_DAY;
+  if (day && !/^\d{4}-\d{2}-\d{2}$/.test(day)) throw new Error("SNAPSHOT_DAY must be YYYY-MM-DD");
+  const snap = JSON.parse(readFileSync(path.join(dailyDir, day ? `${day}.json` : "latest.json"), "utf8")) as Snapshot;
   const snapshotFile = `${snap.index.day}.json`;
   const fileBytes = readFileSync(path.join(dailyDir, snapshotFile));
   const sha = createHash("sha256").update(fileBytes).digest("hex");

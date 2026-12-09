@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { deserializeAttestationData, fetchAttestation, fetchSchema } from "@solana/attestation";
 import { address, createSolanaRpc } from "@solana/kit";
 import { HashCheck } from "./HashCheck";
-import { explorerAccount, explorerTx, RPC_URLS, type AttestationRecord, type GhostIndexAttestationData } from "@/lib/onchain";
+import { BROWSER_RPC_URLS, explorerAccount, explorerTx, type AttestationRecord, type GhostIndexAttestationData } from "@/lib/onchain";
 
 type State =
   | { kind: "none" }
@@ -20,16 +20,21 @@ export function OnchainRecord({ record, ghostIndexBps }: { record?: AttestationR
     if (!record) return;
     let cancelled = false;
     (async () => {
-      try {
-        const rpc = createSolanaRpc(RPC_URLS[record.network]);
-        const att = await fetchAttestation(rpc, address(record.attestation));
-        const schema = await fetchSchema(rpc, att.data.schema);
-        const data = deserializeAttestationData<GhostIndexAttestationData>(schema.data, att.data.data);
-        const matches = data.ghost_index_bps === ghostIndexBps && data.snapshot_sha256 === record.snapshotSha256;
-        if (!cancelled) setState({ kind: "ok", data, matches });
-      } catch (e) {
-        if (!cancelled) setState({ kind: "error", message: e instanceof Error ? e.message : "could not read the account" });
+      let lastError = "could not read the account";
+      for (const url of BROWSER_RPC_URLS[record.network]) {
+        try {
+          const rpc = createSolanaRpc(url);
+          const att = await fetchAttestation(rpc, address(record.attestation));
+          const schema = await fetchSchema(rpc, att.data.schema);
+          const data = deserializeAttestationData<GhostIndexAttestationData>(schema.data, att.data.data);
+          const matches = data.ghost_index_bps === ghostIndexBps && data.snapshot_sha256 === record.snapshotSha256;
+          if (!cancelled) setState({ kind: "ok", data, matches });
+          return;
+        } catch (e) {
+          lastError = e instanceof Error ? e.message : lastError;
+        }
       }
+      if (!cancelled) setState({ kind: "error", message: lastError });
     })();
     return () => {
       cancelled = true;

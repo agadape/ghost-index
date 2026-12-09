@@ -44,6 +44,13 @@ export const RPC_URLS = {
   mainnet: "https://api.mainnet-beta.solana.com",
 } as const;
 
+// For reads from a visitor's browser: the official mainnet endpoint refuses browser requests (403),
+// so the page tries a public RPC that allows them first, then the official one.
+export const BROWSER_RPC_URLS: Record<"devnet" | "mainnet", string[]> = {
+  devnet: ["https://api.devnet.solana.com"],
+  mainnet: ["https://solana-rpc.publicnode.com", "https://api.mainnet-beta.solana.com"],
+};
+
 export const explorerTx = (sig: string, network: "devnet" | "mainnet") =>
   `https://explorer.solana.com/tx/${sig}${network === "devnet" ? "?cluster=devnet" : ""}`;
 export const explorerAccount = (addr: string, network: "devnet" | "mainnet") =>

@@ -67,10 +67,10 @@ A daily run uses about 680 calls. Raw trades are never stored or published; only
 ## How Solana is used
 
 - The whole index is built from Solana onchain activity: DEX pools, trades and wallets.
-- Every daily snapshot is recorded on Solana (devnet) through the [Solana Attestation Service](https://solana.com/docs/tools/attestations) (`scripts/attest.ts`). Each record holds the day, the index in basis points, the pool count, the volume, the circular pool count, the method version and the SHA-256 of the snapshot file in `daily/`. Past numbers therefore cannot be revised without it showing.
+- Every daily snapshot is recorded on **Solana mainnet** through the [Solana Attestation Service](https://solana.com/docs/tools/attestations) (`scripts/attest.ts`). Each record holds the day, the index in basis points, the pool count, the volume, the circular pool count, the method version and the SHA-256 of the snapshot file in `daily/`. Past numbers therefore cannot be revised without it showing.
 - The Today page and each daily recap read that day's attestation straight from Solana in your browser and check it against the numbers on the page.
 - **Check the fingerprint yourself**: a button downloads `daily/<day>.json` from GitHub, computes its SHA-256 with the browser's Web Crypto and lines it up against `snapshot_sha256` from Solana. A second button changes one digit and hashes again, to show that any edit breaks the match. Neither step goes through this site's server.
-- Attester `8uUDcCBN4ttfde7CLRvfS9LQRafg8mUPk65xVwQJcXoS`, credential `3mZNgv9mb9r6WvBEdcZqVPPc812LVdiAvi3Hdp71ayeg`, schema `GhostIndexDaily` v1 `9LRdzFR6Z1kJig5g3ydFseRbFyVYWn51MYcPcXsQghPu`. All records are listed in [daily/attestations.json](daily/attestations.json).
+- Attester `8uUDcCBN4ttfde7CLRvfS9LQRafg8mUPk65xVwQJcXoS`, credential `3mZNgv9mb9r6WvBEdcZqVPPc812LVdiAvi3Hdp71ayeg`, schema `GhostIndexDaily` v1 `9LRdzFR6Z1kJig5g3ydFseRbFyVYWn51MYcPcXsQghPu`. The same addresses exist on mainnet and on devnet, where the first records were made; 8 and 9 Dec were recorded again on mainnet with the same files and hashes. All records are listed in [daily/attestations.json](daily/attestations.json).
 - To check from a terminal instead, hash the file (`sha256sum daily/<day>.json`) and compare it with `snapshot_sha256` in that day's attestation.
 
 ## Run it
