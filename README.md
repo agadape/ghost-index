@@ -23,8 +23,8 @@ Built for the Long Tail hackathon (Solana × CoinGecko API, Superteam), 1–15 D
 
 | Criterion | Where to see it |
 |---|---|
-| Usefulness | [Check a token](https://ghost-index-three.vercel.app/check): paste any Solana mint or pool, or click one of today's examples, and get a label with the wallets behind it in seconds. |
-| CoinGecko data at work | Five onchain endpoints, including Analyst-only `megafilter` and `trades/range` ([table below](#how-coingecko-api-is-used)). Every view that shows data carries "Powered by CoinGecko API" next to it. |
+| Usefulness | [Check a wallet](https://ghost-index-three.vercel.app/wallet): connect or paste any Solana wallet and see which of its long-tail tokens trade mostly in circles. [Check a token](https://ghost-index-three.vercel.app/check) does the same for one mint or pool. Both have one-click examples. |
+| CoinGecko data at work | Six onchain endpoints, including Analyst-only `megafilter` and `trades/range` ([table below](#how-coingecko-api-is-used)). Every view that shows data carries "Powered by CoinGecko API" next to it. |
 | Execution | Real data end to end, no mocks. A GitHub Action builds each day's snapshot and records it on Solana. `npm test` runs the method's unit tests. |
 | Solana | Each day's index and snapshot hash are attested with the Solana Attestation Service, and [Today](https://ghost-index-three.vercel.app/today) reads the record back from Solana in your browser. |
 | Insight | Established pools: 19.4% circular. Top-volume pools: 98.1%. The [method](https://ghost-index-three.vercel.app/method) states every rule and limit. |
@@ -34,6 +34,7 @@ Built for the Long Tail hackathon (Solana × CoinGecko API, Superteam), 1–15 D
 
 - **Today**: the daily index, every labelled pool, and Jupiter's Organic Score next to each one as an independent cross-check.
 - **Pool page**: the evidence behind a label, including the largest wallets with what they bought and sold, the windows they traded in, and their fleet.
+- **Check a wallet**: connect a wallet (read-only, nothing to sign) or paste any address. Its balances come from CoinGecko, and each long-tail token is labelled from today's index or checked live.
 - **Check a token**: paste a token mint or pool address before you buy. It runs the same method live on the last 24 hours.
 - **Fleets**: groups of wallets that traded at least five of the same long-tail tokens, and the pools they meet in.
 - **Method**: the full rules and their limits ([docs/METHOD.md](docs/METHOD.md)).
@@ -56,6 +57,7 @@ Labels describe trading patterns only. They say nothing about who is behind a wa
 | `/onchain/pools/megafilter` | Today's top Solana pools by 24h volume |
 | `/onchain/networks/solana/pools/{pool}/trades/range` | Trades with wallet addresses in six one-hour windows |
 | `/onchain/networks/solana/pools/{pool}/trades` | Latest trades for pools that trade in short bursts |
+| `/onchain/wallets/{address}/balances` | What a wallet holds, for Check a wallet |
 | `/onchain/wallets/{address}/pnl` | Tokens each large wallet traded, to group wallets into fleets |
 | `/onchain/networks/solana/pools/{pool}` and `/tokens/{mint}/pools` | Resolving a pasted address in Check a token |
 

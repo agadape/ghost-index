@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { snapshot } from "@/lib/data";
 import { Reveal } from "@/components/app/motion";
 import { Heading } from "@/components/landing/Heading";
@@ -30,6 +31,11 @@ export default function CheckPage() {
       </Reveal>
       <Reveal delay={0.4} className="mt-16">
         <Checker examples={examples()} />
+      </Reveal>
+      <Reveal delay={0.5} className="mt-10">
+        <Link href="/wallet" className="group text-sm font-medium text-ghost">
+          Or check every token in a wallet <span className="inline-block transition group-hover:translate-x-1">→</span>
+        </Link>
       </Reveal>
     </div>
   );

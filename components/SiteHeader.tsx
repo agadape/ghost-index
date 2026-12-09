@@ -7,7 +7,8 @@ import { GhostMark } from "@/components/GhostMark";
 
 const LINKS = [
   { href: "/today", label: "Today" },
-  { href: "/check", label: "Check a token" },
+  { href: "/check", label: "Check" },
+  { href: "/wallet", label: "Wallet" },
   { href: "/fleets", label: "Fleets" },
   { href: "/method", label: "Method" },
 ];
@@ -29,7 +30,7 @@ export function SiteHeader() {
             <Link
               key={l.href}
               href={l.href}
-              className={`relative isolate whitespace-nowrap rounded-full px-3 py-1.5 text-[13px] transition sm:px-4 sm:text-sm ${active(l.href) ? "text-cream" : "text-mist hover:text-cream"}`}
+              className={`relative isolate whitespace-nowrap rounded-full px-2 py-1.5 text-[13px] transition sm:px-4 sm:text-sm ${active(l.href) ? "text-cream" : "text-mist hover:text-cream"}`}
             >
               {active(l.href) && (
                 <motion.span

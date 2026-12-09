@@ -115,6 +115,24 @@ export class CoinGeckoClient {
     }));
   }
 
+  // What a Solana wallet holds right now, most valuable first (Analyst plan).
+  async walletBalances(wallet: string): Promise<{ totalValueUsd: number; balances: Balance[] } | null> {
+    const j = await this.get<BalancesResponse>(`/onchain/wallets/${wallet}/balances`, { networks: "solana", per_page: 100 });
+    const a = j?.data?.attributes;
+    if (!a) return null;
+    return {
+      totalValueUsd: Number(a.total_value_usd ?? 0),
+      balances: (a.balances ?? []).map((b) => ({
+        mint: b.address,
+        symbol: b.symbol ?? null,
+        name: b.name ?? null,
+        native: b.token_type === "native",
+        balance: b.balance !== null && b.balance !== undefined ? Number(b.balance) : Number(b.balance_raw ?? 0) / 10 ** (b.decimals ?? 0),
+        valueUsd: Number(b.value_usd ?? 0),
+      })),
+    };
+  }
+
   async walletLongTailTokens(wallet: string, exclude: Set<string>): Promise<string[]> {
     const j = await this.get<PnlResponse>(`/onchain/wallets/${wallet}/pnl`, {
       networks: "solana",
@@ -169,6 +187,33 @@ interface TradesResponse {
     attributes: { tx_from_address: string; kind: string; volume_in_usd: string; block_timestamp: string };
   }[];
   meta?: { next_cursor?: string | null };
+}
+
+export interface Balance {
+  mint: string;
+  symbol: string | null;
+  name: string | null;
+  native: boolean;
+  balance: number;
+  valueUsd: number;
+}
+
+interface BalancesResponse {
+  data?: {
+    attributes?: {
+      total_value_usd?: string;
+      balances?: {
+        address: string;
+        symbol?: string | null;
+        name?: string | null;
+        token_type?: string;
+        decimals?: number;
+        balance?: string | null;
+        balance_raw?: string;
+        value_usd?: string | null;
+      }[];
+    };
+  };
 }
 
 interface PnlResponse {
