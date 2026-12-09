@@ -7,6 +7,7 @@ import { animate, motion, useScroll, useTransform } from "motion/react";
 import { money } from "./money";
 import type { TickerItem } from "./Ticker";
 import { INTRO } from "./intro";
+import { PoweredBy } from "@/components/PoweredBy";
 
 const GhostScene = dynamic(() => import("./GhostScene"), { ssr: false });
 
@@ -54,6 +55,9 @@ export function Hero({ volume, ghostVolume, pools, tape }: { volume: number; gho
         <motion.p {...rise(2.1)} className="mt-6 max-w-md text-base leading-relaxed text-mist sm:text-lg">
           The same wallets buying and selling back to themselves, in Solana&apos;s {pools} busiest long-tail pools. Counted every day.
         </motion.p>
+        <motion.div {...rise(2.2)}>
+          <PoweredBy className="mt-3" />
+        </motion.div>
         <motion.div {...rise(2.35)} className="mt-8 flex flex-wrap items-center gap-6">
           <Link
             href="/check"

@@ -24,7 +24,7 @@ export default function Image() {
               ? `Established pools: ${pct(established.index.ghostIndex, 1)}`
               : `${index.circularPools} of ${index.poolsScored} pools circular`}
           </div>
-          <div style={{ display: "flex" }}>Data: CoinGecko API · on Solana</div>
+          <div style={{ display: "flex" }}>Powered by CoinGecko API · on Solana</div>
         </div>
       </div>
     ),

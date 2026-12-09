@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { animate, motion, useInView } from "motion/react";
 import { Heading } from "./Heading";
+import { PoweredBy } from "@/components/PoweredBy";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const GHOST_PATH = "M30 2C14 2 4 14 4 30v36q4.3-8 8.7 0t8.6 0t8.7 0t8.7 0t8.6 0t8.7 0V30C56 14 46 2 30 2Z";
@@ -128,6 +129,7 @@ export function OneWallet({ story }: { story: WalletStory }) {
             </dd>
           </div>
         </dl>
+        <PoweredBy className="mt-4" />
       </div>
       <motion.div
         initial={{ opacity: 0, scale: 0.94 }}
@@ -259,6 +261,7 @@ export function Fleet({ wallets, featured, tokens, pools }: { wallets: number; f
           <span className="font-display text-3xl font-medium text-ghost">{pools}</span> of today&apos;s top pools
         </p>
       </div>
+      <PoweredBy className="mt-4" />
       <Link href="/fleets" className="group mt-8 inline-block text-sm font-medium text-ghost">
         See every fleet <span className="inline-block transition group-hover:translate-x-1">→</span>
       </Link>

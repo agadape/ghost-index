@@ -4,6 +4,7 @@ import { PoolCrowd } from "@/components/app/PoolCrowd";
 import { Heading } from "@/components/landing/Heading";
 import { OnchainRecord } from "@/components/OnchainRecord";
 import { PoolTable } from "@/components/PoolTable";
+import { PoweredBy } from "@/components/PoweredBy";
 import { ShareOnX } from "@/components/ShareOnX";
 import { TrendChart } from "@/components/TrendChart";
 import { crossCheck, JUP_HIGH, JUP_LOW } from "@/lib/crosscheck";
@@ -50,6 +51,7 @@ export default function Today() {
               <span className="font-display text-2xl text-ghost">{usd(ghostVolume)}</span> bought and sold back by the same wallets
             </p>
           </div>
+          <PoweredBy className="mt-3" />
         </Reveal>
         <Reveal delay={0.5} className="mt-14 max-w-3xl space-y-8">
           <OnchainRecord record={latestRecord} ghostIndexBps={Math.round(index.ghostIndex * 10_000)} />
@@ -74,6 +76,7 @@ export default function Today() {
         </Reveal>
         <Reveal delay={0.3} className="mt-14">
           <PoolCrowd pools={labeled.map((p) => ({ address: p.address, name: p.name, label: p.label, volume: p.volume24hUsd }))} />
+          <PoweredBy className="mt-6" />
         </Reveal>
         {biggestFleet && (
           <Reveal delay={0.2} className="mt-12">
@@ -123,6 +126,7 @@ export default function Today() {
         </Reveal>
         <Reveal delay={0.3} className="mt-12">
           <TrendChart points={history} />
+          <PoweredBy className="mt-4" />
         </Reveal>
       </section>
 
@@ -135,6 +139,7 @@ export default function Today() {
         </div>
         <Reveal delay={0.2} className="mt-12">
           <PoolTable pools={labeled} at={at} />
+          <PoweredBy className="mt-4" />
         </Reveal>
         {thin.length > 0 && (
           <Reveal className="mt-8">
@@ -166,6 +171,7 @@ export default function Today() {
           <Heading parts={["The ", ["established", "text-real"], " pools."]} className="text-4xl leading-[1.05] sm:text-6xl" />
           <Reveal delay={0.2} className="mt-12">
             <PoolTable pools={est} at={at} />
+            <PoweredBy className="mt-4" />
           </Reveal>
         </section>
       )}

@@ -12,8 +12,10 @@ function examples() {
       .filter((p) => p.label === label && !p.lookalikeOf && (p.jupiterOrganicScore ?? 0) >= minJupiter)
       .sort((a, b) => b.volume24hUsd - a.volume24hUsd)[0];
   const est = snapshot.established?.pools ?? [];
+  // The look-alike leads: the largest pool whose symbol imitates another token.
+  const lookalike = [...snapshot.pools].filter((p) => p.lookalikeOf).sort((a, b) => b.volume24hUsd - a.volume24hUsd)[0];
   // The organic example is one Jupiter also rates well, so the two sources agree on it.
-  return [pick(snapshot.pools, "circular"), pick(est, "bot_dominated"), pick(est, "organic", 50)]
+  return [lookalike, pick(snapshot.pools, "circular"), pick(est, "bot_dominated"), pick(est, "organic", 50)]
     .filter((p): p is NonNullable<typeof p> => !!p)
     .map((p) => ({ name: p.name, address: p.address }));
 }

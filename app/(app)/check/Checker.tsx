@@ -6,6 +6,7 @@ import { CountUp, EASE, Meter } from "@/components/app/motion";
 import { WalletFlows } from "@/components/app/WalletFlows";
 import { GhostMark } from "@/components/GhostMark";
 import { LabelChip } from "@/components/LabelChip";
+import { PoweredBy } from "@/components/PoweredBy";
 import { age, usd } from "@/lib/format";
 import type { PoolMeta, PoolScore } from "@/lib/ghost/types";
 
@@ -169,6 +170,7 @@ function Answer({ result }: { result: Result }) {
           <WalletFlows flows={score.topWallets} />
         </div>
       )}
+      <PoweredBy className="mt-8" />
     </motion.div>
   );
 }

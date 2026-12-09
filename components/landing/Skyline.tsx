@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { motion, useMotionValueEvent, useScroll, useTransform, type MotionValue } from "motion/react";
 import { ghostPath } from "./ghostShape";
 import { money } from "./money";
+import { PoweredBy } from "@/components/PoweredBy";
 
 export interface SkyBar {
   name?: string;
@@ -264,6 +265,7 @@ export function Skyline({ bars, total, real }: { bars: SkyBar[]; total: number; 
           <motion.p style={{ color: numberColor, opacity: numberOpacity }} className="font-display font-medium tracking-[-0.05em] text-[4.5rem] leading-none tabular-nums sm:text-[8rem]">
             {shownText}
           </motion.p>
+          <PoweredBy className="pointer-events-auto mt-2" />
           <div className="relative mt-6 h-40 max-w-2xl">
             <Caption p={p} range={[0.02, 0.08, 0.22, 0.28]}>
               <p className="font-display font-medium tracking-[-0.04em] text-3xl leading-tight text-cream sm:text-5xl">Every bar is a pool.</p>

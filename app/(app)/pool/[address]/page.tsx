@@ -4,6 +4,7 @@ import { CountUp, Meter, Reveal } from "@/components/app/motion";
 import { WalletFlows } from "@/components/app/WalletFlows";
 import { Heading } from "@/components/landing/Heading";
 import { LabelChip } from "@/components/LabelChip";
+import { PoweredBy } from "@/components/PoweredBy";
 import { ShareOnX } from "@/components/ShareOnX";
 import { allPools, fleetForPool, poolByAddress, snapshot } from "@/lib/data";
 import { age, pct, usd } from "@/lib/format";
@@ -64,6 +65,7 @@ export default async function PoolPage({ params }: PageProps<"/pool/[address]">)
           It reported {n(usd(pool.volume24hUsd))} in 24 hours, is {n(age(pool.createdAt, at))} old
           {pool.reserveUsd > 1 ? <> and holds {n(usd(pool.reserveUsd))} of liquidity</> : null}. Jupiter&apos;s organic score:{" "}
           {n(pool.jupiterOrganicScore === null ? "none" : String(Math.round(pool.jupiterOrganicScore)))}.
+          <PoweredBy className="mt-3" />
         </Reveal>
         <Reveal delay={0.4} className="mt-10">
           <ShareOnX
@@ -80,8 +82,9 @@ export default async function PoolPage({ params }: PageProps<"/pool/[address]">)
         </Reveal>
         <Reveal delay={0.3} className="mt-12">
           <WalletFlows flows={pool.topWallets} />
+          <PoweredBy className="mt-6" />
         </Reveal>
-        <Reveal className="mt-6 text-sm text-mist/70">
+        <Reveal className="mt-3 text-sm text-mist/70">
           Open the pool on{" "}
           <a className="text-mist underline decoration-white/20 underline-offset-4 hover:text-cream" href={`https://www.geckoterminal.com/solana/pools/${pool.address}`} target="_blank" rel="noreferrer">
             GeckoTerminal ↗
@@ -118,6 +121,7 @@ export default async function PoolPage({ params }: PageProps<"/pool/[address]">)
             </Reveal>
           ))}
         </div>
+        <PoweredBy className="mt-4" />
       </section>
     </div>
   );

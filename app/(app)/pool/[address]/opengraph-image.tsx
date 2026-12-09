@@ -55,7 +55,7 @@ export default async function Image({ params }: { params: Promise<{ address: str
           <div style={{ display: "flex" }}>
             {p?.jupiterOrganicScore !== null && p?.jupiterOrganicScore !== undefined ? `Jupiter organic score: ${Math.round(p.jupiterOrganicScore)}` : ""}
           </div>
-          <div style={{ display: "flex" }}>Data by CoinGecko API</div>
+          <div style={{ display: "flex" }}>Powered by CoinGecko API</div>
         </div>
       </div>
     ),

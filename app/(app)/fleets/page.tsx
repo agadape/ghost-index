@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Reveal } from "@/components/app/motion";
 import { FleetGraph } from "@/components/app/FleetGraph";
 import { Heading } from "@/components/landing/Heading";
+import { PoweredBy } from "@/components/PoweredBy";
 import { allPools, snapshot } from "@/lib/data";
 import { usd } from "@/lib/format";
 
@@ -47,6 +48,7 @@ export default function FleetsPage() {
                   label={`Fleet ${i + 1}: wallets linked to the pools they traded`}
                 />
                 <p className="mt-2 text-xs text-mist/50 sm:hidden">Swipe to follow the lines to the pools →</p>
+                <PoweredBy className="mt-3" />
               </Reveal>
             </div>
           </section>

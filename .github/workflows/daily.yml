@@ -2,7 +2,11 @@ name: Daily snapshot
 
 on:
   schedule:
+    # GitHub drops scheduled runs under load, so later backups retry; each skips if today's file exists.
     - cron: "30 0 * * *"
+    - cron: "10 2 * * *"
+    - cron: "40 4 * * *"
+    - cron: "20 8 * * *"
   workflow_dispatch:
 
 permissions:
@@ -20,22 +24,30 @@ jobs:
       HAS_ATTESTER: ${{ secrets.ATTESTER_KEYPAIR != '' }}
     steps:
       - uses: actions/checkout@v4
+      - name: Skip if today's snapshot exists
+        id: today
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] && [ -f "daily/$(date -u +%F).json" ]; then echo "done=true" >> "$GITHUB_OUTPUT"; else echo "done=false" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/setup-node@v4
+        if: steps.today.outputs.done != 'true'
         with:
           node-version: 24
           cache: npm
       - run: npm ci
+        if: steps.today.outputs.done != 'true'
       - run: npx tsx scripts/daily.ts
+        if: steps.today.outputs.done != 'true'
         env:
           COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
       - name: Record on Solana
-        if: env.HAS_ATTESTER == 'true'
+        if: env.HAS_ATTESTER == 'true' && steps.today.outputs.done != 'true'
         continue-on-error: true
         run: npx tsx scripts/attest.ts
         env:
           ATTESTER_KEYPAIR: ${{ secrets.ATTESTER_KEYPAIR }}
           SOLANA_NETWORK: devnet
       - name: Commit snapshot
+        if: steps.today.outputs.done != 'true'
         run: |
           git config user.name "ghost-index-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

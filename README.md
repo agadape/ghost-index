@@ -14,14 +14,20 @@ Built for the Long Tail hackathon (Solana × CoinGecko API, Superteam), 1–15 D
 
 ## What it shows
 
-| | |
+| | | |
+|---|---|---|
+| ![Today: 98.1% of the $887.4M went in a circle](docs/img/today.webp) | ![Follow one wallet: bought $11,601, sold back $11,539, 37 trades](docs/img/landing-wallet.webp) | ![Follow the money: bought vs sold back per wallet](docs/img/pool-wallets.webp) |
+| The daily index, read back from its Solana attestation in your browser. | One real wallet on QRL / SOL: 37 trades, back where it started, minus $62. | Each pool's largest wallets: when the two wings match, the wallet ended where it started. |
+
+## For judges: where to look
+
+| Criterion | Where to see it |
 |---|---|
-| ![What stays on the ground is real: $16.5M out of $887M](docs/img/landing-skyline.webp) | ![Follow one wallet: bought $11,601, sold back $11,539, 37 trades](docs/img/landing-wallet.webp) |
-| Every bar is a pool. Take out the trades that went in a circle and $16.5M stays on the ground. | One real wallet on QRL / SOL: 37 trades, back where it started, minus $62. |
-| ![Today: 98.1% of the $887.4M went in a circle](docs/img/today.webp) | ![85 pools, one figure each](docs/img/today-pools.webp) |
-| The daily index, read back from its Solana attestation in your browser. | Every labelled pool as one figure, sized by volume, coloured by pattern. |
-| ![Follow the money: bought vs sold back per wallet](docs/img/pool-wallets.webp) | ![Fleets: wallets linked to the pools they traded](docs/img/fleets.webp) |
-| Each pool's largest wallets: when the two wings match, the wallet ended where it started. | Fleets: wallets that trade the same long-tail tokens, linked to today's pools. |
+| Usefulness | [Check a token](https://ghost-index-three.vercel.app/check): paste any Solana mint or pool, or click one of today's examples, and get a label with the wallets behind it in seconds. |
+| CoinGecko data at work | Five onchain endpoints, including Analyst-only `megafilter` and `trades/range` ([table below](#how-coingecko-api-is-used)). Every view that shows data carries "Powered by CoinGecko API" next to it. |
+| Execution | Real data end to end, no mocks. A GitHub Action builds each day's snapshot and records it on Solana. `npm test` runs the method's unit tests. |
+| Solana | Each day's index and snapshot hash are attested with the Solana Attestation Service, and [Today](https://ghost-index-three.vercel.app/today) reads the record back from Solana in your browser. |
+| Insight | Established pools: 19.4% circular. Top-volume pools: 98.1%. The [method](https://ghost-index-three.vercel.app/method) states every rule and limit. |
 
 ## What you can do
 
