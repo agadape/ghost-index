@@ -96,7 +96,7 @@ export function threadFor(r: DayRecap, site: string): string[] {
   ];
   if (r.carried && r.carried.previous > 0)
     posts.push(
-      `Overnight, ${r.carried.previous - r.carried.stillListed} of yesterday's ${r.carried.previous} pools dropped out of the top list. ${money(r.carried.goneVolumeUsd)} of yesterday's reported volume sat in pools that are gone today.${
+      `Overnight, ${r.carried.previous - r.carried.stillListed} of yesterday's ${r.carried.previous} pools dropped out of the top list. ${money(r.carried.goneVolumeUsd)} of yesterday's reported volume sat in pools that are no longer in it.${
         r.medianAgeHours !== null ? ` The median pool in today's list is ${Math.round(r.medianAgeHours)} hours old.` : ""
       }`,
     );

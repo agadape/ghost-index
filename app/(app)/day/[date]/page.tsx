@@ -77,7 +77,7 @@ export default async function DayPage({ params }: PageProps<"/day/[date]">) {
 
       {r.carried && (
         <section>
-          <Heading parts={["Yesterday's pools ", ["are gone.", "text-ghost"]]} className="max-w-4xl text-4xl leading-[1.05] sm:text-6xl" />
+          <Heading parts={["Yesterday's list ", ["is gone.", "text-ghost"]]} className="max-w-4xl text-4xl leading-[1.05] sm:text-6xl" />
           <Reveal delay={0.2} className="mt-6 max-w-3xl text-lg leading-relaxed text-mist">
             Of the {n(String(r.carried.previous))} pools in the {dayShort(r.prevDay!)} list, {n(String(r.carried.stillListed))} are still in it.{" "}
             {n(usd(r.carried.goneVolumeUsd))} of that day&apos;s reported volume sat in pools that dropped out overnight.
