@@ -7,6 +7,19 @@ const RAW = "https://raw.githubusercontent.com/agadape/ghost-index/main/daily";
 const sha256 = async (bytes: Uint8Array<ArrayBuffer>) =>
   [...new Uint8Array(await crypto.subtle.digest("SHA-256", bytes))].map((b) => b.toString(16).padStart(2, "0")).join("");
 
+// A hash with every character that differs from the recorded one lit up.
+function Hash({ h, against }: { h: string; against: string }) {
+  return (
+    <span className="break-all font-mono text-xs">
+      {[...h].map((c, i) => (
+        <span key={i} className={c === against[i] ? "text-cream/80" : "text-ghost"}>
+          {c}
+        </span>
+      ))}
+    </span>
+  );
+}
+
 type Step =
   | { kind: "idle" }
   | { kind: "working"; note: string }
@@ -65,15 +78,6 @@ export function HashCheck({ file, onchainSha }: { file: string; onchainSha: stri
     );
 
   const match = step.local === onchainSha;
-  const Hash = ({ h, against }: { h: string; against: string }) => (
-    <span className="break-all font-mono text-xs">
-      {[...h].map((c, i) => (
-        <span key={i} className={c === against[i] ? "text-cream/80" : "text-ghost"}>
-          {c}
-        </span>
-      ))}
-    </span>
-  );
   return (
     <div className="max-w-2xl space-y-3 rounded-2xl bg-white/[0.03] p-5 ring-1 ring-white/[0.06]">
       <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2 text-sm">
