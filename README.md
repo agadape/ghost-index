@@ -26,7 +26,7 @@ Built for the Long Tail hackathon (Solana × CoinGecko API, Superteam), 1–15 D
 | Usefulness | [Check a wallet](https://ghost-index-three.vercel.app/wallet): connect or paste any Solana wallet and see which of its long-tail tokens trade mostly in circles. [Check a token](https://ghost-index-three.vercel.app/check) does the same for one mint or pool. Both have one-click examples. |
 | CoinGecko data at work | Six onchain endpoints, including Analyst-only `megafilter` and `trades/range` ([table below](#how-coingecko-api-is-used)). Every view that shows data carries "Powered by CoinGecko API" next to it. |
 | Execution | Real data end to end, no mocks. A GitHub Action builds each day's snapshot and records it on Solana. `npm test` runs the method's unit tests. |
-| Solana | Each day's index and snapshot hash are attested with the Solana Attestation Service, and [Today](https://ghost-index-three.vercel.app/today) reads the record back from Solana in your browser. |
+| Solana | Each day's index and snapshot hash are attested with the Solana Attestation Service, and [Today](https://ghost-index-three.vercel.app/today) reads the record back from Solana in your browser. One button then downloads the snapshot file from GitHub and hashes it in your browser to show it is the one recorded. |
 | Insight | Established pools: 19.4% circular. Top-volume pools: 98.1%. The [method](https://ghost-index-three.vercel.app/method) states every rule and limit. |
 | Accuracy | [How sure are we?](https://ghost-index-three.vercel.app/accuracy): the method re-run on live data with every trade read (cursor pagination), anomalous trades let back in, the threshold moved, and pools CoinGecko rates well as a control (`scripts/validate.mts`). |
 
@@ -68,9 +68,10 @@ A daily run uses about 680 calls. Raw trades are never stored or published; only
 
 - The whole index is built from Solana onchain activity: DEX pools, trades and wallets.
 - Every daily snapshot is recorded on Solana (devnet) through the [Solana Attestation Service](https://solana.com/docs/tools/attestations) (`scripts/attest.ts`). Each record holds the day, the index in basis points, the pool count, the volume, the circular pool count, the method version and the SHA-256 of the snapshot file in `daily/`. Past numbers therefore cannot be revised without it showing.
-- The Today page reads that day's attestation straight from Solana in your browser and checks it against the numbers on the page.
+- The Today page and each daily recap read that day's attestation straight from Solana in your browser and check it against the numbers on the page.
+- **Check the fingerprint yourself**: a button downloads `daily/<day>.json` from GitHub, computes its SHA-256 with the browser's Web Crypto and lines it up against `snapshot_sha256` from Solana. A second button changes one digit and hashes again, to show that any edit breaks the match. Neither step goes through this site's server.
 - Attester `8uUDcCBN4ttfde7CLRvfS9LQRafg8mUPk65xVwQJcXoS`, credential `3mZNgv9mb9r6WvBEdcZqVPPc812LVdiAvi3Hdp71ayeg`, schema `GhostIndexDaily` v1 `9LRdzFR6Z1kJig5g3ydFseRbFyVYWn51MYcPcXsQghPu`. All records are listed in [daily/attestations.json](daily/attestations.json).
-- To check a snapshot yourself, hash the file (`sha256sum daily/<day>.json`) and compare it with `snapshot_sha256` in that day's attestation.
+- To check from a terminal instead, hash the file (`sha256sum daily/<day>.json`) and compare it with `snapshot_sha256` in that day's attestation.
 
 ## Run it
 

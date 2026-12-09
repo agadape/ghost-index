@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { deserializeAttestationData, fetchAttestation, fetchSchema } from "@solana/attestation";
 import { address, createSolanaRpc } from "@solana/kit";
+import { HashCheck } from "./HashCheck";
 import { explorerAccount, explorerTx, RPC_URLS, type AttestationRecord, type GhostIndexAttestationData } from "@/lib/onchain";
 
 type State =
@@ -60,6 +61,11 @@ export function OnchainRecord({ record, ghostIndexBps }: { record?: AttestationR
               <span className="font-serif text-[1.05em] italic text-ghost">does not match this page.</span>
             )}
           </p>
+        )}
+        {state.kind === "ok" && (
+          <div className="py-2">
+            <HashCheck file={record.snapshotFile} onchainSha={state.data.snapshot_sha256} />
+          </div>
         )}
         <p className="text-xs text-mist/70">
           <a className={link} href={explorerAccount(record.attestation, record.network)} target="_blank" rel="noreferrer">

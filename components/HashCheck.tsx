@@ -1,0 +1,126 @@
+"use client";
+
+import { useState } from "react";
+
+const RAW = "https://raw.githubusercontent.com/agadape/ghost-index/main/daily";
+
+const sha256 = async (bytes: Uint8Array<ArrayBuffer>) =>
+  [...new Uint8Array(await crypto.subtle.digest("SHA-256", bytes))].map((b) => b.toString(16).padStart(2, "0")).join("");
+
+type Step =
+  | { kind: "idle" }
+  | { kind: "working"; note: string }
+  | { kind: "done"; local: string; size: number; tampered?: { from: string; to: string; hash: string } }
+  | { kind: "error"; message: string };
+
+// Downloads the day's snapshot file from GitHub, hashes it in this browser, and lines the result up
+// against the fingerprint just read from Solana. Nothing here trusts this site's own server.
+export function HashCheck({ file, onchainSha }: { file: string; onchainSha: string }) {
+  const [step, setStep] = useState<Step>({ kind: "idle" });
+  const [bytes, setBytes] = useState<Uint8Array<ArrayBuffer> | null>(null);
+
+  const run = async () => {
+    try {
+      setStep({ kind: "working", note: `Downloading daily/${file} from GitHub…` });
+      const res = await fetch(`${RAW}/${file}`, { cache: "no-store" });
+      if (!res.ok) throw new Error(`GitHub answered ${res.status}`);
+      const b = new Uint8Array(await res.arrayBuffer());
+      setStep({ kind: "working", note: "Hashing it in your browser…" });
+      setBytes(b);
+      setStep({ kind: "done", local: await sha256(b), size: b.length });
+    } catch (e) {
+      setStep({ kind: "error", message: e instanceof Error ? e.message : "could not download the file" });
+    }
+  };
+
+  // Change one digit of the headline number and hash again, to show that any edit breaks the match.
+  const tamper = async () => {
+    if (!bytes || step.kind !== "done") return;
+    const text = new TextDecoder().decode(bytes);
+    const m = text.match(/"ghostIndex":\s*0\.(\d)/);
+    if (!m || m.index === undefined) return;
+    const at = m.index + m[0].length - 1;
+    const from = m[1];
+    const to = from === "9" ? "8" : String(Number(from) + 1);
+    const edited = new TextEncoder().encode(text.slice(0, at) + to + text.slice(at + 1));
+    setStep({ ...step, tampered: { from: `0.${from}`, to: `0.${to}`, hash: await sha256(edited) } });
+  };
+
+  const btn = "rounded-full px-4 py-1.5 text-sm font-medium text-cream ring-1 transition";
+  if (step.kind === "idle")
+    return (
+      <button type="button" onClick={run} className={`${btn} ring-ghost/40 hover:bg-ghost/10`}>
+        Check the fingerprint yourself
+      </button>
+    );
+  if (step.kind === "working") return <p className="text-sm text-mist">{step.note}</p>;
+  if (step.kind === "error")
+    return (
+      <p className="text-sm text-mist">
+        Could not finish the check: {step.message}.{" "}
+        <button type="button" onClick={run} className="text-ghost hover:underline">
+          Try again
+        </button>
+      </p>
+    );
+
+  const match = step.local === onchainSha;
+  const Hash = ({ h, against }: { h: string; against: string }) => (
+    <span className="break-all font-mono text-xs">
+      {[...h].map((c, i) => (
+        <span key={i} className={c === against[i] ? "text-cream/80" : "text-ghost"}>
+          {c}
+        </span>
+      ))}
+    </span>
+  );
+  return (
+    <div className="max-w-2xl space-y-3 rounded-2xl bg-white/[0.03] p-5 ring-1 ring-white/[0.06]">
+      <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2 text-sm">
+        <dt className="text-mist">On Solana</dt>
+        <dd>
+          <Hash h={onchainSha} against={onchainSha} />
+        </dd>
+        <dt className="text-mist">Your browser</dt>
+        <dd>
+          <Hash h={step.local} against={onchainSha} />
+        </dd>
+        {step.tampered && (
+          <>
+            <dt className="text-mist">One digit changed</dt>
+            <dd>
+              <Hash h={step.tampered.hash} against={onchainSha} />
+            </dd>
+          </>
+        )}
+      </dl>
+      <p className="leading-relaxed text-cream/90">
+        {match ? (
+          <>
+            <span className="font-serif text-[1.05em] italic text-real">Identical.</span> The {Math.round(step.size / 1024)} KB file on GitHub is exactly the one
+            recorded on Solana that day. Change a single character and the fingerprint changes completely.
+          </>
+        ) : (
+          <>
+            <span className="font-serif text-[1.05em] italic text-ghost">Different.</span> The file on GitHub is not the one recorded on Solana.
+          </>
+        )}
+      </p>
+      {step.tampered ? (
+        <p className="text-sm text-mist">
+          Changing the index from {step.tampered.from}… to {step.tampered.to}… gives a fingerprint that shares almost nothing with the recorded one.
+        </p>
+      ) : (
+        match && (
+          <button type="button" onClick={tamper} className={`${btn} text-mist ring-white/15 hover:text-cream`}>
+            Change one digit and hash again
+          </button>
+        )
+      )}
+      <p className="text-xs text-mist/60">
+        SHA-256 computed with your browser&apos;s own Web Crypto. The file comes from github.com, the fingerprint from Solana; this site&apos;s server is not
+        involved.
+      </p>
+    </div>
+  );
+}

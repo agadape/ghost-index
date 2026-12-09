@@ -2,12 +2,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CountUp, Meter, Reveal } from "@/components/app/motion";
 import { Heading } from "@/components/landing/Heading";
+import { OnchainRecord } from "@/components/OnchainRecord";
 import { LabelChip } from "@/components/LabelChip";
 import { PoweredBy } from "@/components/PoweredBy";
 import { ShareOnX } from "@/components/ShareOnX";
 import { dayName, dayShort, threadFor } from "@/lib/ghost/recap";
 import { pct, usd } from "@/lib/format";
-import { explorerAccount } from "@/lib/onchain";
 import { recapByDay, recaps, recordFor } from "@/lib/recaps";
 import { ThreadDraft } from "./ThreadDraft";
 
@@ -161,11 +161,10 @@ export default async function DayPage({ params }: PageProps<"/day/[date]">) {
         </Reveal>
         <Reveal className="mt-8 flex flex-wrap items-center gap-6">
           <ShareOnX path={`/day/${r.day}`} text={`${pct(r.ghostIndex, 1)} of the ${usd(r.volumeUsd)} traded in Solana's top long-tail pools on ${dayShort(r.day)} went in a circle. Built on @coingecko_api data.`} />
-          {record && (
-            <a href={explorerAccount(record.attestation, record.network)} target="_blank" rel="noreferrer" className="text-sm text-mist underline decoration-white/20 underline-offset-4 hover:text-cream">
-              This day&apos;s record on Solana{record.network === "devnet" ? " (devnet)" : ""} ↗
-            </a>
-          )}
+        </Reveal>
+        <Reveal className="mt-16 max-w-4xl">
+          <p className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-mist">Recorded on Solana</p>
+          <OnchainRecord record={record} ghostIndexBps={Math.round(r.ghostIndex * 10_000)} />
         </Reveal>
       </section>
     </div>
