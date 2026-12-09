@@ -34,6 +34,7 @@ Built for the Long Tail hackathon (Solana × CoinGecko API, Superteam), 1–15 D
 
 - **Today**: the daily index, every labelled pool, and Jupiter's Organic Score next to each one as an independent cross-check.
 - **Pool page**: the evidence behind a label, including the largest wallets with what they bought and sold, the windows they traded in, and their fleet.
+- **Daily recap** (`/day/<date>`): what changed overnight (which pools left the list, how long look-alikes have run, which fleet wallets return), a share card, and a drafted X thread to copy. A new page appears with every daily snapshot.
 - **Check a wallet**: connect a wallet (read-only, nothing to sign) or paste any address. Its balances come from CoinGecko, and each long-tail token is labelled from today's index or checked live.
 - **Check a token**: paste a token mint or pool address before you buy. It runs the same method live on the last 24 hours.
 - **Fleets**: groups of wallets that traded at least five of the same long-tail tokens, and the pools they meet in.

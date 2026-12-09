@@ -25,3 +25,12 @@ export function readHistory(): HistoryPoint[] {
       };
     });
 }
+
+// Every committed daily snapshot, oldest first, read once at build time.
+export function readSnapshots(): Snapshot[] {
+  const dir = path.join(process.cwd(), "daily");
+  return readdirSync(dir)
+    .filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f))
+    .sort()
+    .map((f) => JSON.parse(readFileSync(path.join(dir, f), "utf8")) as Snapshot);
+}

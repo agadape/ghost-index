@@ -64,6 +64,9 @@ export default function Today() {
             <Link href="/check" className="rounded-full bg-real px-6 py-3 text-sm font-semibold text-ink shadow-[0_0_30px_rgba(255,181,71,0.35)] transition hover:bg-[#ffc46b]">
               Check a token
             </Link>
+            <Link href={`/day/${index.day}`} className="group text-sm font-medium text-ghost">
+              Today&apos;s recap and thread <span className="inline-block transition group-hover:translate-x-1">→</span>
+            </Link>
             <ShareOnX
               path="/"
               text={`${pct(index.ghostIndex, 1)} of the ${usd(index.volumeUsd)} traded in Solana's top long-tail pools on ${index.day} was the same wallets buying and selling back.${
@@ -132,6 +135,14 @@ export default function Today() {
         <Reveal delay={0.3} className="mt-12">
           <TrendChart points={history} />
           <PoweredBy className="mt-4" />
+        </Reveal>
+        <Reveal className="mt-10 flex flex-wrap items-baseline gap-x-5 gap-y-2 text-sm text-mist">
+          <span>Each day has its own recap:</span>
+          {[...history].reverse().map((h) => (
+            <Link key={h.day} href={`/day/${h.day}`} className="text-cream underline decoration-white/20 underline-offset-4 transition hover:text-ghost">
+              {h.day}
+            </Link>
+          ))}
         </Reveal>
       </section>
 
