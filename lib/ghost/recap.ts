@@ -11,6 +11,7 @@ export interface DayRecap {
   poolsScored: number;
   circularPools: number;
   established: number | null;
+  establishedPools: number;
   medianAgeHours: number | null;
   poolsUnderADay: number;
   // Overnight churn: how many of the previous day's listed pools are still in today's list.
@@ -68,6 +69,7 @@ export function recapFor(history: Snapshot[], i: number): DayRecap {
     poolsScored: s.index.poolsScored,
     circularPools: s.index.circularPools,
     established: est,
+    establishedPools: s.established?.index.poolsScored ?? 0,
     medianAgeHours: median(ages),
     poolsUnderADay: ages.filter((h) => h < 24).length,
     carried,

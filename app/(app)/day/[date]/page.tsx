@@ -67,7 +67,8 @@ export default async function DayPage({ params }: PageProps<"/day/[date]">) {
           {r.established !== null && (
             <>
               {" "}
-              Pools that have held liquidity for a week: {n(pct(r.established, 1))}.
+              Pools that have held liquidity for a week: {n(pct(r.established, 1))}, across {r.establishedPools} pools. A group that small swings with one large pool
+              joining or leaving.
             </>
           )}
           <PoweredBy className="mt-4" />

@@ -47,6 +47,37 @@ export default function AccuracyPage() {
         </Reveal>
       </section>
 
+      <section className="max-w-4xl">
+        <Reveal className="rounded-2xl bg-white/[0.03] p-6 ring-1 ring-white/[0.06] sm:p-8">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-mist">What needs the CoinGecko Analyst plan</p>
+          <p className="mt-4 max-w-3xl leading-relaxed text-mist">
+            On the free plan a pool&apos;s trades stop at the last 300 of the past 24 hours. Every number on this site needs more than that:
+          </p>
+          <ul className="mt-6 space-y-4">
+            {[
+              ["Trades within a time range", "/onchain/.../pools/{pool}/trades/range", "six one-hour windows spread over the day, instead of the last few minutes"],
+              ["Cursor pagination", "cursor, per_page", `reading every trade in a window: ${v.depth.tradesAllPages.toLocaleString("en-US")} trades in the test below`],
+              ["Pool megafilter", "/onchain/pools/megafilter", "today's busiest pools, and the pools CoinGecko rates well (GT Score, listed on CoinGecko) used as a control"],
+              ["Wallet token balances", "/onchain/wallets/{address}/balances", "Check a wallet: every token a wallet holds, labelled"],
+            ].map(([name, path, use]) => (
+              <li key={name} className="grid gap-1 sm:grid-cols-[14rem_minmax(0,1fr)] sm:gap-6">
+                <p className="text-cream">{name}</p>
+                <p className="text-mist">
+                  {use} <span className="block font-mono text-xs text-mist/60">{path}</span>
+                </p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 text-xs text-mist/60">
+            Plan requirements as listed in the{" "}
+            <a href="https://docs.coingecko.com/reference/pool-trades-contract-address-range" target="_blank" rel="noreferrer" className="underline decoration-white/20 underline-offset-4 hover:text-cream">
+              CoinGecko API reference
+            </a>
+            .
+          </p>
+        </Reveal>
+      </section>
+
       <section>
         <Heading parts={["Read every trade, ", ["not the first 300.", "text-ghost"]]} className="max-w-4xl text-4xl leading-[1.05] sm:text-6xl" />
         <Reveal delay={0.2} className="mt-6 max-w-2xl text-lg leading-relaxed text-mist">
@@ -119,7 +150,8 @@ export default function AccuracyPage() {
         <Reveal delay={0.2} className="mt-6 max-w-3xl text-lg leading-relaxed text-mist">
           A single arbitrage or sandwich hit is in and out within seconds. Of the {n(usd(v.speed.circularUsd))} of circular volume in the full sample,{" "}
           {n(pct(v.speed.fastShare, 1))} came from wallets that were in and out within {v.speed.seconds} seconds. The rest came from wallets that kept
-          returning to the pool over minutes or hours, and still ended where they started.
+          returning to the pool over minutes or hours, and still ended where they started. This rules out fast arbitrage, not slower market making; the
+          well-rated pools further down are the check for that.
         </Reveal>
         <Reveal delay={0.3} className="mt-10 max-w-4xl">
           <Meter ghost={1 - v.speed.fastShare} className="h-3" delay={0.2} />
@@ -153,8 +185,8 @@ export default function AccuracyPage() {
         <Reveal delay={0.2} className="mt-6 max-w-3xl text-lg leading-relaxed text-mist">
           A method that calls everything circular proves nothing. So the exact daily method was run on the busiest Solana pools that pass CoinGecko&apos;s own
           checks: a GT Score of at least 75 and listed on CoinGecko. Of the {ctlJudged.length} long-tail pools with enough trades to judge,{" "}
-          {n(String(ctlCircular.length))} came out circular, against {n(`${atMethod?.circularPools ?? 0} of ${atMethod?.pools ?? 0}`)} in
-          the index.
+          {n(String(ctlCircular.length))} came out circular, against {n(`${atMethod?.circularPools ?? 0} of ${atMethod?.pools ?? 0}`)} of
+          the index pools tested above.
         </Reveal>
         <Reveal delay={0.3} className="mt-10 flex flex-wrap gap-x-10 gap-y-4">
           {LABEL_ORDER.filter((l) => ctl.longTailLabels[l as keyof typeof ctl.longTailLabels]).map((l) => (
@@ -180,7 +212,8 @@ export default function AccuracyPage() {
           <PoweredBy className="mt-4" />
         </Reveal>
         <Reveal className="mt-10 max-w-3xl text-lg leading-relaxed text-mist">
-          The index leaves out SOL, stablecoins and blue chips. Run on those {ctlMajor.length} well-rated pools anyway, the method finds the market makers there:{" "}
+          The index leaves out SOL, stablecoins and blue chips. The control also held {ctlMajor.length} well-rated pools of that kind, none of them in the index. On
+          those the method finds the market makers:{" "}
           {n(String(ctlMajor.filter((r) => r.label === "bot_dominated").length))} come out bot-dominated and{" "}
           {n(String(ctlMajor.filter((r) => r.label === "organic").length))} organic. {ctlMajorCircular.length > 0 && (
             <>
@@ -194,7 +227,7 @@ export default function AccuracyPage() {
       <section>
         <Heading parts={["A second method ", ["agrees.", "text-real"]]} className="text-4xl leading-[1.05] sm:text-6xl" />
         <Reveal delay={0.2} className="mt-6 max-w-3xl text-lg leading-relaxed text-mist">
-          Jupiter&apos;s Organic Score is built differently and is not public. Of {xc.circularWithScore} pools labelled Circular today, {n(String(xc.circularJupLow))}{" "}
+          Jupiter&apos;s Organic Score is built differently and is not public. Across today&apos;s index and the week-old pools, of {xc.circularWithScore} pools labelled Circular that Jupiter scores, {n(String(xc.circularJupLow))}{" "}
           score under {JUP_LOW} on Jupiter. Of {xc.organicWithScore} labelled Organic, {n(String(xc.organicJupHigh))} score {JUP_HIGH} or more.
         </Reveal>
       </section>

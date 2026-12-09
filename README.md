@@ -24,7 +24,7 @@ Built for the Long Tail hackathon (Solana × CoinGecko API, Superteam), 1–15 D
 | Criterion | Where to see it |
 |---|---|
 | Usefulness | [Check a wallet](https://ghost-index-three.vercel.app/wallet): connect or paste any Solana wallet and see which of its long-tail tokens trade mostly in circles. [Check a token](https://ghost-index-three.vercel.app/check) does the same for one mint or pool. Both have one-click examples. |
-| CoinGecko data at work | Six onchain endpoints, including Analyst-only `megafilter` and `trades/range` ([table below](#how-coingecko-api-is-used)). Every view that shows data carries "Powered by CoinGecko API" next to it. |
+| CoinGecko data at work | Six onchain endpoints, four of them Analyst-plan only (`megafilter`, `trades/range` with `cursor`, wallet balances, wallet PnL) ([table below](#how-coingecko-api-is-used)). Every view that shows data carries "Powered by CoinGecko API" next to it. |
 | Execution | Real data end to end, no mocks. A GitHub Action builds each day's snapshot and records it on Solana. `npm test` runs the method's unit tests. |
 | Solana | Each day's index and snapshot hash are attested with the Solana Attestation Service, and [Today](https://ghost-index-three.vercel.app/today) reads the record back from Solana in your browser. One button then downloads the snapshot file from GitHub and hashes it in your browser to show it is the one recorded. |
 | Insight | Established pools: 19.4% circular. Top-volume pools: 98.1%. The [method](https://ghost-index-three.vercel.app/method) states every rule and limit. |
@@ -53,14 +53,16 @@ Labels describe trading patterns only. They say nothing about who is behind a wa
 
 ## How CoinGecko API is used
 
-| Endpoint | Use |
-|---|---|
-| `/onchain/pools/megafilter` | Today's top Solana pools by 24h volume |
-| `/onchain/networks/solana/pools/{pool}/trades/range` | Trades with wallet addresses in six one-hour windows |
-| `/onchain/networks/solana/pools/{pool}/trades` | Latest trades for pools that trade in short bursts |
-| `/onchain/wallets/{address}/balances` | What a wallet holds, for Check a wallet |
-| `/onchain/wallets/{address}/pnl` | Tokens each large wallet traded, to group wallets into fleets |
-| `/onchain/networks/solana/pools/{pool}` and `/tokens/{mint}/pools` | Resolving a pasted address in Check a token |
+| Endpoint | Use | Plan |
+|---|---|---|
+| `/onchain/pools/megafilter` | Today's top Solana pools by 24h volume, and the well-rated control pools on [/accuracy](https://ghost-index-three.vercel.app/accuracy) | Analyst+ |
+| `/onchain/networks/solana/pools/{pool}/trades/range` | Trades with wallet addresses in six one-hour windows, read to the end with `cursor` | Analyst+ |
+| `/onchain/networks/solana/pools/{pool}/trades` | Latest trades for pools that trade in short bursts | `cursor`, `per_page`: Analyst+ |
+| `/onchain/wallets/{address}/balances` | What a wallet holds, for Check a wallet | Analyst+ |
+| `/onchain/wallets/{address}/pnl` | Tokens each large wallet traded, to group wallets into fleets | Analyst+ |
+| `/onchain/networks/solana/pools/{pool}` and `/tokens/{mint}/pools` | Resolving a pasted address in Check a token | |
+
+**Why the Analyst plan is needed.** Without it, a pool's trades stop at the last 300 of the past 24 hours, which in a busy pool is a few minutes. Ghost Index needs trades spread over the day (time ranges), every trade in a window (`cursor`), a way to pick and compare pools (`megafilter`), and what a wallet holds (wallet balances). Plan requirements are as listed in the [CoinGecko API reference](https://docs.coingecko.com/reference/pool-trades-contract-address-range).
 
 A daily run uses about 680 calls. Raw trades are never stored or published; only derived numbers are written to `daily/`.
 
