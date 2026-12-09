@@ -1,0 +1,463 @@
+{
+ "day": "2026-12-09",
+ "ranAt": "2026-12-09T08:37:27.680Z",
+ "methodVersion": "2",
+ "publishedIndex": 0.9762516798618028,
+ "depth": {
+  "maxPages": 6,
+  "pools": 60,
+  "tradesFirstPage": 24787,
+  "tradesAllPages": 124825,
+  "poolsFullyRead": 7,
+  "sameLabel": 59,
+  "meanAbsShareDiff": 0.007508631844167849,
+  "indexFirstPage": {
+   "pools": 60,
+   "volumeUsd": 699292265.1999078,
+   "ghostIndex": 0.9774858283767662
+  },
+  "indexAllPages": {
+   "pools": 60,
+   "volumeUsd": 699292265.1999078,
+   "ghostIndex": 0.9815818607646832
+  },
+  "changedLabels": [
+   {
+    "address": "4v6geaGFiFfQP9HbrxSLdwFKsda8V7jr99ADYq9NtJV1",
+    "name": "ANT / USDC",
+    "from": "bot_dominated",
+    "to": "circular",
+    "firstShare": 0.7595240096131562,
+    "allShare": 0.916879702349379
+   }
+  ]
+ },
+ "tolerance": [
+  {
+   "tolerance": 0.05,
+   "pools": 60,
+   "volumeUsd": 699292265.1999078,
+   "ghostIndex": 0.9625145652472588,
+   "circularPools": 54
+  },
+  {
+   "tolerance": 0.1,
+   "pools": 60,
+   "volumeUsd": 699292265.1999078,
+   "ghostIndex": 0.9689869084863861,
+   "circularPools": 56
+  },
+  {
+   "tolerance": 0.2,
+   "pools": 60,
+   "volumeUsd": 699292265.1999078,
+   "ghostIndex": 0.9815818607646832,
+   "circularPools": 57
+  },
+  {
+   "tolerance": 0.3,
+   "pools": 60,
+   "volumeUsd": 699292265.1999078,
+   "ghostIndex": 0.9882051212524112,
+   "circularPools": 58
+  }
+ ],
+ "speed": {
+  "seconds": 60,
+  "circularUsd": 48710339.037445836,
+  "fastUsd": 46798.57716989459,
+  "fastShare": 0.0009607524417745976
+ },
+ "anomalous": {
+  "pools": 20,
+  "tradesExcluded": 8410,
+  "tradesIncluded": 8410,
+  "indexExcluded": {
+   "pools": 19,
+   "volumeUsd": 370741727.6229256,
+   "ghostIndex": 0.9868794819244151
+  },
+  "indexIncluded": {
+   "pools": 19,
+   "volumeUsd": 370741727.6229256,
+   "ghostIndex": 0.9868794614534416
+  }
+ },
+ "control": {
+  "filter": "megafilter checks=good_gt_score,on_coingecko, Solana, top by 24h volume",
+  "pools": 40,
+  "labels": {
+   "organic": 24,
+   "bot_dominated": 12,
+   "circular": 4
+  },
+  "longTailLabels": {
+   "circular": 1,
+   "organic": 9,
+   "bot_dominated": 5
+  },
+  "rows": [
+   {
+    "address": "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE",
+    "name": "SOL / USDC",
+    "longTail": false,
+    "volume24hUsd": 69664204.2186991,
+    "trades": 1800,
+    "share": 0.471,
+    "label": "organic"
+   },
+   {
+    "address": "5rCf1DM8LjKTw4YqhnoLcngyZYeNnQqztScTogYHAS6",
+    "name": "SOL / USDC",
+    "longTail": false,
+    "volume24hUsd": 37771034.4484855,
+    "trades": 1800,
+    "share": 0.861,
+    "label": "bot_dominated"
+   },
+   {
+    "address": "3ucNos4NbumPLZNWztqGHNFFgkHeRMBQAVemeeomsUxv",
+    "name": "SOL / USDC",
+    "longTail": false,
+    "volume24hUsd": 13666426.0874605,
+    "trades": 1800,
+    "share": 0.591,
+    "label": "bot_dominated"
+   },
+   {
+    "address": "8sKQHfjNhvmAw94PhfvfMcytmqW6jmxvwieYyzXCCPu",
+    "name": "SOL / USDC",
+    "longTail": false,
+    "volume24hUsd": 13573519.080059,
+    "trades": 1800,
+    "share": 0.338,
+    "label": "organic"
+   },
+   {
+    "address": "HxA6SKW5qA4o12fjVgTpXdq2YnZ5Zv1s7SB4FFomsyLM",
+    "name": "cbBTC / USDC",
+    "longTail": false,
+    "volume24hUsd": 12994310.9506946,
+    "trades": 1800,
+    "share": 0.823,
+    "label": "bot_dominated"
+   },
+   {
+    "address": "23XoPQqGw9WMsLoqTu8HMzJLD6RnXsufbKyWPLJywsCT",
+    "name": "USDT / USDC",
+    "longTail": false,
+    "volume24hUsd": 12033714.3608327,
+    "trades": 1800,
+    "share": 0.186,
+    "label": "organic"
+   },
+   {
+    "address": "HktfL7iwGKT5QHjywQkcDnZXScoh811k7akrMZJkCcEF",
+    "name": "WETH / SOL",
+    "longTail": false,
+    "volume24hUsd": 9961492.45183378,
+    "trades": 1800,
+    "share": 0.726,
+    "label": "bot_dominated"
+   },
+   {
+    "address": "HTvjzsfX3yU6BUodCjZ5vZkUrAxMDTrBs3CJaq43ashR",
+    "name": "SOL / USDC",
+    "longTail": false,
+    "volume24hUsd": 7882855.0211675,
+    "trades": 1800,
+    "share": 0.09,
+    "label": "organic"
+   },
+   {
+    "address": "EXMcKF76kmBUH8xZ5fi1jv3ezh3eVQCeL4rQbpjCRxvF",
+    "name": "USDG / USDC",
+    "longTail": false,
+    "volume24hUsd": 6505396.39610129,
+    "trades": 1800,
+    "share": 0.969,
+    "label": "circular"
+   },
+   {
+    "address": "8sjV1AqBFvFuADBCQHhotaRq5DFFYSjjg1jMyVWMqXvZ",
+    "name": "USDT / USDC",
+    "longTail": false,
+    "volume24hUsd": 6355376.28393976,
+    "trades": 1800,
+    "share": 1,
+    "label": "circular"
+   },
+   {
+    "address": "B5EwJVDuAauzUEEdwvbuXzbFFgEYnUqqS37TUM1c4PQA",
+    "name": "WBTC / SOL",
+    "longTail": false,
+    "volume24hUsd": 5988886.10726136,
+    "trades": 1800,
+    "share": 0.329,
+    "label": "organic"
+   },
+   {
+    "address": "DJNtGuBGEQiUCWE8F981M2C3ZghZt2XLD8f2sQdZ6rsZ",
+    "name": "SOL / USDC",
+    "longTail": false,
+    "volume24hUsd": 4357642.47154455,
+    "trades": 1800,
+    "share": 0.329,
+    "label": "organic"
+   },
+   {
+    "address": "9tXiuRRw7kbejLhZXtxDxYs2REe43uH2e7k1kocgdM9B",
+    "name": "PYUSD / USDC",
+    "longTail": false,
+    "volume24hUsd": 4029753.61019048,
+    "trades": 438,
+    "share": 0.004,
+    "label": "organic"
+   },
+   {
+    "address": "E1XDrrALLZJuzicaw7xBfQeSsFCWsZ6tY3dthWuB7GiU",
+    "name": "CASH / USDC",
+    "longTail": true,
+    "volume24hUsd": 4022907.73220526,
+    "trades": 1800,
+    "share": 0.952,
+    "label": "circular"
+   },
+   {
+    "address": "3wijQvPKm6jHQrAkfPpok5o8WjCWPm1DGG17NmeW8q1w",
+    "name": "CASH / USDC",
+    "longTail": true,
+    "volume24hUsd": 3979239.82976303,
+    "trades": 1800,
+    "share": 0.028,
+    "label": "organic"
+   },
+   {
+    "address": "BGm1tav58oGcsQJehL9WXBFXF7D27vZsKefj4xJKD5Y",
+    "name": "SOL / USDC",
+    "longTail": false,
+    "volume24hUsd": 3967146.2694266,
+    "trades": 1048,
+    "share": 0.764,
+    "label": "bot_dominated"
+   },
+   {
+    "address": "6oQ9wVex4mKZti2GsGCfD8FWTMMC9PLQkztRU5cd6MK8",
+    "name": "HYPE / SOL",
+    "longTail": true,
+    "volume24hUsd": 3604745.89824951,
+    "trades": 1800,
+    "share": 0.682,
+    "label": "bot_dominated"
+   },
+   {
+    "address": "GVJfHJsvrsWZmVj2JVQ3KyY1n7azyi8Z2FdBPxucUe58",
+    "name": "PYUSD / USDC",
+    "longTail": false,
+    "volume24hUsd": 3240826.90049211,
+    "trades": 1120,
+    "share": 1,
+    "label": "circular"
+   },
+   {
+    "address": "49iMatQtoyabsYAQc8GafVq6aeBFVDxSRH44oiatyyw6",
+    "name": "NVDAx / USDC",
+    "longTail": true,
+    "volume24hUsd": 3168898.46582807,
+    "trades": 1689,
+    "share": 0.498,
+    "label": "organic"
+   },
+   {
+    "address": "4kdxjt8pKEW4qV4ji4HANixwswDJw3Egn8L4x2BEWQqT",
+    "name": "WBTC / SOL",
+    "longTail": false,
+    "volume24hUsd": 2582914.91619971,
+    "trades": 1800,
+    "share": 0.399,
+    "label": "organic"
+   },
+   {
+    "address": "DmAsjXoceoL5vTKZbYpTpXPo7MKm16FMfNMm3PJFiUha",
+    "name": "Ban / SOL",
+    "longTail": true,
+    "volume24hUsd": 2540733.44518858,
+    "trades": 1601,
+    "share": 0.836,
+    "label": "bot_dominated"
+   },
+   {
+    "address": "BCDdHonby65iduz3Ev3c9v5XjNkzyu5e56KRFHpBM4T9",
+    "name": "USD1 / USDC",
+    "longTail": false,
+    "volume24hUsd": 2247077.15831443,
+    "trades": 1710,
+    "share": 0.011,
+    "label": "organic"
+   },
+   {
+    "address": "2uF4Xh61rDwxnG9woyxsVQP7zuA6kLFpb3NvnRQeoiSd",
+    "name": "PUMP / USDC",
+    "longTail": true,
+    "volume24hUsd": 2180198.2655826,
+    "trades": 1345,
+    "share": 0.265,
+    "label": "organic"
+   },
+   {
+    "address": "BofA2ViUSudPBTUms2KRuG6AHNeMawjNfwqTJDgx5BKW",
+    "name": "PUMP / SOL",
+    "longTail": true,
+    "volume24hUsd": 2095410.3042941,
+    "trades": 1751,
+    "share": 0.263,
+    "label": "organic"
+   },
+   {
+    "address": "58oQChx4yWmvKdwLLZzBi4ChoCc2fqCUWBkwMihLYQo2",
+    "name": "SOL / USDC",
+    "longTail": false,
+    "volume24hUsd": 2010396.91595997,
+    "trades": 1800,
+    "share": 0.206,
+    "label": "organic"
+   },
+   {
+    "address": "5KqohoeGjTjyHAFJJywK4J7fkFuK82PfMyuseGgLKZu2",
+    "name": "USDG / SOL",
+    "longTail": false,
+    "volume24hUsd": 1960979.07952302,
+    "trades": 1800,
+    "share": 0.7,
+    "label": "bot_dominated"
+   },
+   {
+    "address": "BZtgQEyS6eXUXicYPHecYQ7PybqodXQMvkjUbP4R8mUU",
+    "name": "USDC / USDT 0.01%",
+    "longTail": false,
+    "volume24hUsd": 1838815.27365458,
+    "trades": 618,
+    "share": 0.133,
+    "label": "organic"
+   },
+   {
+    "address": "9Gx2jRszQQxTrExaoLxztgwsbMcWSVLRBsXGojHHAQo7",
+    "name": "SOL / cbBTC",
+    "longTail": false,
+    "volume24hUsd": 1837568.56953995,
+    "trades": 1149,
+    "share": 0.744,
+    "label": "bot_dominated"
+   },
+   {
+    "address": "GYqHjuDzTiw7i52Xv1qohDE6eJr6eSZpsrBVikGZyaFV",
+    "name": "CRCLx / USDC",
+    "longTail": true,
+    "volume24hUsd": 1830637.99750805,
+    "trades": 1182,
+    "share": 0.657,
+    "label": "bot_dominated"
+   },
+   {
+    "address": "9RqDTfwCx2SgxsvKpspQHc38HUo3B6hRd3oR9JR966Ps",
+    "name": "USDG / USDC",
+    "longTail": false,
+    "volume24hUsd": 1803528.07627291,
+    "trades": 139,
+    "share": 0,
+    "label": "organic"
+   },
+   {
+    "address": "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF",
+    "name": "TSLAx / USDC",
+    "longTail": true,
+    "volume24hUsd": 1785099.20328411,
+    "trades": 1358,
+    "share": 0.259,
+    "label": "organic"
+   },
+   {
+    "address": "A9RdNEf4T9x1eNPnEHFX1ABHS7J4e9kxBm43S3o5r9Kw",
+    "name": "USDG / ONYC",
+    "longTail": false,
+    "volume24hUsd": 1750458.93509049,
+    "trades": 178,
+    "share": 0.061,
+    "label": "organic"
+   },
+   {
+    "address": "31KrYUDzgEQhEgr1JSNVfHAknWACcF97CtUaU8enKQsy",
+    "name": "HYPE / SOL",
+    "longTail": true,
+    "volume24hUsd": 1691620.94881487,
+    "trades": 1032,
+    "share": 0.717,
+    "label": "bot_dominated"
+   },
+   {
+    "address": "45ssPkUQs1ssbeDqxD2mZrMdJYAXF7GyQyhS5xDXuWC5",
+    "name": "PUMP / SOL",
+    "longTail": true,
+    "volume24hUsd": 1620407.12897616,
+    "trades": 1708,
+    "share": 0.35,
+    "label": "organic"
+   },
+   {
+    "address": "81GpCm4d13y8TozYtThabuSCLQN2o3bbrvDogXFPn8sA",
+    "name": "HYPE / SOL",
+    "longTail": true,
+    "volume24hUsd": 1527944.43784606,
+    "trades": 377,
+    "share": 0.388,
+    "label": "organic"
+   },
+   {
+    "address": "Fe7bpDYCs74GqiCUF14HwgUMToPKV1d9mDYVX5BTohFr",
+    "name": "CLAUDIA / SOL",
+    "longTail": true,
+    "volume24hUsd": 1501276.13729841,
+    "trades": 1778,
+    "share": 0.08,
+    "label": "organic"
+   },
+   {
+    "address": "ANCx141SujgVdbKz9NTEH8F38qWsnyyXsVju64aU3qLB",
+    "name": "HYPE / USDC",
+    "longTail": true,
+    "volume24hUsd": 1313171.36399404,
+    "trades": 435,
+    "share": 0.089,
+    "label": "organic"
+   },
+   {
+    "address": "2AXXcN6oN9bBT5owwmTH53C7QHUXvhLeu718Kqt8rvY2",
+    "name": "RAY / SOL 0.05%",
+    "longTail": false,
+    "volume24hUsd": 1213603.85006437,
+    "trades": 1800,
+    "share": 0.001,
+    "label": "organic"
+   },
+   {
+    "address": "9R9nmGDRdLLwWjc9raRjaRoZZNXiXQBEPGFRj6SfSkPQ",
+    "name": "PYUSD / PRIME",
+    "longTail": false,
+    "volume24hUsd": 1155062.91795996,
+    "trades": 117,
+    "share": 0.002,
+    "label": "organic"
+   },
+   {
+    "address": "3C5YE97HADPDxZehYq9Cis8AXr9aNyrUsczKzE1nDbW9",
+    "name": "TRUMP / USDC",
+    "longTail": true,
+    "volume24hUsd": 1123693.48701077,
+    "trades": 879,
+    "share": 0.804,
+    "label": "bot_dominated"
+   }
+  ]
+ },
+ "apiCalls": 1353
+}

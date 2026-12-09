@@ -28,6 +28,7 @@ Built for the Long Tail hackathon (Solana × CoinGecko API, Superteam), 1–15 D
 | Execution | Real data end to end, no mocks. A GitHub Action builds each day's snapshot and records it on Solana. `npm test` runs the method's unit tests. |
 | Solana | Each day's index and snapshot hash are attested with the Solana Attestation Service, and [Today](https://ghost-index-three.vercel.app/today) reads the record back from Solana in your browser. |
 | Insight | Established pools: 19.4% circular. Top-volume pools: 98.1%. The [method](https://ghost-index-three.vercel.app/method) states every rule and limit. |
+| Accuracy | [How sure are we?](https://ghost-index-three.vercel.app/accuracy): the method re-run on live data with every trade read (cursor pagination), anomalous trades let back in, the threshold moved, and pools CoinGecko rates well as a control (`scripts/validate.mts`). |
 
 ## What you can do
 

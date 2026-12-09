@@ -51,7 +51,12 @@ export default function Today() {
               <span className="font-display text-2xl text-ghost">{usd(ghostVolume)}</span> bought and sold back by the same wallets
             </p>
           </div>
-          <PoweredBy className="mt-3" />
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-4">
+            <PoweredBy />
+            <Link href="/accuracy" className="group text-sm font-medium text-ghost">
+              How sure are we? <span className="inline-block transition group-hover:translate-x-1">→</span>
+            </Link>
+          </div>
         </Reveal>
         <Reveal delay={0.5} className="mt-14 max-w-3xl space-y-8">
           <OnchainRecord record={latestRecord} ghostIndexBps={Math.round(index.ghostIndex * 10_000)} />

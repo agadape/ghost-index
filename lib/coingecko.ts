@@ -15,9 +15,16 @@ export class CoinGeckoClient {
     ).toString();
     for (let attempt = 0; attempt < 5; attempt++) {
       this.calls++;
-      const res = await fetch(`${BASE}${path}${qs ? `?${qs}` : ""}`, {
-        headers: { accept: "application/json", "x-cg-pro-api-key": this.key },
-      });
+      let res: Response;
+      try {
+        res = await fetch(`${BASE}${path}${qs ? `?${qs}` : ""}`, {
+          headers: { accept: "application/json", "x-cg-pro-api-key": this.key },
+        });
+      } catch {
+        // A dropped connection is retried like a rate limit instead of ending the whole run.
+        await sleep(3000);
+        continue;
+      }
       if (res.status === 429) {
         await sleep(5000);
         continue;
@@ -72,6 +79,29 @@ export class CoinGeckoClient {
       usd: Number(t.attributes.volume_in_usd ?? 0),
       timestamp: t.attributes.block_timestamp,
     }));
+  }
+
+  // One page of a time-range query. cursor pagination and include_anomalous are Analyst-plan features.
+  async poolTradesPage(
+    pool: string,
+    fromMs: number,
+    toMs: number,
+    opts: { cursor?: string; includeAnomalous?: boolean } = {},
+  ): Promise<{ trades: Trade[]; next: string | null }> {
+    const j = await this.get<TradesResponse>(`/onchain/networks/solana/pools/${pool}/trades/range`, {
+      from: isoMinute(fromMs),
+      to: isoMinute(toMs),
+      per_page: 300,
+      cursor: opts.cursor,
+      include_anomalous: opts.includeAnomalous ? "true" : undefined,
+    });
+    const trades = (j?.data ?? []).map((t) => ({
+      wallet: t.attributes.tx_from_address,
+      kind: (t.attributes.kind === "buy" ? "buy" : "sell") as Trade["kind"],
+      usd: Number(t.attributes.volume_in_usd ?? 0),
+      timestamp: t.attributes.block_timestamp,
+    }));
+    return { trades, next: j?.meta?.next_cursor ?? null };
   }
 
   // The latest trades of the last 24h (up to 300), used when the hourly windows are too thin.
@@ -138,6 +168,7 @@ interface TradesResponse {
   data: {
     attributes: { tx_from_address: string; kind: string; volume_in_usd: string; block_timestamp: string };
   }[];
+  meta?: { next_cursor?: string | null };
 }
 
 interface PnlResponse {
