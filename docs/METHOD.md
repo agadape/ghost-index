@@ -72,3 +72,17 @@ Jupiter's Organic Score for the same tokens is shown next to each pool. We do no
 - A wallet that round-trips across more than one sampled window is still counted, but a fleet that spreads buys and sells across different wallets is not caught by the circular share. The fleet view is the partial answer.
 - Native SOL transfers are not available from the API, so funding sources are not traced.
 - Wallet PnL does not separate circular wallets from arbitrage wallets (both end near break-even). It is shown for information only.
+
+### Where the index can read wrong, and in which direction
+
+The circular share measures one thing: wallets that bought and sold back to where they started within the sample. These are the cases where that differs from fake volume.
+
+| Case | What happens | Effect on the index |
+|---|---|---|
+| A market maker on a young pool | It buys and sells all day by design and ends near flat, so it reads as circular | Too high. The control on How sure are we? checks this: 1 of 15 long-tail pools that CoinGecko rates well came out circular, against 57 of 60 index pools. One market maker on a thin new pool can still tip it. |
+| Arbitrage | Atomic arbitrage buys in one pool and sells in another within one transaction, so inside any single pool it is a one-way trade and does not round-trip. Slower arbitrage that buys and later sells the same pool does round-trip. | Too high only for the slower kind. Pools where it dominates tend to land in Bot-dominated (50–90%), not Circular. |
+| One address signing for many people | If a trading service signs from one shared address for many users, those users look like one wallet | Too high for that pool. Not seen in the evidence so far, but not ruled out. |
+| Wash trading across several wallets | Wallet A buys, wallet B sells. No single wallet round-trips. | Too low. The fleets view catches some of it across tokens, but it never raises a pool's score. |
+| Pools with too few trades | Under 50 sampled trades gives no label. Look-alikes such as the "ՍЅᎠТ" pool fall here. | None: those pools are left out of the index. Today shows how many there are and the volume they reported. |
+
+So the index is a reading of single-wallet round trips. It can be pushed up by market making on young pools, and it misses multi-wallet schemes.

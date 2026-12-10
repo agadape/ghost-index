@@ -70,6 +70,9 @@ function Block({ text }: { text: string }) {
       </Reveal>
     );
   }
+  if (text.startsWith("### ")) {
+    return <h3 className="pt-4 font-display text-xl font-medium tracking-[-0.02em] text-cream">{text.slice(4)}</h3>;
+  }
   if (text.startsWith("|")) {
     const rows = text
       .split("\n")

@@ -12,6 +12,7 @@ import { crossCheck, JUP_HIGH, JUP_LOW } from "@/lib/crosscheck";
 import { latestRecord, snapshot } from "@/lib/data";
 import { pct, usd } from "@/lib/format";
 import { readHistory } from "@/lib/history";
+import { robustness } from "@/lib/ghost/robust";
 
 export const metadata = { title: "Today · Ghost Index" };
 
@@ -30,6 +31,7 @@ export default function Today() {
   const ghostVolume = index.volumeUsd * index.ghostIndex;
   const realVolume = index.volumeUsd - ghostVolume;
   const hasEstablished = !!established && established.index.poolsScored > 0;
+  const rb = robustness(pools);
 
   return (
     <div className="space-y-40">
@@ -52,6 +54,19 @@ export default function Today() {
               <span className="font-display text-2xl text-ghost">{usd(ghostVolume)}</span> bought and sold back by the same wallets
             </p>
           </div>
+          {rb && (
+            <p className="mt-6 max-w-3xl text-sm leading-relaxed text-mist">
+              Not one pool&apos;s story: the largest pool is {pct(rb.largestShareOfVolume, 1)} of the volume, and without it the index is{" "}
+              <span className="text-cream">{pct(rb.withoutLargest, 1)}</span>. Counting each pool once instead of by volume:{" "}
+              <span className="text-cream">{pct(rb.equalWeight, 1)}</span>. {rb.circularPools} of {rb.scored} pools are circular.
+              {rb.leftOut > 0 && (
+                <>
+                  {" "}
+                  {rb.leftOut} pools with too few trades to judge, reporting {usd(rb.leftOutVolumeUsd)} between them, are left out of the index entirely.
+                </>
+              )}
+            </p>
+          )}
           <div className="mt-3 flex flex-wrap items-center justify-between gap-4">
             <PoweredBy />
             <Link href="/accuracy" className="group text-sm font-medium text-ghost">

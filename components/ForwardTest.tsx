@@ -71,6 +71,8 @@ export function ForwardTest() {
         </p>
       )}
 
+      {latest && <Spread grade={latest} />}
+
       <div className="mt-8 space-y-4">
         <p className="text-sm text-mist">
           <a className="underline decoration-white/20 underline-offset-4 hover:text-cream" href={RULES} target="_blank" rel="noreferrer">
@@ -92,5 +94,60 @@ export function ForwardTest() {
         {record ? <PreregRecord record={record} /> : <p className="text-sm text-mist">Being recorded on Solana.</p>}
       </div>
     </section>
+  );
+}
+
+function quartiles(xs: number[]): [number, number, number] | null {
+  if (!xs.length) return null;
+  const s = [...xs].sort((a, b) => a - b);
+  const at = (q: number) => {
+    const i = (s.length - 1) * q;
+    const lo = Math.floor(i);
+    return s[lo] + (s[Math.ceil(i)] - s[lo]) * (i - lo);
+  };
+  return [at(0.25), at(0.5), at(0.75)];
+}
+
+const q = (x: [number, number, number] | null) => (x ? `${pct(x[1], 1)} (${pct(x[0], 0)}–${pct(x[2], 0)})` : "n/a");
+
+// Exploratory, outside the pre-registered rules: the spread behind each median, and the same numbers for the
+// pools the index did not mark circular. Too few and too old to be a control, so shown as context only.
+function Spread({ grade }: { grade: FtGrade }) {
+  const groups = [
+    { name: `Marked circular (${grade.tested.n})`, pools: grade.pools.filter((p) => p.label === "circular") },
+    { name: `Not marked circular (${grade.context.n})`, pools: grade.pools.filter((p) => p.label !== "circular") },
+  ];
+  return (
+    <div className="mt-8 max-w-3xl">
+      <p className="font-mono text-xs uppercase tracking-[0.2em] text-mist">Exploratory: the spread behind the medians</p>
+      <div className="-mx-5 mt-3 overflow-x-auto px-5 sm:mx-0 sm:px-0">
+        <table className="w-full min-w-[560px] text-sm">
+          <thead className="text-left text-[13px] text-mist/70">
+            <tr className="border-b border-white/[0.08]">
+              <th className="py-2 pr-4 font-normal">Group</th>
+              <th className="py-2 pr-4 font-normal">Volume kept, median (middle half)</th>
+              <th className="py-2 pr-4 font-normal">Price kept, median (middle half)</th>
+              <th className="py-2 text-right font-normal">Still listed</th>
+            </tr>
+          </thead>
+          <tbody>
+            {groups.map((g) => (
+              <tr key={g.name} className="border-b border-white/[0.05]">
+                <td className="py-2.5 pr-4 text-cream">{g.name}</td>
+                <td className="py-2.5 pr-4 font-mono text-mist">{q(quartiles(g.pools.map((p) => p.V)))}</td>
+                <td className="py-2.5 pr-4 font-mono text-mist">{q(quartiles(g.pools.filter((p) => p.P !== null).map((p) => p.P as number)))}</td>
+                <td className="py-2.5 text-right font-mono text-mist">
+                  {g.pools.filter((p) => p.listed).length} of {g.pools.length}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="mt-3 text-xs text-mist/60">
+        Not part of the pre-registered test. The second group is small and mostly months old, so it is context, not a control. H2 is the easy prediction
+        and is not the evidence that matters; H1 and H3 are.
+      </p>
+    </div>
   );
 }

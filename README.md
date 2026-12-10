@@ -10,7 +10,7 @@
 
 Ghost Index measures it every day. It takes the Solana pools with the most 24h volume, reads their trades with wallet addresses from the CoinGecko API, and labels each pool by how much of its volume came from wallets that bought and then sold back to where they started. Every label comes with its evidence: the wallets, the windows and the fleet of wallets that trades the same tokens.
 
-On 8 Dec 2026, **98.1%** of the $887.4M 24h volume in the 85 long-tail pools we could label was circular: only $16.5M stayed real. One pool spelled "ՍЅᎠТ" (Armenian, Cyrillic and Cherokee letters posing as USDT) reported $616.6M of daily volume. Pools that have held liquidity for a week tell a different story: 19.4%.
+On 8 Dec 2026, **98.1%** of the $887.4M 24h volume in the 85 long-tail pools we could label was circular: only $16.5M stayed real. One pool spelled "ՍЅᎠТ" (Armenian, Cyrillic and Cherokee letters posing as USDT) reported $616.6M of daily volume. It is not in that figure: only 12 of its trades turned up, too few to judge, so it is left out. Nor is the figure one pool's story. Without the largest pool it is still 98.1%, and with each pool counted once instead of by volume it is 98.4%. Pools that have held liquidity for a week tell a different story: 19.4%.
 
 Built for the Long Tail hackathon (Solana × CoinGecko API, Superteam), 1–15 Dec 2026. Everything here was made during the hackathon, from scratch and not from the Builder Kit recipes: the method was first tried in throwaway scripts on 2 Dec, and this repository was started on 8 Dec. Its first commit and every daily snapshot since are in the history.
 
