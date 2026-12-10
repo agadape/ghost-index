@@ -26,9 +26,17 @@ Built for the Long Tail hackathon (Solana × CoinGecko API, Superteam), 1–15 D
 | Usefulness | [Check a wallet](https://ghost-index-three.vercel.app/wallet): connect or paste any Solana wallet and see which of its long-tail tokens trade mostly in circles. [Check a token](https://ghost-index-three.vercel.app/check) does the same for one mint or pool. Both have one-click examples. |
 | CoinGecko data at work | Six onchain endpoints, four of them Analyst-plan only (`megafilter`, `trades/range` with `cursor`, wallet balances, wallet PnL) ([table below](#how-coingecko-api-is-used)). Every view that shows data carries "Powered by CoinGecko API" next to it. |
 | Execution | Real data end to end, no mocks. A GitHub Action builds each day's snapshot and records it on Solana. `npm test` runs the method's unit tests. |
-| Solana | Each day's index and snapshot hash are attested with the Solana Attestation Service, and [Today](https://ghost-index-three.vercel.app/today) reads the record back from Solana in your browser. One button then downloads the snapshot file from GitHub and hashes it in your browser to show it is the one recorded. |
-| Insight | Established pools: 19.4% circular. Top-volume pools: 98.1%. The [method](https://ghost-index-three.vercel.app/method) states every rule and limit. |
+| Solana | Each day's index and snapshot hash are attested on **Solana mainnet** with the Solana Attestation Service, and [Today](https://ghost-index-three.vercel.app/today) reads the record back from Solana in your browser. One button then downloads the snapshot file from GitHub and hashes it in your browser to show it is the one recorded. |
+| Insight | Every day gets a recap at `/day/<date>` with what changed overnight. On [9 Dec](https://ghost-index-three.vercel.app/day/2026-12-09): 97.6% of $918.6M in the top 87 pools went in a circle, 69 of the previous day's 86 pools had dropped out of the list, and a pool imitating USDT reported $998.1M from 17 sampled trades for the second day running. The [method](https://ghost-index-three.vercel.app/method) states every rule and limit. |
 | Accuracy | [How sure are we?](https://ghost-index-three.vercel.app/accuracy): the method re-run on live data with every trade read (cursor pagination), anomalous trades let back in, the threshold moved, and pools CoinGecko rates well as a control (`scripts/validate.mts`). |
+
+### Review it in 5 steps
+
+1. **Open [Today](https://ghost-index-three.vercel.app/today).** The big number is the share of volume in Solana's busiest long-tail pools that came from wallets which bought and sold back to where they started. Under it, the page reads that day's record from Solana mainnet in your browser.
+2. **Press "Check the fingerprint yourself"** under that record. Your browser downloads the day's snapshot from GitHub, hashes it, and lines the SHA-256 up against the one on Solana. Then press "Change one digit and hash again" to see any edit break the match.
+3. **Open [Check a wallet](https://ghost-index-three.vercel.app/wallet)** and press "Try a wallet from today's largest fleet" (or connect your own; nothing is signed). Each long-tail token it holds gets a label from today's index or a live check.
+4. **Open [How sure are we?](https://ghost-index-three.vercel.app/accuracy).** The method re-run on 124,825 trades with cursor pagination, the threshold moved from 5% to 30%, and pools CoinGecko rates well as a control: 1 of 15 came out circular, against 57 of the 60 index pools tested.
+5. **Open the [latest daily recap](https://ghost-index-three.vercel.app/day/2026-12-09)** for what changed overnight, the share card and a drafted thread. Any pool name on the site opens its evidence: the largest wallets, what each bought and sold back, and the fleet it belongs to.
 
 ## What you can do
 
