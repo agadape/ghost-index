@@ -4,6 +4,7 @@ import { PoolCrowd } from "@/components/app/PoolCrowd";
 import { Heading } from "@/components/landing/Heading";
 import { OnchainRecord } from "@/components/OnchainRecord";
 import { PoolTable } from "@/components/PoolTable";
+import { RankedPools } from "@/components/RankedPools";
 import { PoweredBy } from "@/components/PoweredBy";
 import { ShareOnX } from "@/components/ShareOnX";
 import { TrendChart } from "@/components/TrendChart";
@@ -13,6 +14,7 @@ import { latestRecord, snapshot } from "@/lib/data";
 import { pct, usd } from "@/lib/format";
 import { readHistory } from "@/lib/history";
 import { robustness } from "@/lib/ghost/robust";
+import { realVolume as realOf } from "@/lib/ghost/meaning";
 
 export const metadata = { title: "Today · Ghost Index" };
 
@@ -32,6 +34,10 @@ export default function Today() {
   const realVolume = index.volumeUsd - ghostVolume;
   const hasEstablished = !!established && established.index.poolsScored > 0;
   const rb = robustness(pools);
+  const topClaimed = labeled.slice(0, 10);
+  const topReal = [...labeled].sort((a, b) => realOf(b) - realOf(a)).slice(0, 10);
+  const overlap = topClaimed.filter((p) => topReal.includes(p)).length;
+  const realLeader = topReal[0];
 
   return (
     <div className="space-y-40">
@@ -91,6 +97,52 @@ export default function Today() {
             />
           </div>
         </Reveal>
+      </section>
+
+      <section>
+        <Heading parts={["So what ", ["do you do with it?", "text-real"]]} className="max-w-4xl text-4xl leading-[1.05] sm:text-6xl" />
+        <Reveal delay={0.2} className="mt-6 max-w-2xl text-lg leading-relaxed text-mist">
+          Volume is the number everyone uses to decide what is busy. On Solana&apos;s long tail it mostly measures wallets trading with themselves. Use the
+          real figure instead.
+        </Reveal>
+        <div className="mt-12 grid gap-4 sm:grid-cols-2">
+          {[
+            {
+              who: "Before you buy a token",
+              what: "Paste it into Check a token. If it reads circular, its volume and any trending list built on it are not a reason. Look at the real volume and whether the liquidity is enough to get out.",
+              href: "/check",
+              cta: "Check a token",
+            },
+            {
+              who: "If you already hold tokens",
+              what: "Paste a wallet address. Every token in it gets the same reading, so you know which ones have few real buyers on the other side.",
+              href: "/wallet",
+              cta: "Check a wallet",
+            },
+            {
+              who: "If you write about tokens",
+              what: "Quote real volume, not reported. Every day has a recap with what changed overnight, a thread draft and a 9:16 card.",
+              href: `/day/${index.day}`,
+              cta: "Today's recap",
+            },
+            {
+              who: "If you build a ranking or a feed",
+              what: "Sort by real volume. The daily figures are open as JSON, with each day's fingerprint on Solana so you can prove the numbers were not changed.",
+              href: "#use",
+              cta: "Use the index",
+            },
+          ].map((c, i) => (
+            <Reveal key={c.who} delay={0.1 * i}>
+              <Link href={c.href} className="group block h-full rounded-2xl bg-white/[0.03] p-6 ring-1 ring-white/[0.08] transition hover:bg-white/[0.05] hover:ring-real/40">
+                <p className="font-display text-xl tracking-[-0.02em] text-cream">{c.who}</p>
+                <p className="mt-3 leading-relaxed text-mist">{c.what}</p>
+                <p className="mt-4 text-sm font-medium text-real">
+                  {c.cta} <span className="inline-block transition group-hover:translate-x-1">→</span>
+                </p>
+              </Link>
+            </Reveal>
+          ))}
+        </div>
       </section>
 
       <section>
@@ -164,13 +216,24 @@ export default function Today() {
 
       <section>
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <Heading parts={["Every pool, ", ["ranked by what it claims.", "text-ghost"]]} className="max-w-3xl text-4xl leading-[1.05] sm:text-6xl" />
+          <Heading parts={["Ranked by what it claims, ", ["or by what's real.", "text-real"]]} className="max-w-3xl text-4xl leading-[1.05] sm:text-6xl" />
           <Link href="/check" className="group text-sm font-medium text-ghost">
             Check a token before you buy <span className="inline-block transition group-hover:translate-x-1">→</span>
           </Link>
         </div>
+        {labeled.length >= 10 && realLeader && (
+          <Reveal delay={0.1} className="mt-6 max-w-3xl text-lg leading-relaxed text-mist">
+            Trending lists order pools by reported volume. Take out the round trips and the order turns over:{" "}
+            <span className="text-cream">{overlap === 0 ? "none" : overlap} of the 10 pools</span> with the most reported volume{" "}
+            {overlap === 1 ? "is" : "are"} still in the top 10 by real volume. The pool with the most real volume today is{" "}
+            <Link href={`/pool/${realLeader.address}`} className="text-real underline decoration-real/30 underline-offset-4">
+              {realLeader.name}
+            </Link>
+            , at {usd(realOf(realLeader))} of {usd(realLeader.volume24hUsd)}.
+          </Reveal>
+        )}
         <Reveal delay={0.2} className="mt-12">
-          <PoolTable pools={labeled} at={at} />
+          <RankedPools pools={labeled} at={at} />
           <PoweredBy className="mt-4" />
         </Reveal>
         {thin.length > 0 && (
@@ -236,7 +299,7 @@ export default function Today() {
         </Reveal>
       </section>
 
-      <section>
+      <section id="use" className="scroll-mt-28">
         <Heading parts={["Use ", ["the index.", "text-real"]]} className="max-w-4xl text-4xl leading-[1.05] sm:text-6xl" />
         <Reveal delay={0.2} className="mt-6 max-w-2xl text-lg leading-relaxed text-mist">
           Put the daily number in a newsletter, a README or a dashboard. It updates itself.

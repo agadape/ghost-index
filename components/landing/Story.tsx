@@ -310,3 +310,43 @@ export function FinalCta() {
     </section>
   );
 }
+
+export type FlipRow = { name: string; href: string; reported: string; real: string };
+
+// The trending list everyone reads, next to the same pools ordered by what is left once the round trips are out.
+export function Flip({ claimed, real, overlap }: { claimed: FlipRow[]; real: FlipRow[]; overlap: number }) {
+  const col = (title: string, rows: FlipRow[], tone: "ghost" | "real") => (
+    <div className="text-left">
+      <p className={`font-mono text-xs uppercase tracking-[0.2em] ${tone === "real" ? "text-real" : "text-ghost"}`}>{title}</p>
+      <ol className="mt-5 space-y-3">
+        {rows.map((r, i) => (
+          <motion.li key={r.href} {...reveal} transition={{ ...reveal.transition, delay: 0.1 * i }} className="flex items-baseline gap-4 border-b border-white/[0.06] pb-3">
+            <span className="w-5 font-mono text-xs text-mist/60">{i + 1}</span>
+            <Link href={r.href} className="flex-1 truncate font-display text-xl tracking-[-0.02em] text-cream hover:text-ghost">
+              {r.name}
+            </Link>
+            <span className="text-right font-mono text-sm">
+              <span className={tone === "real" ? "text-mist/60" : "text-cream"}>{r.reported}</span>
+              <span className="mx-2 text-mist/40">→</span>
+              <span className="text-real">{r.real}</span>
+            </span>
+          </motion.li>
+        ))}
+      </ol>
+    </div>
+  );
+  return (
+    <section className="mx-auto max-w-5xl px-6 py-32 text-center">
+      <Heading parts={["Sort by what's real ", ["and the list turns over.", "text-real"]]} className="mx-auto max-w-3xl text-4xl leading-[1.05] sm:text-6xl" />
+      <motion.p {...reveal} className="mx-auto mt-5 max-w-xl text-mist">
+        Volume is the number everyone uses to decide what is busy. Of the 10 pools with the most reported volume today,{" "}
+        <span className="text-cream">{overlap === 0 ? "none" : overlap}</span> {overlap === 1 ? "is" : "are"} still in the top 10 once the round trips are taken out.
+        Reported volume, then real volume:
+      </motion.p>
+      <div className="mt-16 grid gap-14 sm:grid-cols-2">
+        {col("Ranked by reported volume", claimed, "ghost")}
+        {col("Ranked by real volume", real, "real")}
+      </div>
+    </section>
+  );
+}

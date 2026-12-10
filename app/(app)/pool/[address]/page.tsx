@@ -4,6 +4,7 @@ import { CountUp, Meter, Reveal } from "@/components/app/motion";
 import { WalletFlows } from "@/components/app/WalletFlows";
 import { Heading } from "@/components/landing/Heading";
 import { ConfidenceChip } from "@/components/ConfidenceChip";
+import { ForYou } from "@/components/ForYou";
 import { LabelChip } from "@/components/LabelChip";
 import { PoweredBy } from "@/components/PoweredBy";
 import { ShareOnX } from "@/components/ShareOnX";
@@ -68,6 +69,9 @@ export default async function PoolPage({ params }: PageProps<"/pool/[address]">)
           {pool.reserveUsd > 1 ? <> and holds {n(usd(pool.reserveUsd))} of liquidity</> : null}. Jupiter&apos;s organic score:{" "}
           {n(pool.jupiterOrganicScore === null ? "none" : String(Math.round(pool.jupiterOrganicScore)))}.
           <PoweredBy className="mt-3" />
+        </Reveal>
+        <Reveal delay={0.35} className="mt-10">
+          <ForYou pool={pool} />
         </Reveal>
         <Reveal delay={0.4} className="mt-10">
           <ShareOnX

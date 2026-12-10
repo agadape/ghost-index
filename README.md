@@ -4,6 +4,8 @@
 
 **How much of Solana's top long-tail volume is the same wallets trading in circles?**
 
+Volume is the number everyone uses to decide what is busy. On Solana's long tail most of it is the same wallets trading with themselves. Ghost Index shows which volume to ignore and what is left: on 10 Dec, none of the 10 pools with the most reported volume were in the top 10 by real volume.
+
 **Live: [ghost-index-three.vercel.app](https://ghost-index-three.vercel.app)**
 
 ![Ghost Index: $887M traded today, $871M of it was ghosts](docs/img/landing-hero.webp)
@@ -32,7 +34,16 @@ Built for the Long Tail hackathon (Solana × CoinGecko API, Superteam), 1–15 D
 | Insight | Every day gets a recap at `/day/<date>` with what changed overnight. On [9 Dec](https://ghost-index-three.vercel.app/day/2026-12-09): 97.6% of $918.6M in the top 87 pools went in a circle, 69 of the previous day's 86 pools had dropped out of the list, and a pool imitating USDT reported $998.1M from 17 sampled trades for the second day running. The [method](https://ghost-index-three.vercel.app/method) states every rule and limit. |
 | Accuracy | [How sure are we?](https://ghost-index-three.vercel.app/accuracy): the method re-run on live data with every trade read (cursor pagination), anomalous trades let back in, the threshold moved, and pools CoinGecko rates well as a control (`scripts/validate.mts`). Plus a forward test: three predictions about the 10 Dec pools were [written down](forward-test/PREREGISTRATION.md) and their fingerprint recorded on Solana mainnet before the outcome, then graded automatically at 48 h and 72 h. |
 
-### Review it in 5 steps
+### What to do with it
+
+| If you | Use |
+|---|---|
+| are about to buy a token | [Check a token](https://ghost-index-three.vercel.app/check). If it reads circular, its volume, and any trending list built on it, is not a reason. Every reading ends with what it means for you: the real volume and the liquidity to get out. |
+| already hold tokens | [Check a wallet](https://ghost-index-three.vercel.app/wallet) gives every token in it the same reading. |
+| write about tokens | Quote real volume, not reported. Each day has a [recap](https://ghost-index-three.vercel.app/today), a thread draft and a 9:16 card. |
+| build a ranking or a feed | Sort by real volume. Today ranks every pool both ways, and [`/api/index`](https://ghost-index-three.vercel.app/api/index) plus the daily snapshots are open, each fingerprinted on Solana. |
+
+## Review it in 5 steps
 
 1. **Open [Today](https://ghost-index-three.vercel.app/today).** The big number is the share of volume in Solana's busiest long-tail pools that came from wallets which bought and sold back to where they started. Under it, the page reads that day's record from Solana mainnet in your browser.
 2. **Press "Check the fingerprint yourself"** under that record. Your browser downloads the day's snapshot from GitHub, hashes it, and lines the SHA-256 up against the one on Solana. Then press "Change one digit and hash again" to see any edit break the match.

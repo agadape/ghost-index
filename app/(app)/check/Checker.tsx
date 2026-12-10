@@ -4,6 +4,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { CountUp, EASE, Meter } from "@/components/app/motion";
 import { WalletFlows } from "@/components/app/WalletFlows";
+import { ForYou } from "@/components/ForYou";
 import { GhostMark } from "@/components/GhostMark";
 import { LabelChip } from "@/components/LabelChip";
 import { PoweredBy } from "@/components/PoweredBy";
@@ -160,6 +161,17 @@ function Answer({ result }: { result: Result }) {
         </>
       )}
       <p className="mt-10 max-w-3xl text-xl leading-relaxed text-cream/90">{PLAIN[score.label]}</p>
+      <ForYou
+        className="mt-8"
+        pool={{
+          label: score.label,
+          volume24hUsd: pool.volume24hUsd,
+          circularShare: score.circularShare,
+          reserveUsd: pool.reserveUsd,
+          lookalikeOf: result.lookalikeOf,
+          sampledTrades: score.trades,
+        }}
+      />
       <p className="mt-6 max-w-4xl text-lg leading-relaxed text-mist sm:leading-loose">
         It reported {n(usd(pool.volume24hUsd))} in 24 hours and is {n(age(pool.createdAt))} old. Jupiter&apos;s organic score:{" "}
         {n(result.jupiterOrganicScore === null ? "none" : String(Math.round(result.jupiterOrganicScore)))}. Sample: {score.trades} trades from {score.wallets} wallets in{" "}

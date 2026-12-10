@@ -5,7 +5,8 @@ import { Preloader } from "@/components/landing/Preloader";
 import { ScrollRail } from "@/components/landing/ScrollRail";
 import { Skyline } from "@/components/landing/Skyline";
 import { SmoothScroll } from "@/components/landing/SmoothScroll";
-import { Compare, FinalCta, Lookalike, Proof } from "@/components/landing/Story";
+import { Compare, FinalCta, Flip, type FlipRow, Lookalike, Proof } from "@/components/landing/Story";
+import { realVolume } from "@/lib/ghost/meaning";
 import { Ticker, type TickerItem } from "@/components/landing/Ticker";
 import { latestRecord, snapshot } from "@/lib/data";
 import { explorerTx } from "@/lib/onchain";
@@ -26,6 +27,9 @@ export default function Landing() {
   const rowA = scored.slice(0, 16).map(toItem);
   const rowB = [...est.slice(0, 8), ...scored.slice(16, 24)].map(toItem);
   const lookalike = pools.find((p) => p.lookalikeOf);
+  const byReal = [...scored].sort((a, b) => realVolume(b) - realVolume(a));
+  const flipRow = (p: (typeof pools)[number]): FlipRow => ({ name: p.name, href: `/pool/${p.address}`, reported: usd(p.volume24hUsd), real: usd(realVolume(p)) });
+  const overlap = scored.slice(0, 10).filter((p) => byReal.slice(0, 10).includes(p)).length;
 
   // The wallet story: the biggest round-tripper that also belongs to today's largest fleet.
   const fleet = snapshot.fleets[0];
@@ -50,6 +54,7 @@ export default function Landing() {
         {story && fleet && pick && inFleet.has(pick.w.wallet) && (
           <Fleet wallets={fleet.wallets.length} featured={story.wallet} tokens={fleet.sharedTokenCount} pools={fleet.pools.length} />
         )}
+        {scored.length >= 10 && <Flip claimed={scored.slice(0, 5).map(flipRow)} real={byReal.slice(0, 5).map(flipRow)} overlap={overlap} />}
         <Ticker rows={[rowB, rowA]} />
         <Compare
           top={index.ghostIndex}

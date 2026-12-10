@@ -2,19 +2,21 @@ import Link from "next/link";
 import { ConfidenceChip } from "@/components/ConfidenceChip";
 import { LabelChip } from "@/components/LabelChip";
 import { age, pct, usd } from "@/lib/format";
+import { realVolume } from "@/lib/ghost/meaning";
 import type { PoolRow } from "@/lib/ghost/snapshot";
 
 // A ledger rather than a boxed table: hairline rows, and each pool's volume drawn as real (amber) vs circular (lilac).
 export function PoolTable({ pools, at }: { pools: PoolRow[]; at: number }) {
   return (
     <div className="-mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0">
-      <table className="w-full min-w-[760px] text-sm">
+      <table className="w-full min-w-[860px] text-sm">
         <thead className="text-left text-[13px] text-mist/70">
           <tr className="border-b border-white/[0.08]">
             <th className="py-3 pr-4 font-normal">Pool</th>
             <th className="py-3 pr-4 font-normal">Pattern and confidence</th>
             <th className="w-[22%] py-3 pr-4 font-normal">Real vs circular</th>
-            <th className="py-3 pr-4 text-right font-normal">24h volume</th>
+            <th className="py-3 pr-4 text-right font-normal">Reported 24h</th>
+            <th className="py-3 pr-4 text-right font-normal text-real/80">Real 24h</th>
             <th className="py-3 pr-4 text-right font-normal">Liquidity</th>
             <th className="py-3 pr-4 text-right font-normal">Age</th>
             <th className="py-3 text-right font-normal">Jupiter</th>
@@ -47,7 +49,8 @@ export function PoolTable({ pools, at }: { pools: PoolRow[]; at: number }) {
                     <span className="w-10 text-right font-mono text-xs text-mist">{pct(p.circularShare)}</span>
                   </div>
                 </td>
-                <td className="py-3.5 pr-4 text-right font-mono text-cream/90">{usd(p.volume24hUsd)}</td>
+                <td className="py-3.5 pr-4 text-right font-mono text-mist">{usd(p.volume24hUsd)}</td>
+                <td className="py-3.5 pr-4 text-right font-mono text-real">{p.label === "insufficient_data" ? "—" : usd(realVolume(p))}</td>
                 <td className="py-3.5 pr-4 text-right font-mono text-mist">{p.reserveUsd > 1 ? usd(p.reserveUsd) : "—"}</td>
                 <td className="py-3.5 pr-4 text-right font-mono text-mist">{age(p.createdAt, at)}</td>
                 <td className="py-3.5 text-right font-mono text-mist">{p.jupiterOrganicScore === null ? "—" : Math.round(p.jupiterOrganicScore)}</td>
