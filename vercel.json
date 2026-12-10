@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "schedules": {
+    "daily-snapshot-dispatch": {
+      "schedule": "50 */3 * * *",
+      "path": "/api/cron/dispatch",
+      "requestMethod": "GET"
+    }
+  }
+}
