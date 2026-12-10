@@ -2,14 +2,10 @@ name: Daily snapshot
 
 on:
   schedule:
-    # GitHub drops scheduled runs under load, so later backups retry; each skips if today's file exists.
-    - cron: "30 0 * * *"
-    - cron: "10 2 * * *"
-    - cron: "40 4 * * *"
-    - cron: "20 8 * * *"
-    - cron: "5 12 * * *"
-    - cron: "35 16 * * *"
-    - cron: "15 20 * * *"
+    # GitHub runs scheduled workflows on a best-effort basis: runs are often hours late and sometimes never start.
+    # So the job is tried every hour, at an off-peak minute. Each try only does what is still missing for the
+    # current UTC day (the snapshot, then its Solana record) and otherwise finishes in seconds.
+    - cron: "17 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -22,38 +18,68 @@ concurrency:
 jobs:
   snapshot:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     env:
       HAS_ATTESTER: ${{ secrets.ATTESTER_KEYPAIR != '' }}
     steps:
       - uses: actions/checkout@v4
-      - name: Skip if today's snapshot exists
-        id: today
+
+      - name: What is still missing today
+        id: todo
         run: |
-          if [ "${{ github.event_name }}" = "schedule" ] && [ -f "daily/$(date -u +%F).json" ]; then echo "done=true" >> "$GITHUB_OUTPUT"; else echo "done=false" >> "$GITHUB_OUTPUT"; fi
+          day=$(date -u +%F)
+          echo "day=$day" >> "$GITHUB_OUTPUT"
+          if [ -f "daily/$day.json" ]; then snap=false; else snap=true; fi
+          if node -e "process.exit(require('./daily/attestations.json').some(r=>r.day==='$day'&&r.network==='mainnet')?0:1)" 2>/dev/null; then
+            rec=false
+          else
+            rec=true
+          fi
+          if [ "$HAS_ATTESTER" != "true" ]; then rec=false; fi
+          echo "snapshot=$snap" >> "$GITHUB_OUTPUT"
+          echo "record=$rec" >> "$GITHUB_OUTPUT"
+          echo "day $day | snapshot needed: $snap | Solana record needed: $rec"
+
       - uses: actions/setup-node@v4
-        if: steps.today.outputs.done != 'true'
+        if: steps.todo.outputs.snapshot == 'true' || steps.todo.outputs.record == 'true'
         with:
           node-version: 24
           cache: npm
       - run: npm ci
-        if: steps.today.outputs.done != 'true'
-      - run: npx tsx scripts/daily.ts
-        if: steps.today.outputs.done != 'true'
+        if: steps.todo.outputs.snapshot == 'true' || steps.todo.outputs.record == 'true'
+
+      - name: Build today's snapshot
+        if: steps.todo.outputs.snapshot == 'true'
+        run: npx tsx scripts/daily.ts
         env:
           COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
+
+      # If this fails (RPC trouble, low balance), the snapshot is still committed and the next hourly try records it.
       - name: Record on Solana
-        if: env.HAS_ATTESTER == 'true' && steps.today.outputs.done != 'true'
+        id: record
+        if: steps.todo.outputs.record == 'true'
         continue-on-error: true
         run: npx tsx scripts/attest.ts
         env:
           ATTESTER_KEYPAIR: ${{ secrets.ATTESTER_KEYPAIR }}
           SOLANA_NETWORK: mainnet
-      - name: Commit snapshot
-        if: steps.today.outputs.done != 'true'
+          SNAPSHOT_DAY: ${{ steps.todo.outputs.day }}
+
+      - name: Commit
+        if: steps.todo.outputs.snapshot == 'true' || steps.todo.outputs.record == 'true'
         run: |
           git config user.name "ghost-index-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add daily/
-          git diff --cached --quiet || git commit -m "Daily snapshot $(date -u +%F)"
-          git push
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "Daily snapshot ${{ steps.todo.outputs.day }}"
+          for i in 1 2 3 4 5; do
+            git pull --rebase -q && git push && exit 0
+            sleep $((i * 10))
+          done
+          exit 1
+
+      - name: Fail loudly if today's Solana record is still missing
+        if: steps.record.outcome == 'failure'
+        run: |
+          echo "::warning::Snapshot ${{ steps.todo.outputs.day }} is committed but not yet recorded on Solana; the next hourly run will retry."
