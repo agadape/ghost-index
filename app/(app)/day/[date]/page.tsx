@@ -162,6 +162,14 @@ export default async function DayPage({ params }: PageProps<"/day/[date]">) {
         </Reveal>
         <Reveal className="mt-8 flex flex-wrap items-center gap-6">
           <ShareOnX path={`/day/${r.day}`} text={`${pct(r.ghostIndex, 1)} of the ${usd(r.volumeUsd)} traded in Solana's top long-tail pools on ${dayShort(r.day)} went in a circle. Built on @coingecko_api data.`} />
+          <a
+            href={`/story/${r.day}`}
+            download={`ghost-index-${r.day}-story.png`}
+            className="group inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium text-cream ring-1 ring-white/15 transition hover:bg-white/[0.06] hover:ring-white/30"
+          >
+            Story card, 9:16 <span className="inline-block transition group-hover:translate-y-0.5">↓</span>
+          </a>
+          <span className="text-sm text-mist/70">for Instagram, TikTok and YouTube Shorts</span>
         </Reveal>
         <Reveal className="mt-16 max-w-4xl">
           <p className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-mist">Recorded on Solana</p>

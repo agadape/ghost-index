@@ -1,5 +1,7 @@
 # Ghost Index
 
+[![Ghost Index, data by CoinGecko API](https://ghost-index-three.vercel.app/badge.svg)](https://ghost-index-three.vercel.app/today)
+
 **How much of Solana's top long-tail volume is the same wallets trading in circles?**
 
 **Live: [ghost-index-three.vercel.app](https://ghost-index-three.vercel.app)**
@@ -47,6 +49,15 @@ Built for the Long Tail hackathon (Solana × CoinGecko API, Superteam), 1–15 D
 - **Check a token**: paste a token mint or pool address before you buy. It runs the same method live on the last 24 hours.
 - **Fleets**: groups of wallets that traded at least five of the same long-tail tokens, and the pools they meet in.
 - **Method**: the full rules and their limits ([docs/METHOD.md](docs/METHOD.md)).
+
+## Open data
+
+The index is free to reuse, with credit to Ghost Index and "Data by CoinGecko API". All three update with each daily snapshot.
+
+- **JSON feed**: [`/api/index`](https://ghost-index-three.vercel.app/api/index). Every day's index, volume and pool counts, the established-pools figure, the raw snapshot file, and its Solana record. CORS is open, so any page can read it.
+- **Badge**: [`/badge.svg`](https://ghost-index-three.vercel.app/badge.svg), like the one at the top of this file. To embed it:
+  `<a href="https://ghost-index-three.vercel.app/today"><img src="https://ghost-index-three.vercel.app/badge.svg" alt="Ghost Index"></a>`
+- **Story card**: `/story/<date>`, a 9:16 image of the day's recap for Instagram, TikTok and YouTube Shorts ([10 Dec](https://ghost-index-three.vercel.app/story/2026-12-10)).
 
 ## Labels
 

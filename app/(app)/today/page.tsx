@@ -7,6 +7,7 @@ import { PoolTable } from "@/components/PoolTable";
 import { PoweredBy } from "@/components/PoweredBy";
 import { ShareOnX } from "@/components/ShareOnX";
 import { TrendChart } from "@/components/TrendChart";
+import { UseTheIndex } from "@/components/UseTheIndex";
 import { crossCheck, JUP_HIGH, JUP_LOW } from "@/lib/crosscheck";
 import { latestRecord, snapshot } from "@/lib/data";
 import { pct, usd } from "@/lib/format";
@@ -217,6 +218,16 @@ export default function Today() {
           ) : (
             <p className="text-mist">No disagreements today.</p>
           )}
+        </Reveal>
+      </section>
+
+      <section>
+        <Heading parts={["Use ", ["the index.", "text-real"]]} className="max-w-4xl text-4xl leading-[1.05] sm:text-6xl" />
+        <Reveal delay={0.2} className="mt-6 max-w-2xl text-lg leading-relaxed text-mist">
+          Put the daily number in a newsletter, a README or a dashboard. It updates itself.
+        </Reveal>
+        <Reveal delay={0.3} className="mt-10">
+          <UseTheIndex day={snapshot.index.day} />
         </Reveal>
       </section>
 
