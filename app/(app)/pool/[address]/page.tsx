@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { CountUp, Meter, Reveal } from "@/components/app/motion";
 import { WalletFlows } from "@/components/app/WalletFlows";
 import { Heading } from "@/components/landing/Heading";
+import { ConfidenceChip } from "@/components/ConfidenceChip";
 import { LabelChip } from "@/components/LabelChip";
 import { PoweredBy } from "@/components/PoweredBy";
 import { ShareOnX } from "@/components/ShareOnX";
@@ -32,6 +33,7 @@ export default async function PoolPage({ params }: PageProps<"/pool/[address]">)
         <div className="mt-10 flex flex-wrap items-center gap-4">
           <Heading as="h1" parts={[pool.name]} className="text-5xl leading-[1] sm:text-7xl" />
           <LabelChip label={pool.label} />
+          {pool.label !== "insufficient_data" && <ConfidenceChip pool={pool} detailed />}
         </div>
         <p className="mt-4 break-all font-mono text-xs text-mist/60">
           {pool.address}

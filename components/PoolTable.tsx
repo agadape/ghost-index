@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ConfidenceChip } from "@/components/ConfidenceChip";
 import { LabelChip } from "@/components/LabelChip";
 import { age, pct, usd } from "@/lib/format";
 import type { PoolRow } from "@/lib/ghost/snapshot";
@@ -11,7 +12,7 @@ export function PoolTable({ pools, at }: { pools: PoolRow[]; at: number }) {
         <thead className="text-left text-[13px] text-mist/70">
           <tr className="border-b border-white/[0.08]">
             <th className="py-3 pr-4 font-normal">Pool</th>
-            <th className="py-3 pr-4 font-normal">Pattern</th>
+            <th className="py-3 pr-4 font-normal">Pattern and confidence</th>
             <th className="w-[22%] py-3 pr-4 font-normal">Real vs circular</th>
             <th className="py-3 pr-4 text-right font-normal">24h volume</th>
             <th className="py-3 pr-4 text-right font-normal">Liquidity</th>
@@ -32,7 +33,10 @@ export function PoolTable({ pools, at }: { pools: PoolRow[]; at: number }) {
                   {p.lookalikeOf && <span className="ml-2 font-serif text-sm italic text-ghost">not {p.lookalikeOf}</span>}
                 </td>
                 <td className="py-3.5 pr-4">
-                  <LabelChip label={p.label} />
+                  <span className="inline-flex items-center gap-2.5">
+                    <LabelChip label={p.label} />
+                    {p.label !== "insufficient_data" && <ConfidenceChip pool={p} />}
+                  </span>
                 </td>
                 <td className="py-3.5 pr-4">
                   <div className="flex items-center gap-3">

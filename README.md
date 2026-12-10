@@ -10,7 +10,7 @@ Ghost Index measures it every day. It takes the Solana pools with the most 24h v
 
 On 8 Dec 2026, **98.1%** of the $887.4M 24h volume in the 85 long-tail pools we could label was circular: only $16.5M stayed real. One pool spelled "ՍЅᎠТ" (Armenian, Cyrillic and Cherokee letters posing as USDT) reported $616.6M of daily volume. Pools that have held liquidity for a week tell a different story: 19.4%.
 
-Built for the Long Tail hackathon (Solana × CoinGecko API, Superteam), 1–15 Dec 2026.
+Built for the Long Tail hackathon (Solana × CoinGecko API, Superteam), 1–15 Dec 2026. Everything here was made during the hackathon, from scratch and not from the Builder Kit recipes: the method was first tried in throwaway scripts on 2 Dec, and this repository was started on 8 Dec. Its first commit and every daily snapshot since are in the history.
 
 ## What it shows
 

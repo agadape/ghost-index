@@ -35,6 +35,14 @@ Ghost Index measures how much of the trading volume in Solana's top long-tail po
 | Organic | Circular share < 50% and dust buys < 60% |
 | Insufficient data | Fewer than 50 sampled trades |
 
+Each label also shows how much it rests on. This is a reading of the sample only: it never changes a label or the index.
+
+| Confidence | Rule |
+|---|---|
+| High | At least 300 trades and 20 wallets read, all from the six windows spread over the day |
+| Medium | Anything between low and high, including pools whose windows were thin and needed the latest trades added |
+| Low | Fewer than 100 trades or fewer than 10 wallets read |
+
 ## Daily index
 
 Ghost Index = the sum of (circular share × 24h volume) over all labelled pools, divided by their total 24h volume.
