@@ -59,14 +59,15 @@ export type FtRecord = {
   recordedAt: string;
 };
 
-function readJson<T>(rel: string): T | null {
-  const p = path.join(process.cwd(), rel);
+// Reads a file inside forward-test/ only; the fixed folder keeps the build from tracing the whole project.
+function readJson<T>(name: string): T | null {
+  const p = path.join(process.cwd(), "forward-test", name);
   return existsSync(p) ? (JSON.parse(readFileSync(p, "utf8")) as T) : null;
 }
 
 export function forwardTest() {
   return {
-    record: readJson<FtRecord>(`${FT.dir}/prereg-record.json`),
-    grades: FT.checkpoints.map((h) => readJson<FtGrade>(FT.gradePath(h))).filter((g): g is FtGrade => g !== null),
+    record: readJson<FtRecord>("prereg-record.json"),
+    grades: FT.checkpoints.map((h) => readJson<FtGrade>(`grade-${h}h.json`)).filter((g): g is FtGrade => g !== null),
   };
 }
