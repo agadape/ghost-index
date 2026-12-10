@@ -5,6 +5,7 @@ import { pct } from "@/lib/format";
 import { forwardTest, type FtGrade } from "@/lib/forwardtest";
 
 const RULES = "https://github.com/agadape/ghost-index/blob/main/forward-test/PREREGISTRATION.md";
+const ERRATA = "https://github.com/agadape/ghost-index/blob/main/forward-test/ERRATA.md";
 const FOLDER = "https://github.com/agadape/ghost-index/tree/main/forward-test";
 
 const PREDICTIONS = [
@@ -79,6 +80,14 @@ export function ForwardTest() {
           <a className="underline decoration-white/20 underline-offset-4 hover:text-cream" href={FOLDER} target="_blank" rel="noreferrer">
             every grade, pool by pool
           </a>
+        </p>
+        <p className="max-w-2xl text-xs text-mist/60">
+          One correction, kept outside the recorded file: it says it was written about 13:00 UTC, but it was recorded at 11:57 UTC, the time Solana shows.
+          t0 was 11:12 UTC, and no data about the cohort after t0 was fetched before the record (
+          <a className="underline decoration-white/20 underline-offset-4 hover:text-cream" href={ERRATA} target="_blank" rel="noreferrer">
+            errata
+          </a>
+          ).
         </p>
         {record ? <PreregRecord record={record} /> : <p className="text-sm text-mist">Being recorded on Solana.</p>}
       </div>
