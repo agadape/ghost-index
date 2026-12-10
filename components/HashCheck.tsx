@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-const RAW = "https://raw.githubusercontent.com/agadape/ghost-index/main/daily";
+const RAW = "https://raw.githubusercontent.com/agadape/ghost-index/main";
 
 const sha256 = async (bytes: Uint8Array<ArrayBuffer>) =>
   [...new Uint8Array(await crypto.subtle.digest("SHA-256", bytes))].map((b) => b.toString(16).padStart(2, "0")).join("");
@@ -23,19 +23,19 @@ function Hash({ h, against }: { h: string; against: string }) {
 type Step =
   | { kind: "idle" }
   | { kind: "working"; note: string }
-  | { kind: "done"; local: string; size: number; tampered?: { from: string; to: string; hash: string } }
+  | { kind: "done"; local: string; size: number; tampered?: { what: string; from: string; to: string; hash: string } }
   | { kind: "error"; message: string };
 
-// Downloads the day's snapshot file from GitHub, hashes it in this browser, and lines the result up
-// against the fingerprint just read from Solana. Nothing here trusts this site's own server.
-export function HashCheck({ file, onchainSha }: { file: string; onchainSha: string }) {
+// Downloads a file from the GitHub repo (by default a day's snapshot), hashes it in this browser, and lines the
+// result up against the fingerprint just read from Solana. Nothing here trusts this site's own server.
+export function HashCheck({ file, onchainSha, dir = "daily" }: { file: string; onchainSha: string; dir?: string }) {
   const [step, setStep] = useState<Step>({ kind: "idle" });
   const [bytes, setBytes] = useState<Uint8Array<ArrayBuffer> | null>(null);
 
   const run = async () => {
     try {
-      setStep({ kind: "working", note: `Downloading daily/${file} from GitHub…` });
-      const res = await fetch(`${RAW}/${file}`, { cache: "no-store" });
+      setStep({ kind: "working", note: `Downloading ${dir}/${file} from GitHub…` });
+      const res = await fetch(`${RAW}/${dir}/${file}`, { cache: "no-store" });
       if (!res.ok) throw new Error(`GitHub answered ${res.status}`);
       const b = new Uint8Array(await res.arrayBuffer());
       setStep({ kind: "working", note: "Hashing it in your browser…" });
@@ -50,13 +50,20 @@ export function HashCheck({ file, onchainSha }: { file: string; onchainSha: stri
   const tamper = async () => {
     if (!bytes || step.kind !== "done") return;
     const text = new TextDecoder().decode(bytes);
-    const m = text.match(/"ghostIndex":\s*0\.(\d)/);
+    // In a snapshot, the first digit of the index; in any other file, its first digit.
+    const m = text.match(/"ghostIndex":\s*0\.(\d)/) ?? text.match(/(\d)/);
     if (!m || m.index === undefined) return;
+    const isIndex = m[0].startsWith('"');
     const at = m.index + m[0].length - 1;
     const from = m[1];
     const to = from === "9" ? "8" : String(Number(from) + 1);
     const edited = new TextEncoder().encode(text.slice(0, at) + to + text.slice(at + 1));
-    setStep({ ...step, tampered: { from: `0.${from}`, to: `0.${to}`, hash: await sha256(edited) } });
+    setStep({
+      ...step,
+      tampered: isIndex
+        ? { what: "the index", from: `0.${from}…`, to: `0.${to}…`, hash: await sha256(edited) }
+        : { what: "the file's first digit", from, to, hash: await sha256(edited) },
+    });
   };
 
   const btn = "rounded-full px-4 py-1.5 text-sm font-medium text-cream ring-1 transition";
@@ -102,7 +109,7 @@ export function HashCheck({ file, onchainSha }: { file: string; onchainSha: stri
         {match ? (
           <>
             <span className="font-serif text-[1.05em] italic text-real">Identical.</span> The {Math.round(step.size / 1024)} KB file on GitHub is exactly the one
-            recorded on Solana that day. Change a single character and the fingerprint changes completely.
+            recorded on Solana. Change a single character and the fingerprint changes completely.
           </>
         ) : (
           <>
@@ -112,7 +119,7 @@ export function HashCheck({ file, onchainSha }: { file: string; onchainSha: stri
       </p>
       {step.tampered ? (
         <p className="text-sm text-mist">
-          Changing the index from {step.tampered.from}… to {step.tampered.to}… gives a fingerprint that shares almost nothing with the recorded one.
+          Changing {step.tampered.what} from {step.tampered.from} to {step.tampered.to} gives a fingerprint that shares almost nothing with the recorded one.
         </p>
       ) : (
         match && (

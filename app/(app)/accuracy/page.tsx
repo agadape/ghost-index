@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CountUp, Meter, Reveal } from "@/components/app/motion";
 import { Heading } from "@/components/landing/Heading";
+import { ForwardTest } from "@/components/ForwardTest";
 import { LabelChip } from "@/components/LabelChip";
 import { PoweredBy } from "@/components/PoweredBy";
 import { crossCheck, JUP_HIGH, JUP_LOW } from "@/lib/crosscheck";
@@ -77,6 +78,8 @@ export default function AccuracyPage() {
           </p>
         </Reveal>
       </section>
+
+      <ForwardTest />
 
       <section>
         <Heading parts={["Read every trade, ", ["not the first 300.", "text-ghost"]]} className="max-w-4xl text-4xl leading-[1.05] sm:text-6xl" />

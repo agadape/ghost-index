@@ -36,17 +36,20 @@ jobs:
             rec=true
           fi
           if [ "$HAS_ATTESTER" != "true" ]; then rec=false; fi
+          # Forward test (forward-test/PREREGISTRATION.md): a checkpoint is due once its time has passed and it has no grade yet.
+          grade=$(node -e "const t0=Date.parse(require('./daily/2026-12-10.json').generatedAt);const fs=require('fs');console.log([48,72].some(h=>Date.now()>=t0+h*3600e3&&!fs.existsSync('forward-test/grade-'+h+'h.json')))")
+          echo "grade=$grade" >> "$GITHUB_OUTPUT"
           echo "snapshot=$snap" >> "$GITHUB_OUTPUT"
           echo "record=$rec" >> "$GITHUB_OUTPUT"
-          echo "day $day | snapshot needed: $snap | Solana record needed: $rec"
+          echo "day $day | snapshot needed: $snap | Solana record needed: $rec | forward-test grade due: $grade"
 
       - uses: actions/setup-node@v4
-        if: steps.todo.outputs.snapshot == 'true' || steps.todo.outputs.record == 'true'
+        if: steps.todo.outputs.snapshot == 'true' || steps.todo.outputs.record == 'true' || steps.todo.outputs.grade == 'true'
         with:
           node-version: 24
           cache: npm
       - run: npm ci
-        if: steps.todo.outputs.snapshot == 'true' || steps.todo.outputs.record == 'true'
+        if: steps.todo.outputs.snapshot == 'true' || steps.todo.outputs.record == 'true' || steps.todo.outputs.grade == 'true'
 
       - name: Build today's snapshot
         if: steps.todo.outputs.snapshot == 'true'
@@ -65,14 +68,22 @@ jobs:
           SOLANA_NETWORK: mainnet
           SNAPSHOT_DAY: ${{ steps.todo.outputs.day }}
 
+      # Runs after today's snapshot is built, so "still listed" reads the checkpoint day's own index.
+      - name: Grade the forward test
+        if: steps.todo.outputs.grade == 'true'
+        continue-on-error: true
+        run: npx tsx scripts/forward-test.ts
+        env:
+          COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
+
       - name: Commit
-        if: steps.todo.outputs.snapshot == 'true' || steps.todo.outputs.record == 'true'
+        if: steps.todo.outputs.snapshot == 'true' || steps.todo.outputs.record == 'true' || steps.todo.outputs.grade == 'true'
         run: |
           git config user.name "ghost-index-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add daily/
+          git add daily/ forward-test/
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
-          git commit -m "Daily snapshot ${{ steps.todo.outputs.day }}"
+          git commit -m "Daily snapshot ${{ steps.todo.outputs.day }}${{ steps.todo.outputs.grade == 'true' && ' + forward-test grade' || '' }}"
           for i in 1 2 3 4 5; do
             git pull --rebase -q && git push && exit 0
             sleep $((i * 10))
