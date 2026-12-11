@@ -63,8 +63,10 @@ export class CoinGeckoClient {
       include: "base_token",
       sort: "h24_volume_usd_liquidity_desc",
     });
-    const top = asToken?.data?.[0];
-    return top ? toPoolMeta(top, asToken.included) : null;
+    // Prefer a pool where the token is the one being traded, not the one it is priced in.
+    const pools = asToken?.data ?? [];
+    const top = pools.find((p) => p.relationships?.base_token?.data?.id === `solana_${address}`) ?? pools[0];
+    return top ? toPoolMeta(top, asToken!.included) : null;
   }
 
   async poolTrades(pool: string, fromMs: number, toMs: number, perPage = 300): Promise<Trade[]> {
