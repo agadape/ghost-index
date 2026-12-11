@@ -56,12 +56,14 @@ export function HashCheck({ file, onchainSha, dir = "daily" }: { file: string; o
     const isIndex = m[0].startsWith('"');
     const at = m.index + m[0].length - 1;
     const from = m[1];
+    const rest = isIndex ? (text.slice(at + 1).match(/^\d*/)?.[0] ?? "") : "";
+    const asPct = (d: string) => `${(Number(`0.${d}${rest}`) * 100).toFixed(1)}%`;
     const to = from === "9" ? "8" : String(Number(from) + 1);
     const edited = new TextEncoder().encode(text.slice(0, at) + to + text.slice(at + 1));
     setStep({
       ...step,
       tampered: isIndex
-        ? { what: "the index", from: `0.${from}…`, to: `0.${to}…`, hash: await sha256(edited) }
+        ? { what: "the index", from: asPct(from), to: asPct(to), hash: await sha256(edited) }
         : { what: "the file's first digit", from, to, hash: await sha256(edited) },
     });
   };

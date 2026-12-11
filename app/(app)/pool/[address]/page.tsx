@@ -8,19 +8,20 @@ import { ForYou } from "@/components/ForYou";
 import { LabelChip } from "@/components/LabelChip";
 import { PoweredBy } from "@/components/PoweredBy";
 import { ShareOnX } from "@/components/ShareOnX";
-import { allPools, fleetForPool, poolByAddress, snapshot } from "@/lib/data";
+import { everyPoolAddress, findPool } from "@/lib/poolhistory";
 import { age, pct, usd } from "@/lib/format";
 
 export function generateStaticParams() {
-  return [...new Set(allPools.map((p) => p.address))].map((address) => ({ address }));
+  return everyPoolAddress.map((address) => ({ address }));
 }
 
 export default async function PoolPage({ params }: PageProps<"/pool/[address]">) {
   const { address } = await params;
-  const pool = poolByAddress(address);
-  if (!pool) notFound();
-  const fleet = fleetForPool(address);
-  const at = Date.parse(snapshot.generatedAt);
+  const found = findPool(address);
+  if (!found) notFound();
+  const { pool, snap, isLatest } = found;
+  const fleet = snap.fleets.find((f) => f.pools.includes(address));
+  const at = Date.parse(snap.generatedAt);
   const sampledIn = pool.topWallets.reduce((s, w) => s + w.buyUsd, 0);
   const sampledOut = pool.topWallets.reduce((s, w) => s + w.sellUsd, 0);
   const n = (v: string) => <span className="font-display text-[1.35em] text-cream">{v}</span>;
@@ -28,9 +29,19 @@ export default async function PoolPage({ params }: PageProps<"/pool/[address]">)
   return (
     <div className="space-y-32">
       <section>
-        <Link href="/today" className="group inline-flex items-center gap-2 text-sm text-mist transition hover:text-cream">
-          <span className="transition group-hover:-translate-x-1">←</span> All pools on {snapshot.index.day}
+        <Link href={isLatest ? "/today" : `/day/${snap.index.day}`} className="group inline-flex items-center gap-2 text-sm text-mist transition hover:text-cream">
+          <span className="transition group-hover:-translate-x-1">←</span> All pools on {snap.index.day}
         </Link>
+        {!isLatest && (
+          <p className="mt-4 max-w-2xl text-sm text-mist">
+            This reading is from {snap.index.day}, the last day this pool was among the busiest. It has since dropped out of the list, as most pools do
+            within a day.{" "}
+            <Link href="/check" className="text-ghost underline decoration-ghost/30 underline-offset-4">
+              Check it live
+            </Link>
+            .
+          </p>
+        )}
         <div className="mt-10 flex flex-wrap items-center gap-4">
           <Heading as="h1" parts={[pool.name]} className="text-5xl leading-[1] sm:text-7xl" />
           <LabelChip label={pool.label} />

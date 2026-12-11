@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { allPools, poolByAddress, snapshot } from "@/lib/data";
+import { everyPoolAddress, findPool } from "@/lib/poolhistory";
 import { LABEL_COLOR, LABEL_TEXT, pct, usd } from "@/lib/format";
 import { OG, OgBar, OgFrame, ogDay } from "@/lib/og";
 
@@ -8,12 +8,13 @@ export const size = OG.size;
 export const contentType = "image/png";
 
 export function generateStaticParams() {
-  return [...new Set(allPools.map((p) => p.address))].map((address) => ({ address }));
+  return everyPoolAddress.map((address) => ({ address }));
 }
 
 export default async function Image({ params }: { params: Promise<{ address: string }> }) {
   const { address } = await params;
-  const p = poolByAddress(address);
+  const found = findPool(address);
+  const p = found?.pool;
   // Look-alike symbols use letters the default font may not have, so the card names the symbol they imitate.
   const title = p ? (p.lookalikeOf ? `Look-alike "${p.lookalikeOf}" pool` : p.name) : "Unknown pool";
   const judged = p && p.label !== "insufficient_data";
@@ -27,7 +28,7 @@ export default async function Image({ params }: { params: Promise<{ address: str
 
   return new ImageResponse(
     (
-      <OgFrame left="GHOST INDEX · POOL" right={ogDay(snapshot.index.day)} footLeft={foot}>
+      <OgFrame left="GHOST INDEX · POOL" right={ogDay(found?.snap.index.day ?? "")} footLeft={foot}>
         <div style={{ display: "flex", fontSize: 52, fontWeight: 600, color: OG.cream, marginTop: 24 }}>{title}</div>
         {judged ? (
           <div style={{ display: "flex", flexDirection: "column" }}>
