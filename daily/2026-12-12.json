@@ -1,0 +1,5586 @@
+{
+ "methodVersion": "2",
+ "generatedAt": "2026-12-12T00:52:18.774Z",
+ "index": {
+  "day": "2026-12-12",
+  "poolsScored": 88,
+  "volumeUsd": 884926949.2797495,
+  "ghostIndex": 0.954626585963339,
+  "circularPools": 81,
+  "circularVolumeUsd": 806537699.6715934,
+  "dustPools": 0,
+  "botDominatedPools": 3,
+  "organicPools": 4
+ },
+ "pools": [
+  {
+   "address": "BJ998BdwvxqyEj5NdF6xhPV3P9TChCjn3YsSpHxmSnDy",
+   "name": "UOF / SOL",
+   "baseSymbol": "UOF",
+   "baseTokenAddress": "Cg9TukJvDYKt1h4CKmxH4nKK5kt8n6Yajc1yDuEWzVJA",
+   "dex": "pumpswap",
+   "volume24hUsd": 26526084.2034785,
+   "reserveUsd": 1.798,
+   "createdAt": "2026-12-11T14:46:54Z",
+   "label": "circular",
+   "circularShare": 0.9999784730390511,
+   "top5Share": 0.5997905756975762,
+   "dustBuyShare": 0.4563106796116505,
+   "activeWindows": 2,
+   "totalWindows": 6,
+   "sampledTrades": 302,
+   "sampledWallets": 105,
+   "usedLatestTrades": false,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "HLDWZDHwvV67isL16VUYCD6Muw1HtKZbRvJ3Pib81QCN",
+     "buyUsd": 8423.663164049372,
+     "sellUsd": 8346.310830423266,
+     "trades": 28
+    },
+    {
+     "wallet": "3vNLWX2uehipPCuEbBRo6kM5yQrZLJtwegxGWgq1auYb",
+     "buyUsd": 7752.6050552780725,
+     "sellUsd": 7726.352639592671,
+     "trades": 25
+    },
+    {
+     "wallet": "2obncdyCGmbwYmLgwpJayCfD53M1Zxg393rAaf1TbRBm",
+     "buyUsd": 7755.658562740278,
+     "sellUsd": 7717.469667216607,
+     "trades": 26
+    },
+    {
+     "wallet": "Fo6wEb62KqUPkrmvTaNHdmjYTNRoN4gyeQTdEyXj35gJ",
+     "buyUsd": 6474.602026513825,
+     "sellUsd": 6426.95391834952,
+     "trades": 22
+    },
+    {
+     "wallet": "AFuci4nvdMxsgZnZWYH6YfZFY6c56jbir821ir7vrUuK",
+     "buyUsd": 6478.535246547692,
+     "sellUsd": 6421.259465003736,
+     "trades": 22
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "5Fm6qKaQaWUVDRfFYcMMXiwXgUFwMhY6r6A67KqcBZ62",
+   "name": "UOF / SOL",
+   "baseSymbol": "UOF",
+   "baseTokenAddress": "HLMGGWukYMLapsJuwPPnJ2FfqD2XM9DYFgB2FxSm4C6U",
+   "dex": "pumpswap",
+   "volume24hUsd": 24184446.7341107,
+   "reserveUsd": 2.8749,
+   "createdAt": "2026-12-11T00:55:46Z",
+   "label": "circular",
+   "circularShare": 0.9999773162476485,
+   "top5Share": 0.5450210920402705,
+   "dustBuyShare": 0.47044334975369456,
+   "activeWindows": 2,
+   "totalWindows": 6,
+   "sampledTrades": 600,
+   "sampledWallets": 200,
+   "usedLatestTrades": false,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "2obncdyCGmbwYmLgwpJayCfD53M1Zxg393rAaf1TbRBm",
+     "buyUsd": 15343.75240089027,
+     "sellUsd": 15256.631888025477,
+     "trades": 49
+    },
+    {
+     "wallet": "61KU5JDmSpZrAuREMBF1qCPVKpXWVd6DwB3mbQoGNCfH",
+     "buyUsd": 14662.332266937437,
+     "sellUsd": 15248.975842763037,
+     "trades": 47
+    },
+    {
+     "wallet": "AFuci4nvdMxsgZnZWYH6YfZFY6c56jbir821ir7vrUuK",
+     "buyUsd": 13332.266872626336,
+     "sellUsd": 13270.166580428582,
+     "trades": 42
+    },
+    {
+     "wallet": "3vNLWX2uehipPCuEbBRo6kM5yQrZLJtwegxGWgq1auYb",
+     "buyUsd": 13327.583660752061,
+     "sellUsd": 13261.801995111764,
+     "trades": 42
+    },
+    {
+     "wallet": "Fo6wEb62KqUPkrmvTaNHdmjYTNRoN4gyeQTdEyXj35gJ",
+     "buyUsd": 13309.000605793824,
+     "sellUsd": 13253.050730318926,
+     "trades": 41
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "14EZLkaPRJLTTfZMg6mQhwtgsfcRcJmEeJdDKkYqmV3d",
+   "name": "TENEO / SOL",
+   "baseSymbol": "TENEO",
+   "baseTokenAddress": "7Nbq8mJDQS21UifLhpeH7rzWMMMtbV7JpMAFtctudWdb",
+   "dex": "pumpswap",
+   "volume24hUsd": 23979676.6093163,
+   "reserveUsd": 0.2938,
+   "createdAt": "2026-12-10T22:00:41Z",
+   "label": "circular",
+   "circularShare": 1,
+   "top5Share": 0.2988861819279261,
+   "dustBuyShare": 0,
+   "activeWindows": 1,
+   "totalWindows": 6,
+   "sampledTrades": 300,
+   "sampledWallets": 20,
+   "usedLatestTrades": false,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "GeeZiHN9eq7S5ooJHVvLudRmkmZA6Sfyaa17bLsZFfJ",
+     "buyUsd": 3924.7414342238767,
+     "sellUsd": 3906.116697113935,
+     "trades": 19
+    },
+    {
+     "wallet": "3rTaywXuFiwyM7pzbMwgb3UsRpQLSYE1riDRCb2c2DBK",
+     "buyUsd": 3602.559062942379,
+     "sellUsd": 3575.8554885081526,
+     "trades": 17
+    },
+    {
+     "wallet": "9WHsxjuyGtJKb367jzbMRTupbJazwbuTQuKTfQPmYzhJ",
+     "buyUsd": 3596.642652937204,
+     "sellUsd": 3575.3828859463365,
+     "trades": 17
+    },
+    {
+     "wallet": "H5fi9FJ9k14jWWEp7CDun1unVWgSXLwzkcRcUpu38ssH",
+     "buyUsd": 3595.3206124716717,
+     "sellUsd": 3575.0242713686416,
+     "trades": 17
+    },
+    {
+     "wallet": "7969jLnmY8CJy6rZwjRtNx1S16cra49V5eGs15V7im9Q",
+     "buyUsd": 3363.252449625142,
+     "sellUsd": 3341.4074598753605,
+     "trades": 17
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "8RjK2Mz3vxG36eUK4nmWg5TC4Hs4eGxLNywRkvppkUWP",
+   "name": "Punch / SOL",
+   "baseSymbol": "Punch",
+   "baseTokenAddress": "8PFLZ99B3L5L1SfE8PQ4ReZ6tfJMWMNpiVSGznuzB6rJ",
+   "dex": "pumpswap",
+   "volume24hUsd": 22272259.5850532,
+   "reserveUsd": 0.00227390795108166,
+   "createdAt": "2026-12-11T09:02:12Z",
+   "label": "circular",
+   "circularShare": 0.9999770117131216,
+   "top5Share": 0.5497843769899735,
+   "dustBuyShare": 0.4792176039119804,
+   "activeWindows": 2,
+   "totalWindows": 6,
+   "sampledTrades": 600,
+   "sampledWallets": 204,
+   "usedLatestTrades": false,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "2KWm3fv5Wrq5FQrA3nYyctNYNtPhGmppqNmPYRWeF8dk",
+     "buyUsd": 14503.551198560284,
+     "sellUsd": 14392.174421121772,
+     "trades": 47
+    },
+    {
+     "wallet": "6mHC7Z3Jf9Nqy4dRuzWq6UGeYuxdWkn7f9FKT3TNvYCa",
+     "buyUsd": 14464.8594577281,
+     "sellUsd": 14402.657632704873,
+     "trades": 46
+    },
+    {
+     "wallet": "AFuci4nvdMxsgZnZWYH6YfZFY6c56jbir821ir7vrUuK",
+     "buyUsd": 13839.722689907083,
+     "sellUsd": 13766.527716361737,
+     "trades": 44
+    },
+    {
+     "wallet": "2R7n6xeFBcmqceRDtFswwmMXBEG6935n58vQsYuSabXk",
+     "buyUsd": 13161.991141645682,
+     "sellUsd": 13102.835512064063,
+     "trades": 42
+    },
+    {
+     "wallet": "3vNLWX2uehipPCuEbBRo6kM5yQrZLJtwegxGWgq1auYb",
+     "buyUsd": 13158.667824160226,
+     "sellUsd": 13105.668438856424,
+     "trades": 42
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "4P1nKjnW8enijMRD7r9ueJT4ZuKrfRddC7K5boqTdyUy",
+   "name": "PREDICT / SOL",
+   "baseSymbol": "PREDICT",
+   "baseTokenAddress": "7x7gRqz2khJiixmJHwo5VhrKZ3CRHRfLhY9DXrWg17RS",
+   "dex": "pumpswap",
+   "volume24hUsd": 21869160.7764975,
+   "reserveUsd": 124213.746,
+   "createdAt": "2026-12-11T13:32:19Z",
+   "label": "circular",
+   "circularShare": 0.9999835733313388,
+   "top5Share": 0.2785539671355104,
+   "dustBuyShare": 0.5132450331125827,
+   "activeWindows": 3,
+   "totalWindows": 6,
+   "sampledTrades": 900,
+   "sampledWallets": 319,
+   "usedLatestTrades": false,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "2SsykD3gooVegRjiKsLEYbW7oQEER5BPtNSNVAa9zwtF",
+     "buyUsd": 9261.675586788817,
+     "sellUsd": 9267.658862524226,
+     "trades": 34
+    },
+    {
+     "wallet": "AZZdoXarj2SPfUJFwVnLpVLPeGFbjEGPCWJREGzws2dz",
+     "buyUsd": 8783.935709594207,
+     "sellUsd": 9332.297566832138,
+     "trades": 33
+    },
+    {
+     "wallet": "CQjoMbAW5CC5f3V7mXxKFaCTomujQ4Bs11zXbjpLxiNH",
+     "buyUsd": 8854.086442247411,
+     "sellUsd": 9104.189683488039,
+     "trades": 33
+    },
+    {
+     "wallet": "FyX1fwarJYoPDM3kjZJ1mGYVzcR9mVyH7hdxJURkUVA7",
+     "buyUsd": 8778.803934092464,
+     "sellUsd": 8718.391898089169,
+     "trades": 32
+    },
+    {
+     "wallet": "J71iPKZQ12XnhYUU2sFDMHnBhTb3RRuX7ySwocgqLSUD",
+     "buyUsd": 8763.539200728595,
+     "sellUsd": 8708.199065389828,
+     "trades": 32
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "2vjqUgaxvXBjw6oHcUQo1DivUrHiWQDunVqz9JndVtsf",
+   "name": "OPENSEA / SOL",
+   "baseSymbol": "OPENSEA",
+   "baseTokenAddress": "41pjP97eo2zxS1HiYztf7rLgN1VrwBpionewnUpvpL2J",
+   "dex": "pumpswap",
+   "volume24hUsd": 21163920.7275035,
+   "reserveUsd": 0.0115,
+   "createdAt": "2026-12-11T17:06:38Z",
+   "label": "circular",
+   "circularShare": 1,
+   "top5Share": 0.33563027949227514,
+   "dustBuyShare": 0,
+   "activeWindows": 1,
+   "totalWindows": 6,
+   "sampledTrades": 300,
+   "sampledWallets": 20,
+   "usedLatestTrades": false,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "3qTWMEhox5cMt3Aev2Wday6Jp5a1hiDbUsGsuc9LZQE3",
+     "buyUsd": 4330.642439192447,
+     "sellUsd": 4308.981574137384,
+     "trades": 21
+    },
+    {
+     "wallet": "3rTaywXuFiwyM7pzbMwgb3UsRpQLSYE1riDRCb2c2DBK",
+     "buyUsd": 3562.986696953691,
+     "sellUsd": 3539.9712082512424,
+     "trades": 19
+    },
+    {
+     "wallet": "9SFRvgymk5F2vsy9M725ntzhqtSfgpgSG4pmFHKbP7Y6",
+     "buyUsd": 3562.3269292601262,
+     "sellUsd": 3540.17163108655,
+     "trades": 19
+    },
+    {
+     "wallet": "3ExiwcHYSR64Az5wxUgdEVjpqbaFtLdoDeuLHqKwFnm9",
+     "buyUsd": 3560.7299209197276,
+     "sellUsd": 3540.10745050353,
+     "trades": 19
+    },
+    {
+     "wallet": "GeeZiHN9eq7S5ooJHVvLudRmkmZA6Sfyaa17bLsZFfJ",
+     "buyUsd": 3560.9739363293716,
+     "sellUsd": 3539.8381828420343,
+     "trades": 19
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "AWTq552WpXCJL6N8JyRozKZ2P9o3uNef4XeJooUPf684",
+   "name": "MOONCAT / SOL",
+   "baseSymbol": "MOONCAT",
+   "baseTokenAddress": "DUSTYE5XciGs4w9b167SufQm6UKtKnxBtc4nbsYECAhc",
+   "dex": "pumpswap",
+   "volume24hUsd": 20814071.569789,
+   "reserveUsd": 0.0173,
+   "createdAt": "2026-12-11T01:46:42Z",
+   "label": "circular",
+   "circularShare": 0.9999836350319897,
+   "top5Share": 0.6165727493244599,
+   "dustBuyShare": 0.0678391959798995,
+   "activeWindows": 3,
+   "totalWindows": 6,
+   "sampledTrades": 707,
+   "sampledWallets": 50,
+   "usedLatestTrades": false,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "CQjoMbAW5CC5f3V7mXxKFaCTomujQ4Bs11zXbjpLxiNH",
+     "buyUsd": 38608.01709271799,
+     "sellUsd": 38060.214263886846,
+     "trades": 143
+    },
+    {
+     "wallet": "2SsykD3gooVegRjiKsLEYbW7oQEER5BPtNSNVAa9zwtF",
+     "buyUsd": 36062.37975846537,
+     "sellUsd": 35778.084356653744,
+     "trades": 135
+    },
+    {
+     "wallet": "2QS3GqxcU5EN7Bh7NifH4ahbJp11cBXNAt6AAdAdXV6u",
+     "buyUsd": 19631.732391601214,
+     "sellUsd": 18933.635106353402,
+     "trades": 74
+    },
+    {
+     "wallet": "FyX1fwarJYoPDM3kjZJ1mGYVzcR9mVyH7hdxJURkUVA7",
+     "buyUsd": 5927.40828817598,
+     "sellUsd": 5463.393139232299,
+     "trades": 24
+    },
+    {
+     "wallet": "AZZdoXarj2SPfUJFwVnLpVLPeGFbjEGPCWJREGzws2dz",
+     "buyUsd": 5896.615167142281,
+     "sellUsd": 5454.221660367443,
+     "trades": 24
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "FJs4LN9SpSUW5gdePMbBitncsLfh7ZvE7r4XaVUQ7LXt",
+   "name": "ANT / USDC",
+   "baseSymbol": "ANT",
+   "baseTokenAddress": "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
+   "dex": "meteora",
+   "volume24hUsd": 19840251.2820503,
+   "reserveUsd": 44485.0065,
+   "createdAt": "2026-11-19T19:25:09Z",
+   "label": "bot_dominated",
+   "circularShare": 0.8673550901151582,
+   "top5Share": 0.86534420117163,
+   "dustBuyShare": 0.05907626208378088,
+   "activeWindows": 6,
+   "totalWindows": 6,
+   "sampledTrades": 1800,
+   "sampledWallets": 350,
+   "usedLatestTrades": false,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "Hasda78TSaT9bjiPxDBvP4GpohFpP3TDTaJEcCYK5kyN",
+     "buyUsd": 115514.02495209077,
+     "sellUsd": 108143.06338467567,
+     "trades": 433
+    },
+    {
+     "wallet": "HYe4vSaEGqQKnDrxWDrk3o5H2gznv7qtij5G6NNG8WHd",
+     "buyUsd": 50965.91736187774,
+     "sellUsd": 48402.51944593424,
+     "trades": 130
+    },
+    {
+     "wallet": "m7VmSjdSN6isudY6PVRa7GuZbG8rPBpB2X2DGHR5awz",
+     "buyUsd": 35993.554843108555,
+     "sellUsd": 34127.57702180102,
+     "trades": 289
+    },
+    {
+     "wallet": "CJLfxQxrbsExRwWKv7GPZ3g8h1wTDHDoY47xSt7NJzHY",
+     "buyUsd": 21536.844276831976,
+     "sellUsd": 25782.425936821553,
+     "trades": 32
+    },
+    {
+     "wallet": "MfDuWeqSHEqTFVYZ7LoexgAK9dxk7cy4DFJWjWMGVWa",
+     "buyUsd": 17871.321664708197,
+     "sellUsd": 17735.41996399214,
+     "trades": 160
+    }
+   ],
+   "jupiterOrganicScore": 90.1260703721297,
+   "jupiterOrganicLabel": "high"
+  },
+  {
+   "address": "8yLBE279H3gQ3vSANwvV4NXeYxGfwas3DpMLs9o6qmgB",
+   "name": "VYN / SOL",
+   "baseSymbol": "VYN",
+   "baseTokenAddress": "7PS3hXEvq7qNJwC6oDUB941cjfkvqiw3MmeHf7isCxGP",
+   "dex": "pumpswap",
+   "volume24hUsd": 19522132.9275917,
+   "reserveUsd": 1.0359,
+   "createdAt": "2026-12-11T12:14:04Z",
+   "label": "circular",
+   "circularShare": 0.9999994752454345,
+   "top5Share": 0.30153001952374825,
+   "dustBuyShare": 0.00625,
+   "activeWindows": 2,
+   "totalWindows": 6,
+   "sampledTrades": 301,
+   "sampledWallets": 21,
+   "usedLatestTrades": false,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "9FyuHYRq9AZRwpNWPzgnqSx19L3v1ivoaPvwWwXpPCN9",
+     "buyUsd": 3615.302357716344,
+     "sellUsd": 3594.7572628000025,
+     "trades": 19
+    },
+    {
+     "wallet": "9SFRvgymk5F2vsy9M725ntzhqtSfgpgSG4pmFHKbP7Y6",
+     "buyUsd": 3614.443366530536,
+     "sellUsd": 3594.270555009546,
+     "trades": 19
+    },
+    {
+     "wallet": "3rTaywXuFiwyM7pzbMwgb3UsRpQLSYE1riDRCb2c2DBK",
+     "buyUsd": 3613.593041282139,
+     "sellUsd": 3594.553077259237,
+     "trades": 19
+    },
+    {
+     "wallet": "M5mXFPJwJxCjWgxNCCoS2wKxJw1h4hXxjAixARUxhEK",
+     "buyUsd": 3524.3052589388494,
+     "sellUsd": 3500.0399911411287,
+     "trades": 17
+    },
+    {
+     "wallet": "3ExiwcHYSR64Az5wxUgdEVjpqbaFtLdoDeuLHqKwFnm9",
+     "buyUsd": 3063.693678142891,
+     "sellUsd": 3042.1461696769657,
+     "trades": 17
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "FSEAWuEJmwod6wdRknzBPdDMj9T5JQU2mvGFMb5E34YB",
+   "name": "BITBUX / SOL",
+   "baseSymbol": "BITBUX",
+   "baseTokenAddress": "2SoL1xGBARb5JGHY2Vu5qhDosdQTgzc7f9xEAtRys6GV",
+   "dex": "pumpswap",
+   "volume24hUsd": 17650074.3576214,
+   "reserveUsd": 0.0058,
+   "createdAt": "2026-12-11T00:58:52Z",
+   "label": "circular",
+   "circularShare": 0.9999869709994142,
+   "top5Share": 0.5443829438166959,
+   "dustBuyShare": 0.4630541871921182,
+   "activeWindows": 1,
+   "totalWindows": 6,
+   "sampledTrades": 300,
+   "sampledWallets": 104,
+   "usedLatestTrades": false,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "FkTS994xMJSfVwY7h2gEPqqFNgm55K2pXUb9h1qMRrFQ",
+     "buyUsd": 7382.570008867678,
+     "sellUsd": 8005.345777989489,
+     "trades": 25
+    },
+    {
+     "wallet": "A2bYt885dyL1RhmP7b2X7s4vXwViaxrQ9cpraJucLGQ6",
+     "buyUsd": 7383.954491196486,
+     "sellUsd": 7345.060498420059,
+     "trades": 24
+    },
+    {
+     "wallet": "5GEqksvxB7T6Y35eRjZzUzrpDT2ptKXQjJGgx7vhEBqY",
+     "buyUsd": 6714.315148397723,
+     "sellUsd": 6669.271470503023,
+     "trades": 22
+    },
+    {
+     "wallet": "5AyKASxcDzK6xrRZN4Qkwdz4qSvfgLGtKWaZiMpdgG5B",
+     "buyUsd": 6710.900763131436,
+     "sellUsd": 6667.880074021758,
+     "trades": 21
+    },
+    {
+     "wallet": "8gCJXuEPBzm6BZ1TUmTZvKeJN9piWe7JXzuVtBXsKFY5",
+     "buyUsd": 6718.486851799897,
+     "sellUsd": 6659.367276490765,
+     "trades": 22
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "H1is29fABbdERX3SyRG19jMpZq1fGWe433xYL1pFnJuN",
+   "name": "MOONCAT / SOL",
+   "baseSymbol": "MOONCAT",
+   "baseTokenAddress": "ELw78NyWh6LsHF5G5qkRbP8wcpirwABC13WViQiwni5H",
+   "dex": "pumpswap",
+   "volume24hUsd": 16695289.3174141,
+   "reserveUsd": 0.0058,
+   "createdAt": "2026-12-11T05:38:15Z",
+   "label": "circular",
+   "circularShare": 0.9999913809061983,
+   "top5Share": 0.6706575261831286,
+   "dustBuyShare": 0.2569060773480663,
+   "activeWindows": 2,
+   "totalWindows": 6,
+   "sampledTrades": 600,
+   "sampledWallets": 103,
+   "usedLatestTrades": false,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "2zi3WUaMTdWXPnHV2g5eUutmdW38wreNxrojBivNTkTk",
+     "buyUsd": 14680.581977976919,
+     "sellUsd": 14527.63288123938,
+     "trades": 88
+    },
+    {
+     "wallet": "FUgWnuCfLPpqBemW1D7UhHtRgPiajowkUdbbvN6BuMg4",
+     "buyUsd": 13164.895082205458,
+     "sellUsd": 12237.453499221305,
+     "trades": 81
+    },
+    {
+     "wallet": "2S5iApfMpLibbZr8cjSCFotqG1XSxT5Ft1LL5UWdVAwF",
+     "buyUsd": 12373.101456692735,
+     "sellUsd": 11726.159753022108,
+     "trades": 83
+    },
+    {
+     "wallet": "FkTS994xMJSfVwY7h2gEPqqFNgm55K2pXUb9h1qMRrFQ",
+     "buyUsd": 12047.745638303957,
+     "sellUsd": 11733.877721011877,
+     "trades": 80
+    },
+    {
+     "wallet": "41Pgp9bECr94JNTFbS5AuwQhEnmh5qVEbRLoUM1VTaXx",
+     "buyUsd": 10581.023458673577,
+     "sellUsd": 10826.061467536674,
+     "trades": 77
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "4VYczzu1oryPPrRHKeT5aWykNNQZo7rCNZ9SHLqtCqD6",
+   "name": "SCHRO / SOL",
+   "baseSymbol": "SCHRO",
+   "baseTokenAddress": "okicjfkQNEHUzYGKzEkK8VKBePdtZH3R5EgbCyFntvp",
+   "dex": "pumpswap",
+   "volume24hUsd": 16281911.6480946,
+   "reserveUsd": 0.0058,
+   "createdAt": "2026-12-11T07:20:10Z",
+   "label": "circular",
+   "circularShare": 1,
+   "top5Share": 0.30331696830356536,
+   "dustBuyShare": 0,
+   "activeWindows": 1,
+   "totalWindows": 6,
+   "sampledTrades": 300,
+   "sampledWallets": 20,
+   "usedLatestTrades": false,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "7969jLnmY8CJy6rZwjRtNx1S16cra49V5eGs15V7im9Q",
+     "buyUsd": 4171.733499061476,
+     "sellUsd": 4154.930842445107,
+     "trades": 20
+    },
+    {
+     "wallet": "CRvV3eTUaCouHDvvrNYYAYPMpCboy3aKN2wV2FSKEf63",
+     "buyUsd": 3626.2482922513263,
+     "sellUsd": 3601.8265940178344,
+     "trades": 19
+    },
+    {
+     "wallet": "F6mhLtD6nW24atf2oC1v2NqMgJiUTJ2VeovQ4ks56KZ",
+     "buyUsd": 3526.9007406046912,
+     "sellUsd": 3507.1073812871036,
+     "trades": 17
+    },
+    {
+     "wallet": "J14px7u3f5LeA7zULNCTP33FMSFAVNVaMrAympooAZbj",
+     "buyUsd": 3521.2298050643867,
+     "sellUsd": 3507.012956332129,
+     "trades": 16
+    },
+    {
+     "wallet": "4KZASj39MvDsCBRwaexKFfRccWVbBu8HvPKqWesQKRX8",
+     "buyUsd": 3308.4255007818438,
+     "sellUsd": 3278.5668893639604,
+     "trades": 18
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "6q8Ji4AgMiFw5wXGhK6uEKPTbj8ayQKhykjnEScTciyq",
+   "name": "MCU / SOL",
+   "baseSymbol": "MCU",
+   "baseTokenAddress": "58wqA2Mw6w85JousnZjXK195h2KWGrg8SYvjdCkYbwdw",
+   "dex": "pumpswap",
+   "volume24hUsd": 15937089.5605087,
+   "reserveUsd": 0.002816727324,
+   "createdAt": "2026-12-11T05:45:31Z",
+   "label": "circular",
+   "circularShare": 0.999979396493412,
+   "top5Share": 0.5660545152143226,
+   "dustBuyShare": 0.4696969696969697,
+   "activeWindows": 1,
+   "totalWindows": 6,
+   "sampledTrades": 300,
+   "sampledWallets": 98,
+   "usedLatestTrades": false,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "6mHC7Z3Jf9Nqy4dRuzWq6UGeYuxdWkn7f9FKT3TNvYCa",
+     "buyUsd": 7945.579729936108,
+     "sellUsd": 7911.608643996565,
+     "trades": 25
+    },
+    {
+     "wallet": "6ydPTAPjTfuiX58cceYx9Yp79FQTdhAcKvAV2iBLtWV2",
+     "buyUsd": 7287.600659220277,
+     "sellUsd": 7246.237709520365,
+     "trades": 23
+    },
+    {
+     "wallet": "AFuci4nvdMxsgZnZWYH6YfZFY6c56jbir821ir7vrUuK",
+     "buyUsd": 7273.337194442631,
+     "sellUsd": 7243.825262421043,
+     "trades": 23
+    },
+    {
+     "wallet": "Fo6wEb62KqUPkrmvTaNHdmjYTNRoN4gyeQTdEyXj35gJ",
+     "buyUsd": 6638.253419341561,
+     "sellUsd": 6588.252402050994,
+     "trades": 22
+    },
+    {
+     "wallet": "61KU5JDmSpZrAuREMBF1qCPVKpXWVd6DwB3mbQoGNCfH",
+     "buyUsd": 5967.184993224188,
+     "sellUsd": 6586.709322146041,
+     "trades": 20
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "A6KHMiFzn9AM7VKBtVP4fZNY9bCo2jP63R9dphaW1vrq",
+   "name": "Punch / SOL",
+   "baseSymbol": "Punch",
+   "baseTokenAddress": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+   "dex": "pumpswap",
+   "volume24hUsd": 14536226.4348997,
+   "reserveUsd": 359386.6908,
+   "createdAt": "2026-02-05T09:01:05Z",
+   "label": "organic",
+   "circularShare": 0.031229407304338243,
+   "top5Share": 0.36460227724108096,
+   "dustBuyShare": 0.15632458233890215,
+   "activeWindows": 6,
+   "totalWindows": 6,
+   "sampledTrades": 1380,
+   "sampledWallets": 767,
+   "usedLatestTrades": false,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "FHpcNSe6tb2n15bAdq4BkeYWGyZKFD7yLYrH92ng7wCT",
+     "buyUsd": 5032.507519052435,
+     "sellUsd": 17649.52860516485,
+     "trades": 139
+    },
+    {
+     "wallet": "AgmLJBMDCqWynYnQiPCuj9ewsNNsBJXyzoUhD9LJzN51",
+     "buyUsd": 1850.412219308099,
+     "sellUsd": 8532.440531953738,
+     "trades": 62
+    },
+    {
+     "wallet": "AMAoBmUM6LzYkRBa7GmKy6apZg5LGDakMDMPrAFsbGRo",
+     "buyUsd": 5557.188092616974,
+     "sellUsd": 0,
+     "trades": 4
+    },
+    {
+     "wallet": "MriyaNN8TMp6qRWjfr723PK7xgQK7yCt7Kg2v2PQu7X",
+     "buyUsd": 3949.2510665045083,
+     "sellUsd": 437.58041703829883,
+     "trades": 11
+    },
+    {
+     "wallet": "xK95GQnx3U4GcvXiShTjhxycJFhtBUz56PgZeoVWjR7",
+     "buyUsd": 1239.7756727515025,
+     "sellUsd": 1373.891210916857,
+     "trades": 6
+    }
+   ],
+   "jupiterOrganicScore": 75,
+   "jupiterOrganicLabel": "medium"
+  },
+  {
+   "address": "223qk6dRvS3Y2hjT7tNEWAcWjCZ5X2PBuVVqEu6fD8XA",
+   "name": "Punch / SOL",
+   "baseSymbol": "Punch",
+   "baseTokenAddress": "CfoqpH3ntZCk8kteJnzW85UcqsjJRgmdLHPxJLNSwntM",
+   "dex": "pumpswap",
+   "volume24hUsd": 14465128.7287938,
+   "reserveUsd": 0.00228936519025617,
+   "createdAt": "2026-12-11T08:58:29Z",
+   "label": "circular",
+   "circularShare": 0.9999925018655714,
+   "top5Share": 0.56103482150203,
+   "dustBuyShare": 0.3544973544973545,
+   "activeWindows": 1,
+   "totalWindows": 6,
+   "sampledTrades": 300,
+   "sampledWallets": 77,
+   "usedLatestTrades": false,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "5AyKASxcDzK6xrRZN4Qkwdz4qSvfgLGtKWaZiMpdgG5B",
+     "buyUsd": 9194.776225023592,
+     "sellUsd": 9184.369986356001,
+     "trades": 29
+    },
+    {
+     "wallet": "2S5iApfMpLibbZr8cjSCFotqG1XSxT5Ft1LL5UWdVAwF",
+     "buyUsd": 8541.118271481166,
+     "sellUsd": 8513.361308201373,
+     "trades": 27
+    },
+    {
+     "wallet": "4yvHayzEM9CzZMQQ4va2EseYaCzFqUpM8bdhxxSn2JBB",
+     "buyUsd": 7904.972270911182,
+     "sellUsd": 7863.667170866483,
+     "trades": 26
+    },
+    {
+     "wallet": "FUgWnuCfLPpqBemW1D7UhHtRgPiajowkUdbbvN6BuMg4",
+     "buyUsd": 7901.208860901989,
+     "sellUsd": 7867.320275718653,
+     "trades": 26
+    },
+    {
+     "wallet": "2zi3WUaMTdWXPnHV2g5eUutmdW38wreNxrojBivNTkTk",
+     "buyUsd": 7238.971670292061,
+     "sellUsd": 7200.7526240257685,
+     "trades": 23
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "CxjkMSQ5xKoKbwpnHpQKSdDThdGejrriofFv6rkWmbhM",
+   "name": "GUNGUN / SOL",
+   "baseSymbol": "GUNGUN",
+   "baseTokenAddress": "ASRrEVtGAy4uiWb9UDZgSM6qHm55zAJBjHnaMAUygyAm",
+   "dex": "pumpswap",
+   "volume24hUsd": 14078930.1830399,
+   "reserveUsd": 0.0058,
+   "createdAt": "2026-12-11T04:51:40Z",
+   "label": "circular",
+   "circularShare": 1,
+   "top5Share": 0.33079432977774853,
+   "dustBuyShare": 0,
+   "activeWindows": 1,
+   "totalWindows": 6,
+   "sampledTrades": 300,
+   "sampledWallets": 20,
+   "usedLatestTrades": false,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "GeeZiHN9eq7S5ooJHVvLudRmkmZA6Sfyaa17bLsZFfJ",
+     "buyUsd": 4448.084344713149,
+     "sellUsd": 4413.686826941918,
+     "trades": 22
+    },
+    {
+     "wallet": "J14px7u3f5LeA7zULNCTP33FMSFAVNVaMrAympooAZbj",
+     "buyUsd": 4207.886016516621,
+     "sellUsd": 4183.328123778825,
+     "trades": 21
+    },
+    {
+     "wallet": "M5mXFPJwJxCjWgxNCCoS2wKxJw1h4hXxjAixARUxhEK",
+     "buyUsd": 4110.726797428182,
+     "sellUsd": 4087.817887933278,
+     "trades": 19
+    },
+    {
+     "wallet": "9WHsxjuyGtJKb367jzbMRTupbJazwbuTQuKTfQPmYzhJ",
+     "buyUsd": 3654.1988446191986,
+     "sellUsd": 3625.7688441007117,
+     "trades": 19
+    },
+    {
+     "wallet": "9SFRvgymk5F2vsy9M725ntzhqtSfgpgSG4pmFHKbP7Y6",
+     "buyUsd": 3553.311258504437,
+     "sellUsd": 3531.005827903737,
+     "trades": 17
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "7nYaa65eX5DmpMCEKYnooqLF44mGfurUZeQ3G8odp4Hq",
+   "name": "NBR / SOL",
+   "baseSymbol": "NBR",
+   "baseTokenAddress": "7qJ5L27XwGMUmkYfDPBmWStMMe1HG3ojQsDQ8X6zFT4b",
+   "dex": "pumpswap",
+   "volume24hUsd": 13677356.3434308,
+   "reserveUsd": 148233.4203,
+   "createdAt": "2026-12-11T22:35:06Z",
+   "label": "circular",
+   "circularShare": 0.999978132643719,
+   "top5Share": 0.528811054146159,
+   "dustBuyShare": 0.4729064039408867,
+   "activeWindows": 1,
+   "totalWindows": 6,
+   "sampledTrades": 300,
+   "sampledWallets": 106,
+   "usedLatestTrades": false,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "6ydPTAPjTfuiX58cceYx9Yp79FQTdhAcKvAV2iBLtWV2",
+     "buyUsd": 7269.603132874529,
+     "sellUsd": 7241.832068049431,
+     "trades": 22
+    },
+    {
+     "wallet": "3vNLWX2uehipPCuEbBRo6kM5yQrZLJtwegxGWgq1auYb",
+     "buyUsd": 6637.209679436152,
+     "sellUsd": 6586.846866521685,
+     "trades": 22
+    },
+    {
+     "wallet": "Fo6wEb62KqUPkrmvTaNHdmjYTNRoN4gyeQTdEyXj35gJ",
+     "buyUsd": 6627.243903852135,
+     "sellUsd": 6585.541751642269,
+     "trades": 22
+    },
+    {
+     "wallet": "HLDWZDHwvV67isL16VUYCD6Muw1HtKZbRvJ3Pib81QCN",
+     "buyUsd": 6620.487908151483,
+     "sellUsd": 6588.694330695813,
+     "trades": 21
+    },
+    {
+     "wallet": "61KU5JDmSpZrAuREMBF1qCPVKpXWVd6DwB3mbQoGNCfH",
+     "buyUsd": 6612.227211962382,
+     "sellUsd": 6593.565513629654,
+     "trades": 21
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "DsaEezBxMDqzQKdLYqhUAjDJLSovh2sQ61rysTVNXrwL",
+   "name": "UOF / SOL",
+   "baseSymbol": "UOF",
+   "baseTokenAddress": "5BPAmv8KLQ3V4AAnB4utA9TCqqNkZKSdBcELV55xv4v6",
+   "dex": "pumpswap",
+   "volume24hUsd": 13163174.539348,
+   "reserveUsd": 0.0058,
+   "createdAt": "2026-12-11T08:31:20Z",
+   "label": "circular",
+   "circularShare": 0.9999919296307047,
+   "top5Share": 0.5385199522952473,
+   "dustBuyShare": 0.37566137566137564,
+   "activeWindows": 1,
+   "totalWindows": 6,
+   "sampledTrades": 300,
+   "sampledWallets": 81,
+   "usedLatestTrades": false,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "9cVj5YRAN2dZKocgpgVExQQpm3UzMTHzfgTtJHXhP5cS",
+     "buyUsd": 7887.494729234605,
+     "sellUsd": 7881.976412100872,
+     "trades": 25
+    },
+    {
+     "wallet": "EEjZVyhDvFeFNmuzJQFfrPaSoNB8YP4QecUtzBMTDAZ3",
+     "buyUsd": 7890.459341443556,
+     "sellUsd": 7856.356460084786,
+     "trades": 25
+    },
+    {
+     "wallet": "CZ62juHrJcfJJCqyYyGSMtnRSxjmWfjRfxpDTBdMH4op",
+     "buyUsd": 7897.784399783089,
+     "sellUsd": 7841.728403084771,
+     "trades": 25
+    },
+    {
+     "wallet": "5vEyom5xpBSL3EqVpDow4ZBM9rLiYC9wg1mthViJtbyg",
+     "buyUsd": 7868.108865442823,
+     "sellUsd": 7869.222365681544,
+     "trades": 24
+    },
+    {
+     "wallet": "6dSQsoJ59hERKNWiCmaZGRcKEVQ5CZ358qG3vGEGLRPf",
+     "buyUsd": 7237.869308130275,
+     "sellUsd": 7853.028108778135,
+     "trades": 24
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "21VBsmYePowqAwkcgqNZaoCPvCkR45kJXcwCHWSY48tL",
+   "name": "Zeroetch / SOL",
+   "baseSymbol": "Zeroetch",
+   "baseTokenAddress": "BFZ9CvRgqjCfRKUFGs4cnsVxhDT8SvnNqYoU2FaXuLMr",
+   "dex": "pumpswap",
+   "volume24hUsd": 13144739.8409351,
+   "reserveUsd": 0.0058,
+   "createdAt": "2026-12-11T12:24:53Z",
+   "label": "circular",
+   "circularShare": 0.999988140375054,
+   "top5Share": 0.5512874045910362,
+   "dustBuyShare": 0.4504950495049505,
+   "activeWindows": 1,
+   "totalWindows": 6,
+   "sampledTrades": 300,
+   "sampledWallets": 101,
+   "usedLatestTrades": false,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "FkTS994xMJSfVwY7h2gEPqqFNgm55K2pXUb9h1qMRrFQ",
+     "buyUsd": 7889.454507830045,
+     "sellUsd": 7856.108503593827,
+     "trades": 26
+    },
+    {
+     "wallet": "2zi3WUaMTdWXPnHV2g5eUutmdW38wreNxrojBivNTkTk",
+     "buyUsd": 7217.500526100583,
+     "sellUsd": 7191.481359427493,
+     "trades": 23
+    },
+    {
+     "wallet": "2S5iApfMpLibbZr8cjSCFotqG1XSxT5Ft1LL5UWdVAwF",
+     "buyUsd": 7206.42862856856,
+     "sellUsd": 7181.995329677257,
+     "trades": 23
+    },
+    {
+     "wallet": "4yvHayzEM9CzZMQQ4va2EseYaCzFqUpM8bdhxxSn2JBB",
+     "buyUsd": 6581.483233934561,
+     "sellUsd": 6544.514356384697,
+     "trades": 22
+    },
+    {
+     "wallet": "FUgWnuCfLPpqBemW1D7UhHtRgPiajowkUdbbvN6BuMg4",
+     "buyUsd": 6576.305602020428,
+     "sellUsd": 6538.746810969956,
+     "trades": 22
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "6Nip3qgcNotEdHZVeEHFsvu1CrXc1ikGZvWrW3fjxjHh",
+   "name": "LIANG / SOL",
+   "baseSymbol": "LIANG",
+   "baseTokenAddress": "CLEc3KquLtVgaoSi8vDsEyMn4r1KqqY5aAuhk2pFMaj4",
+   "dex": "pumpswap",
+   "volume24hUsd": 12843342.7142304,
+   "reserveUsd": 0.0058,
+   "createdAt": "2026-12-11T01:36:15Z",
+   "label": "circular",
+   "circularShare": 0.9998582928561052,
+   "top5Share": 0.26538548330081074,
+   "dustBuyShare": 0.3666061705989111,
+   "activeWindows": 3,
+   "totalWindows": 6,
+   "sampledTrades": 900,
+   "sampledWallets": 222,
+   "usedLatestTrades": false,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "7mrfH6b3ax1x8Qq8wKUAfg6Mjtd5VfSDkBTi6j3QLyAc",
+     "buyUsd": 7159.029303439951,
+     "sellUsd": 7158.920725859562,
+     "trades": 38
+    },
+    {
+     "wallet": "F1rXiMZTwJjxZ6jDVEo7ZYXPgaAMWBLrHGMGUC2FUPrJ",
+     "buyUsd": 7112.759402893452,
+     "sellUsd": 6923.231925841659,
+     "trades": 38
+    },
+    {
+     "wallet": "BNrLt9XofpFomrB79thHZUeHiwdmrH8nZeqwtcMHRYab",
+     "buyUsd": 6868.194805875412,
+     "sellUsd": 7133.444420625648,
+     "trades": 38
+    },
+    {
+     "wallet": "D67ucc4oFLoMwrcxKWqbKqq5f4pasYeTpwnsCEJeCn2K",
+     "buyUsd": 6743.90669626139,
+     "sellUsd": 6849.826872450284,
+     "trades": 36
+    },
+    {
+     "wallet": "DPW6xbjbx9Aq99XY1GsbBmjeJm7FikNsn3z4XsJRN6iV",
+     "buyUsd": 6785.066970314417,
+     "sellUsd": 6756.850965749696,
+     "trades": 36
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "7Ud72kb1bobDY6CtQLY2sr52jk7MvusxHyUB1TPUvQFW",
+   "name": "Chadmas / SOL",
+   "baseSymbol": "Chadmas",
+   "baseTokenAddress": "FRVr2WXxJjzTN8vLn2jM8SUvAiRjcn6XRvnMLDKQpb8f",
+   "dex": "pumpswap",
+   "volume24hUsd": 12838900.4765172,
+   "reserveUsd": 0.0058,
+   "createdAt": "2026-12-11T20:16:32Z",
+   "label": "circular",
+   "circularShare": 0.999989658431859,
+   "top5Share": 0.5556166253906732,
+   "dustBuyShare": 0.2896174863387978,
+   "activeWindows": 0,
+   "totalWindows": 6,
+   "sampledTrades": 300,
+   "sampledWallets": 63,
+   "usedLatestTrades": true,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "2KWm3fv5Wrq5FQrA3nYyctNYNtPhGmppqNmPYRWeF8dk",
+     "buyUsd": 9195.019372324075,
+     "sellUsd": 9134.317290545809,
+     "trades": 30
+    },
+    {
+     "wallet": "2obncdyCGmbwYmLgwpJayCfD53M1Zxg393rAaf1TbRBm",
+     "buyUsd": 8539.908920245993,
+     "sellUsd": 8521.1382697816,
+     "trades": 28
+    },
+    {
+     "wallet": "61KU5JDmSpZrAuREMBF1qCPVKpXWVd6DwB3mbQoGNCfH",
+     "buyUsd": 8545.190598526224,
+     "sellUsd": 8492.502896000615,
+     "trades": 27
+    },
+    {
+     "wallet": "2R7n6xeFBcmqceRDtFswwmMXBEG6935n58vQsYuSabXk",
+     "buyUsd": 8530.212906499728,
+     "sellUsd": 8492.649673243855,
+     "trades": 27
+    },
+    {
+     "wallet": "HLDWZDHwvV67isL16VUYCD6Muw1HtKZbRvJ3Pib81QCN",
+     "buyUsd": 7882.213694397819,
+     "sellUsd": 7846.524018143164,
+     "trades": 26
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "EfmXuaRJB4o4cj5CbsrKzMew14DgpPaqcoMThAovHxhp",
+   "name": "GOTF / SOL",
+   "baseSymbol": "GOTF",
+   "baseTokenAddress": "EgjcrKjqRz7DzUsft9JYQxK9ZMtkpJRLH2xgMtyDhzGv",
+   "dex": "pumpswap",
+   "volume24hUsd": 12767937.0240748,
+   "reserveUsd": 0.00174095138640892,
+   "createdAt": "2026-12-11T10:26:09Z",
+   "label": "circular",
+   "circularShare": 0.9999834959348172,
+   "top5Share": 0.5694266531921938,
+   "dustBuyShare": 0.5095238095238095,
+   "activeWindows": 0,
+   "totalWindows": 6,
+   "sampledTrades": 300,
+   "sampledWallets": 117,
+   "usedLatestTrades": true,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "DcLFKXP1yAKSk5tdr68GBMoVzg3P2ymivtrEHPVuwNeG",
+     "buyUsd": 7132.505716240713,
+     "sellUsd": 7237.438303968176,
+     "trades": 22
+    },
+    {
+     "wallet": "AnHxSLCELb3mjNJPQAJ9kjPzQPiFyoxG4KeigdE731aR",
+     "buyUsd": 6628.335073039141,
+     "sellUsd": 6571.985902975419,
+     "trades": 22
+    },
+    {
+     "wallet": "5vEyom5xpBSL3EqVpDow4ZBM9rLiYC9wg1mthViJtbyg",
+     "buyUsd": 6626.484449132564,
+     "sellUsd": 6570.945302474724,
+     "trades": 22
+    },
+    {
+     "wallet": "C9dAssBazApiVCuSCovpRQVJLemPXLSvKoYbM9yes6X1",
+     "buyUsd": 6623.406706502016,
+     "sellUsd": 6572.595049742025,
+     "trades": 22
+    },
+    {
+     "wallet": "6dSQsoJ59hERKNWiCmaZGRcKEVQ5CZ358qG3vGEGLRPf",
+     "buyUsd": 6602.905707003004,
+     "sellUsd": 6584.775684039476,
+     "trades": 20
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "7MgDk7fp5JbJseCDnaZjnkQFkveD4qDkKSh5HqNUau5m",
+   "name": "Speed / SOL",
+   "baseSymbol": "Speed",
+   "baseTokenAddress": "J3c91xr6kCBNmK9dUyVLv8kxy5jPxRnLNEJ3sWhsAEUK",
+   "dex": "pumpswap",
+   "volume24hUsd": 12443790.069422,
+   "reserveUsd": 0.023,
+   "createdAt": "2026-12-11T01:46:50Z",
+   "label": "circular",
+   "circularShare": 0.9999146961395153,
+   "top5Share": 0.281102271761298,
+   "dustBuyShare": 0.2802547770700637,
+   "activeWindows": 3,
+   "totalWindows": 6,
+   "sampledTrades": 801,
+   "sampledWallets": 149,
+   "usedLatestTrades": false,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "8Y1UXMMBLF5p7i2VQcDRHk91CgAJLCYPnS1SRbnhEEjv",
+     "buyUsd": 7990.837645509715,
+     "sellUsd": 7102.46412242233,
+     "trades": 41
+    },
+    {
+     "wallet": "9Pcihb3i93K2haJcBogyhGJ3TNrf4tgNGYddMtBfLc9L",
+     "buyUsd": 7628.2012474429575,
+     "sellUsd": 6821.039073562795,
+     "trades": 39
+    },
+    {
+     "wallet": "7A5Zs9juiNwU51q5EGTYNBUVTWG48w9qn8ZbUUrWxCiF",
+     "buyUsd": 7062.066914930565,
+     "sellUsd": 6442.154235408514,
+     "trades": 36
+    },
+    {
+     "wallet": "6N1Ts3ZY7gQ4b1Gk1BdoXmZ8QxXMFCzeXcvpDiB4zXX2",
+     "buyUsd": 6798.681152866304,
+     "sellUsd": 6687.710346228527,
+     "trades": 36
+    },
+    {
+     "wallet": "Myia5hzbwt2AQNxCRz8eFVHdscGjyXnY4Gsrbf1tJu8",
+     "buyUsd": 6876.329078287822,
+     "sellUsd": 6381.46402019591,
+     "trades": 36
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "2JfQs6LE7nHeAbyMnH8tUGMfZFT6KXzMer5WqRJDwgBq",
+   "name": "GTA 6 / SOL",
+   "baseSymbol": "GTA 6",
+   "baseTokenAddress": "9dhiA2P2PqJmkZBSnH1mJsZtPV9BRQKyPtcKq8DaBEzN",
+   "dex": "pumpswap",
+   "volume24hUsd": 11754719.3197638,
+   "reserveUsd": 0.002162709108,
+   "createdAt": "2026-12-11T16:11:38Z",
+   "label": "bot_dominated",
+   "circularShare": 0.823501628504172,
+   "top5Share": 0.5429399835429225,
+   "dustBuyShare": 0.413265306122449,
+   "activeWindows": 1,
+   "totalWindows": 6,
+   "sampledTrades": 300,
+   "sampledWallets": 91,
+   "usedLatestTrades": false,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "FkTS994xMJSfVwY7h2gEPqqFNgm55K2pXUb9h1qMRrFQ",
+     "buyUsd": 2460.647757970744,
+     "sellUsd": 2571.9147793288985,
+     "trades": 24
+    },
+    {
+     "wallet": "41Pgp9bECr94JNTFbS5AuwQhEnmh5qVEbRLoUM1VTaXx",
+     "buyUsd": 2232.1256015324225,
+     "sellUsd": 2513.179208928938,
+     "trades": 22
+    },
+    {
+     "wallet": "8gCJXuEPBzm6BZ1TUmTZvKeJN9piWe7JXzuVtBXsKFY5",
+     "buyUsd": 2121.6050865622137,
+     "sellUsd": 2180.7587044036736,
+     "trades": 22
+    },
+    {
+     "wallet": "FUgWnuCfLPpqBemW1D7UhHtRgPiajowkUdbbvN6BuMg4",
+     "buyUsd": 2047.4275727985917,
+     "sellUsd": 2178.0277462941644,
+     "trades": 23
+    },
+    {
+     "wallet": "4yvHayzEM9CzZMQQ4va2EseYaCzFqUpM8bdhxxSn2JBB",
+     "buyUsd": 1928.4639361891414,
+     "sellUsd": 2202.3263690541116,
+     "trades": 23
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "FqJKwcqUwvNNs3ZPE5V1ad1ENm1bNesqiRugAUveLcgy",
+   "name": "PERPUP / SOL",
+   "baseSymbol": "PERPUP",
+   "baseTokenAddress": "BpY4q5GTmKoFqEK8paW2X5E3ZNJfoyJL8zpQZbXedJh9",
+   "dex": "pumpswap",
+   "volume24hUsd": 11326305.97919,
+   "reserveUsd": 160160.9949,
+   "createdAt": "2026-12-11T15:59:06Z",
+   "label": "circular",
+   "circularShare": 1,
+   "top5Share": 0.27004845579248443,
+   "dustBuyShare": 0.006666666666666667,
+   "activeWindows": 2,
+   "totalWindows": 6,
+   "sampledTrades": 600,
+   "sampledWallets": 21,
+   "usedLatestTrades": false,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "cLWo838ujQ7cs9W3FG8RpMzEGk5hU8MQqZbaPBkEBWX",
+     "buyUsd": 6058.846116701889,
+     "sellUsd": 5927.390370052639,
+     "trades": 32
+    },
+    {
+     "wallet": "GUi1TGM7A3ENt9jYwA11Z7sCFAQHtvvVSs9ThCCcLHmM",
+     "buyUsd": 6021.222661115625,
+     "sellUsd": 5952.690916326079,
+     "trades": 32
+    },
+    {
+     "wallet": "Myia5hzbwt2AQNxCRz8eFVHdscGjyXnY4Gsrbf1tJu8",
+     "buyUsd": 5962.066561086003,
+     "sellUsd": 5983.030955933518,
+     "trades": 32
+    },
+    {
+     "wallet": "EDw48UXNHY63574ewLLBrVapfKqLDtGPb7CTaZGQVtp6",
+     "buyUsd": 5942.216475509418,
+     "sellUsd": 6000.445203181916,
+     "trades": 32
+    },
+    {
+     "wallet": "G1qraK9d9EeeWRGcf44BW9sEy3qyqNywfnD5Mt9WhAjQ",
+     "buyUsd": 6064.081598570001,
+     "sellUsd": 5824.734798557244,
+     "trades": 32
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "dKgiYRPGxUXkKFWQTKAwDnQF8J5WdjuT5tZy9y8dkRo",
+   "name": "qrBTC / SOL",
+   "baseSymbol": "qrBTC",
+   "baseTokenAddress": "9j6Wj6DE16BXvpKMKyXY2EXKBj49kEgH7tJTzUgcyEpn",
+   "dex": "pumpswap",
+   "volume24hUsd": 11324310.6097475,
+   "reserveUsd": 163321.2963,
+   "createdAt": "2026-12-11T15:59:28Z",
+   "label": "circular",
+   "circularShare": 1,
+   "top5Share": 0.2739541327329588,
+   "dustBuyShare": 0,
+   "activeWindows": 2,
+   "totalWindows": 6,
+   "sampledTrades": 600,
+   "sampledWallets": 20,
+   "usedLatestTrades": false,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "ARwe6sVua3fPXi1T29QJP3yctvh1ChdkZL87PrtfxaM2",
+     "buyUsd": 6422.994856061962,
+     "sellUsd": 6407.111394112439,
+     "trades": 34
+    },
+    {
+     "wallet": "57pTrAxsASfQNExXMVLAKrpJPMVaJGr3zfhxspKKknYA",
+     "buyUsd": 6384.637677315484,
+     "sellUsd": 6255.963049045214,
+     "trades": 34
+    },
+    {
+     "wallet": "D67ucc4oFLoMwrcxKWqbKqq5f4pasYeTpwnsCEJeCn2K",
+     "buyUsd": 6016.9233877391725,
+     "sellUsd": 5891.232368256898,
+     "trades": 32
+    },
+    {
+     "wallet": "BNrLt9XofpFomrB79thHZUeHiwdmrH8nZeqwtcMHRYab",
+     "buyUsd": 6037.99553945082,
+     "sellUsd": 5860.383374772237,
+     "trades": 32
+    },
+    {
+     "wallet": "3pZC7wr5KmisA7FaUVg6coWE8k9CB9tcazxXYbYKAsJC",
+     "buyUsd": 5935.7018402850545,
+     "sellUsd": 5953.513576942789,
+     "trades": 32
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "13MEx6gjRadJNUdmToaGSzgeWHLH7FzScUQS9Mc5nYF5",
+   "name": "MU / USDC",
+   "baseSymbol": "MU",
+   "baseTokenAddress": "MUxEsUKSMACyw5fZf68wxf5FLnZVhtU9CwH8uNNGay1",
+   "dex": "meteora",
+   "volume24hUsd": 11185429.2119774,
+   "reserveUsd": 3590270.7054,
+   "createdAt": "2026-06-22T14:13:27Z",
+   "label": "organic",
+   "circularShare": 0.2743708850210281,
+   "top5Share": 0.7817979748677105,
+   "dustBuyShare": 0,
+   "activeWindows": 6,
+   "totalWindows": 6,
+   "sampledTrades": 904,
+   "sampledWallets": 35,
+   "usedLatestTrades": false,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "MfDuWeqSHEqTFVYZ7LoexgAK9dxk7cy4DFJWjWMGVWa",
+     "buyUsd": 106155.73758555952,
+     "sellUsd": 209452.75811581383,
+     "trades": 254
+    },
+    {
+     "wallet": "Hasda78TSaT9bjiPxDBvP4GpohFpP3TDTaJEcCYK5kyN",
+     "buyUsd": 66167.42564325969,
+     "sellUsd": 71167.549508075,
+     "trades": 249
+    },
+    {
+     "wallet": "m7VmSjdSN6isudY6PVRa7GuZbG8rPBpB2X2DGHR5awz",
+     "buyUsd": 49028.69601464395,
+     "sellUsd": 55341.39604737686,
+     "trades": 132
+    },
+    {
+     "wallet": "GJvewfRjqTUPtx6WsBSUnaFbdgXwgXnWfpDyLm65T4YA",
+     "buyUsd": 49993.341292446145,
+     "sellUsd": 22330.816698488707,
+     "trades": 108
+    },
+    {
+     "wallet": "8StkTM9BXnsWwWcbihCL8pUn9xBePvjQfXHqTkNjuyGD",
+     "buyUsd": 0,
+     "sellUsd": 64845.25338857053,
+     "trades": 51
+    }
+   ],
+   "jupiterOrganicScore": 57.80265728333285,
+   "jupiterOrganicLabel": "medium"
+  },
+  {
+   "address": "6ZkLQZHaWxQLwApQPxPtx9xaJxb8EkVRXaoDb4Ski7cV",
+   "name": "GOTF / SOL",
+   "baseSymbol": "GOTF",
+   "baseTokenAddress": "2v58vE8wT7Xp3LXdPNbr4MGuzNZphigmXEmV55eBCmZr",
+   "dex": "pumpswap",
+   "volume24hUsd": 10656967.1261519,
+   "reserveUsd": 0.0005232006365,
+   "createdAt": "2026-12-11T04:29:30Z",
+   "label": "circular",
+   "circularShare": 0.9999891416143292,
+   "top5Share": 0.5446260593287906,
+   "dustBuyShare": 0.4321608040201005,
+   "activeWindows": 1,
+   "totalWindows": 6,
+   "sampledTrades": 300,
+   "sampledWallets": 96,
+   "usedLatestTrades": false,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "DehTjPyihjWG5qjw61o5qZiyCrshDDKsfkqK3CynB6fH",
+     "buyUsd": 7952.064252790572,
+     "sellUsd": 7895.937147811949,
+     "trades": 26
+    },
+    {
+     "wallet": "C9dAssBazApiVCuSCovpRQVJLemPXLSvKoYbM9yes6X1",
+     "buyUsd": 7958.990388391058,
+     "sellUsd": 7888.557376889379,
+     "trades": 26
+    },
+    {
+     "wallet": "EEjZVyhDvFeFNmuzJQFfrPaSoNB8YP4QecUtzBMTDAZ3",
+     "buyUsd": 7272.325953974292,
+     "sellUsd": 7260.744670634546,
+     "trades": 23
+    },
+    {
+     "wallet": "9cVj5YRAN2dZKocgpgVExQQpm3UzMTHzfgTtJHXhP5cS",
+     "buyUsd": 6634.719029379535,
+     "sellUsd": 6586.556330959189,
+     "trades": 21
+    },
+    {
+     "wallet": "AnHxSLCELb3mjNJPQAJ9kjPzQPiFyoxG4KeigdE731aR",
+     "buyUsd": 6626.185235106033,
+     "sellUsd": 6594.200065501287,
+     "trades": 22
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "4DcsEA5kguQoTiKACtuoetTmenyb3ZHSKVEGa6uD6WRW",
+   "name": "ARIA / SOL",
+   "baseSymbol": "ARIA",
+   "baseTokenAddress": "D5xWs14YD9fjsRNx7qQ58s4EGAQimPxAg9TrGPqfvdwt",
+   "dex": "pumpswap",
+   "volume24hUsd": 10514369.3289983,
+   "reserveUsd": 100.8593,
+   "createdAt": "2026-12-11T12:17:54Z",
+   "label": "circular",
+   "circularShare": 0.9999999757707203,
+   "top5Share": 0.3129961725158425,
+   "dustBuyShare": 0,
+   "activeWindows": 1,
+   "totalWindows": 6,
+   "sampledTrades": 300,
+   "sampledWallets": 21,
+   "usedLatestTrades": false,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "5yM7ZW7hkVcafuiKyWHZUxb3j3bnVfXoAQ26xz4NkYnU",
+     "buyUsd": 4071.195388099498,
+     "sellUsd": 4052.31618488355,
+     "trades": 19
+    },
+    {
+     "wallet": "3MEtbLFo7CKeEZqXo1Utrb8yFUM7aerdrFaYL3KmZkUG",
+     "buyUsd": 3852.6834472766727,
+     "sellUsd": 3824.168726161088,
+     "trades": 20
+    },
+    {
+     "wallet": "8hjeVX2213Ep2WAihKJjhCUSKCph2oUEFLmeBzqX18X7",
+     "buyUsd": 3843.7437872631576,
+     "sellUsd": 3823.112976074478,
+     "trades": 19
+    },
+    {
+     "wallet": "9ZYMMXvVPSfq6JdUjXBv9yCo1J1XbphPQMbWS5oDThJ",
+     "buyUsd": 3746.1834824664465,
+     "sellUsd": 3728.5517695982717,
+     "trades": 17
+    },
+    {
+     "wallet": "AT354fhPwPMh8bV6ep6ghMyhwQPMBtFmHiVyj1uKwgtM",
+     "buyUsd": 3525.4465038106955,
+     "sellUsd": 3501.0467082047057,
+     "trades": 18
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "3oNbHqZBV41F7U86FnjokUhKCenA9FpbLc9a8A9bxsoM",
+   "name": "UOF / SOL",
+   "baseSymbol": "UOF",
+   "baseTokenAddress": "gh16X7Q9bNgJnrj2VcrL7HNKRmy7UaTqRcWPWwa3NXD",
+   "dex": "pumpswap",
+   "volume24hUsd": 10274145.5329643,
+   "reserveUsd": 0.0115,
+   "createdAt": "2026-12-11T21:29:46Z",
+   "label": "circular",
+   "circularShare": 0.999987508913097,
+   "top5Share": 0.5749652114817548,
+   "dustBuyShare": 0.4479166666666667,
+   "activeWindows": 0,
+   "totalWindows": 6,
+   "sampledTrades": 300,
+   "sampledWallets": 97,
+   "usedLatestTrades": true,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "DcLFKXP1yAKSk5tdr68GBMoVzg3P2ymivtrEHPVuwNeG",
+     "buyUsd": 7589.105994990981,
+     "sellUsd": 7550.175207743181,
+     "trades": 28
+    },
+    {
+     "wallet": "AnHxSLCELb3mjNJPQAJ9kjPzQPiFyoxG4KeigdE731aR",
+     "buyUsd": 6850.122560846707,
+     "sellUsd": 6808.925817495558,
+     "trades": 26
+    },
+    {
+     "wallet": "EEjZVyhDvFeFNmuzJQFfrPaSoNB8YP4QecUtzBMTDAZ3",
+     "buyUsd": 6745.194171407659,
+     "sellUsd": 6744.656403871829,
+     "trades": 24
+    },
+    {
+     "wallet": "CZ62juHrJcfJJCqyYyGSMtnRSxjmWfjRfxpDTBdMH4op",
+     "buyUsd": 6249.040472896949,
+     "sellUsd": 6839.020139292565,
+     "trades": 25
+    },
+    {
+     "wallet": "6dSQsoJ59hERKNWiCmaZGRcKEVQ5CZ358qG3vGEGLRPf",
+     "buyUsd": 6145.6070494064925,
+     "sellUsd": 6106.445080818036,
+     "trades": 22
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "9ASpWzUeZHzffW39B6X7Ym5GQVAqUYqQH4BAzYvR3FQx",
+   "name": "UOF / SOL",
+   "baseSymbol": "UOF",
+   "baseTokenAddress": "3GGqpoE1Ku1pPq8aun3AnC14apLTCjxwWT5FcoK22gKt",
+   "dex": "pumpswap",
+   "volume24hUsd": 10263584.2779793,
+   "reserveUsd": 177.9748,
+   "createdAt": "2026-12-11T16:29:12Z",
+   "label": "circular",
+   "circularShare": 0.9995574471154643,
+   "top5Share": 0.5401516512874249,
+   "dustBuyShare": 0.34806629834254144,
+   "activeWindows": 0,
+   "totalWindows": 6,
+   "sampledTrades": 300,
+   "sampledWallets": 75,
+   "usedLatestTrades": true,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "DehTjPyihjWG5qjw61o5qZiyCrshDDKsfkqK3CynB6fH",
+     "buyUsd": 7599.041562713686,
+     "sellUsd": 7504.642037996667,
+     "trades": 28
+    },
+    {
+     "wallet": "EEjZVyhDvFeFNmuzJQFfrPaSoNB8YP4QecUtzBMTDAZ3",
+     "buyUsd": 7433.278144912272,
+     "sellUsd": 7464.972839336536,
+     "trades": 26
+    },
+    {
+     "wallet": "AnHxSLCELb3mjNJPQAJ9kjPzQPiFyoxG4KeigdE731aR",
+     "buyUsd": 7382.048176920877,
+     "sellUsd": 7348.871381826593,
+     "trades": 26
+    },
+    {
+     "wallet": "DcLFKXP1yAKSk5tdr68GBMoVzg3P2ymivtrEHPVuwNeG",
+     "buyUsd": 7307.736782069087,
+     "sellUsd": 7248.97161614895,
+     "trades": 24
+    },
+    {
+     "wallet": "CzgP5CzyfntvAEA9Xh2Vs26HY2Jnky1rV5uR2RRL2xV6",
+     "buyUsd": 7201.401494194925,
+     "sellUsd": 7190.712695845541,
+     "trades": 22
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "6mQyr7JBcGp16d3TTLg5QQfcPcdRozqEGU7xSkG7p51x",
+   "name": "UOF / SOL",
+   "baseSymbol": "UOF",
+   "baseTokenAddress": "HaNfJfndGTP5tcnWvx8fPh6BGbZTDbSPsjTAxzGqFRNQ",
+   "dex": "pumpswap",
+   "volume24hUsd": 10139033.6115621,
+   "reserveUsd": 0.0058,
+   "createdAt": "2026-12-11T02:00:24Z",
+   "label": "circular",
+   "circularShare": 0.999988867912963,
+   "top5Share": 0.5348635007688923,
+   "dustBuyShare": 0.44221105527638194,
+   "activeWindows": 0,
+   "totalWindows": 6,
+   "sampledTrades": 300,
+   "sampledWallets": 98,
+   "usedLatestTrades": true,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "9cVj5YRAN2dZKocgpgVExQQpm3UzMTHzfgTtJHXhP5cS",
+     "buyUsd": 7342.171966628206,
+     "sellUsd": 7296.783206145664,
+     "trades": 23
+    },
+    {
+     "wallet": "C9dAssBazApiVCuSCovpRQVJLemPXLSvKoYbM9yes6X1",
+     "buyUsd": 7328.646930304931,
+     "sellUsd": 7309.591613575748,
+     "trades": 23
+    },
+    {
+     "wallet": "6dSQsoJ59hERKNWiCmaZGRcKEVQ5CZ358qG3vGEGLRPf",
+     "buyUsd": 7343.629592420737,
+     "sellUsd": 7288.460333837696,
+     "trades": 23
+    },
+    {
+     "wallet": "EEjZVyhDvFeFNmuzJQFfrPaSoNB8YP4QecUtzBMTDAZ3",
+     "buyUsd": 7335.205949314783,
+     "sellUsd": 7287.929469343791,
+     "trades": 23
+    },
+    {
+     "wallet": "DehTjPyihjWG5qjw61o5qZiyCrshDDKsfkqK3CynB6fH",
+     "buyUsd": 6684.373798365415,
+     "sellUsd": 6632.982259621098,
+     "trades": 22
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "ayDHB6RPDqFVKY8Y2qTavruXfMmvjqbDxpj3FCfLgTs",
+   "name": "CALYPSO / SOL",
+   "baseSymbol": "CALYPSO",
+   "baseTokenAddress": "BviNcfiBD149ZG7uNaHPr2edN6Thg3iiakfrp7VBtxtQ",
+   "dex": "pumpswap",
+   "volume24hUsd": 10087161.1398147,
+   "reserveUsd": 186772.3438,
+   "createdAt": "2026-12-11T22:50:10Z",
+   "label": "circular",
+   "circularShare": 1,
+   "top5Share": 0.3195225653795776,
+   "dustBuyShare": 0,
+   "activeWindows": 1,
+   "totalWindows": 6,
+   "sampledTrades": 300,
+   "sampledWallets": 18,
+   "usedLatestTrades": false,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "GmZxJ8yc6qMXy6ocNGxBuzTKGF5J9tz4xoWbXZso3EBp",
+     "buyUsd": 3872.93033948648,
+     "sellUsd": 3851.6019404377803,
+     "trades": 19
+    },
+    {
+     "wallet": "HWE1vAtZSSPgNHAJf6ivBuwkqPBLEL8i8iiQrotdsefo",
+     "buyUsd": 3636.9234206497795,
+     "sellUsd": 3620.6533264919594,
+     "trades": 19
+    },
+    {
+     "wallet": "BiEHvFqAHu1Z7RqE6tXgpLgsZcAEABq7FqKJZuUKpy1r",
+     "buyUsd": 3309.785679097751,
+     "sellUsd": 3850.9774439158923,
+     "trades": 18
+    },
+    {
+     "wallet": "H3TQiRHNr5N6hi8ZrQ3w31HkfmxxAxgJWUAvgK1bioR3",
+     "buyUsd": 3558.379329318009,
+     "sellUsd": 3525.5261226924695,
+     "trades": 18
+    },
+    {
+     "wallet": "2AJayhZQpWXFEkBat2LAv5gqkBEFMfXMfsV9zyExJR2J",
+     "buyUsd": 3554.98034905059,
+     "sellUsd": 3525.924899981058,
+     "trades": 18
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "Exsi3EGctzyeLBwxvAMFx2xfBkFFdk4TmagQ3H7sZ5j5",
+   "name": "Liar Gates / SOL",
+   "baseSymbol": "Liar Gates",
+   "baseTokenAddress": "HERUrigFXMSCuBhRNFnKBdRHaNg9FUHZSzVzU2MdMMGh",
+   "dex": "pumpswap",
+   "volume24hUsd": 9993004.33569704,
+   "reserveUsd": 0.0115,
+   "createdAt": "2026-12-11T22:04:29Z",
+   "label": "circular",
+   "circularShare": 1,
+   "top5Share": 0.5931685483128558,
+   "dustBuyShare": 0,
+   "activeWindows": 1,
+   "totalWindows": 6,
+   "sampledTrades": 300,
+   "sampledWallets": 10,
+   "usedLatestTrades": false,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "7mmYMzf32PgLCFR8SwfMduouU1caNGKMgfx5aytQ5riF",
+     "buyUsd": 11705.14920566349,
+     "sellUsd": 11684.12177689688,
+     "trades": 44
+    },
+    {
+     "wallet": "3nbZ38nAxaLeZnuNmamY9XDJcc9TbwJX4W6qZ5ig3N7R",
+     "buyUsd": 9163.524802870568,
+     "sellUsd": 8911.281433145268,
+     "trades": 40
+    },
+    {
+     "wallet": "DeafsZ1RH4pZygMLSeuSuYFLo5ut3my5HSMiqC4Q22TJ",
+     "buyUsd": 8985.579313409355,
+     "sellUsd": 8969.16817448385,
+     "trades": 30
+    },
+    {
+     "wallet": "5NFkCtQqgcpX7Cssao2eLBYiUBh84vFsdEPgqoBLP4bL",
+     "buyUsd": 8625.373874180039,
+     "sellUsd": 8573.9474758531,
+     "trades": 32
+    },
+    {
+     "wallet": "BXnDgdiBeY9zMsFZyxCZrHa1GEq5kbyceys1p1gtGX6L",
+     "buyUsd": 8034.452927858211,
+     "sellUsd": 7986.672434353306,
+     "trades": 30
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "H6egm8xUMYcSG6Fn5dteFTHVR1hNiuP4Gg9gqjztdr73",
+   "name": "ALM / SOL",
+   "baseSymbol": "ALM",
+   "baseTokenAddress": "DWXCabaw6ZdnijMVy7Tuu8ySBT9tzNuMirWxBLU4UanG",
+   "dex": "pumpswap",
+   "volume24hUsd": 9762193.97360641,
+   "reserveUsd": 120064.3396,
+   "createdAt": "2026-12-11T04:14:04Z",
+   "label": "circular",
+   "circularShare": 1,
+   "top5Share": 0.5283232884848761,
+   "dustBuyShare": 0,
+   "activeWindows": 1,
+   "totalWindows": 6,
+   "sampledTrades": 300,
+   "sampledWallets": 10,
+   "usedLatestTrades": false,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "D9S4FeubJGWvJXwvJwYvjT4VWGoN2Fp6x9kGS8i4XWXk",
+     "buyUsd": 8468.316071926603,
+     "sellUsd": 8380.563846725481,
+     "trades": 34
+    },
+    {
+     "wallet": "675gVTtQKTsjsTqcvhZW8MUQknCv8xjZh24ZrC8XYsVh",
+     "buyUsd": 7366.108197964061,
+     "sellUsd": 7371.513155657853,
+     "trades": 34
+    },
+    {
+     "wallet": "2RgYFC3Tr2KGfPTW6fHw9hDTn8xL9HJxTJ14edh638xj",
+     "buyUsd": 7274.834171760041,
+     "sellUsd": 7277.655076743556,
+     "trades": 32
+    },
+    {
+     "wallet": "3Az9cZ6AmJom4nV6fGfsCxSnQGRjxZYQHXUBd1p5sQMx",
+     "buyUsd": 7207.163695674541,
+     "sellUsd": 7170.608638271787,
+     "trades": 32
+    },
+    {
+     "wallet": "CnrsgSJ9Do1KyDaXLaBMiHij3UU5qjuZifahxsB4ztDd",
+     "buyUsd": 7195.976288609409,
+     "sellUsd": 7180.086889686041,
+     "trades": 30
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "5diLCakQmfdyy1QAvokoDQ5PzBQ8DLXmNtMzxN6dULYU",
+   "name": "UOF / SOL",
+   "baseSymbol": "UOF",
+   "baseTokenAddress": "3K8Qpdpz6XnCPhpo7sxhjD1m23z68gyrLAngF7YkYaRh",
+   "dex": "pumpswap",
+   "volume24hUsd": 9648416.31538505,
+   "reserveUsd": 28.1602,
+   "createdAt": "2026-12-11T14:27:21Z",
+   "label": "circular",
+   "circularShare": 0.99998800223385,
+   "top5Share": 0.5454758188556385,
+   "dustBuyShare": 0.4427083333333333,
+   "activeWindows": 0,
+   "totalWindows": 6,
+   "sampledTrades": 300,
+   "sampledWallets": 95,
+   "usedLatestTrades": true,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "DcLFKXP1yAKSk5tdr68GBMoVzg3P2ymivtrEHPVuwNeG",
+     "buyUsd": 7309.570034610229,
+     "sellUsd": 7330.678050555871,
+     "trades": 24
+    },
+    {
+     "wallet": "EEjZVyhDvFeFNmuzJQFfrPaSoNB8YP4QecUtzBMTDAZ3",
+     "buyUsd": 6802.976606080289,
+     "sellUsd": 6800.796184698036,
+     "trades": 24
+    },
+    {
+     "wallet": "AnHxSLCELb3mjNJPQAJ9kjPzQPiFyoxG4KeigdE731aR",
+     "buyUsd": 6784.6344692938565,
+     "sellUsd": 6710.257421042234,
+     "trades": 24
+    },
+    {
+     "wallet": "6dSQsoJ59hERKNWiCmaZGRcKEVQ5CZ358qG3vGEGLRPf",
+     "buyUsd": 6202.271088725203,
+     "sellUsd": 6176.252741242151,
+     "trades": 24
+    },
+    {
+     "wallet": "CZ62juHrJcfJJCqyYyGSMtnRSxjmWfjRfxpDTBdMH4op",
+     "buyUsd": 6145.585650770114,
+     "sellUsd": 6137.778882740471,
+     "trades": 22
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "Gz3BB2mXZnLnQMxKRWj6eUYi9EyY8NyYEf8Fx5dGSe4B",
+   "name": "TOWN / SOL",
+   "baseSymbol": "TOWN",
+   "baseTokenAddress": "Hua2idSeCeFDRjergyvcpYB5ryx3P545gT4DWXbZQ6tH",
+   "dex": "pumpswap",
+   "volume24hUsd": 9617303.20524842,
+   "reserveUsd": 51980.9158,
+   "createdAt": "2026-12-10T23:58:46Z",
+   "label": "circular",
+   "circularShare": 0.9800292197510082,
+   "top5Share": 0.31918128771885645,
+   "dustBuyShare": 0.06652360515021459,
+   "activeWindows": 6,
+   "totalWindows": 6,
+   "sampledTrades": 1800,
+   "sampledWallets": 239,
+   "usedLatestTrades": false,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "H4n7nvJm46FQT1U3aZhjZJ7W9sVVQ9LCsDJ6oD4sDGNi",
+     "buyUsd": 3486.7369084320226,
+     "sellUsd": 3492.530436649921,
+     "trades": 130
+    },
+    {
+     "wallet": "6nmh4zotwfx1t5jo1b2FE3mpBL1JNGJxGmCgc1V4GrLH",
+     "buyUsd": 2915.937386416535,
+     "sellUsd": 2910.2562062514858,
+     "trades": 98
+    },
+    {
+     "wallet": "4NoFqu9NSwHzdKz5hV3iC6d29q3grGHBm9kyBiNCzV5K",
+     "buyUsd": 2888.374532997983,
+     "sellUsd": 2935.7689806280687,
+     "trades": 107
+    },
+    {
+     "wallet": "7oeUrvYR8VAeocovuDSXFsSc1sXPLL9knA3knGcArq5y",
+     "buyUsd": 2497.363777978584,
+     "sellUsd": 2489.7766778506084,
+     "trades": 86
+    },
+    {
+     "wallet": "DNCGN8jes6yc2NQfV4br8CTWuSLXNJNVTdm1rroDYUUm",
+     "buyUsd": 2331.595420508921,
+     "sellUsd": 2312.0587337001734,
+     "trades": 92
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "9VDySCDNnQiHtxTMT6dSGtDajYm33VsZmoQ3V9gdAVGB",
+   "name": "CALYPSO / SOL",
+   "baseSymbol": "CALYPSO",
+   "baseTokenAddress": "CcTAxaMxRAC9h7ubdCacE3k476oJNPKRERcrJYu85zEf",
+   "dex": "pumpswap",
+   "volume24hUsd": 9305225.75324927,
+   "reserveUsd": 174137.6926,
+   "createdAt": "2026-12-11T23:05:08Z",
+   "label": "circular",
+   "circularShare": 1,
+   "top5Share": 0.3400924622803729,
+   "dustBuyShare": 0,
+   "activeWindows": 1,
+   "totalWindows": 6,
+   "sampledTrades": 300,
+   "sampledWallets": 20,
+   "usedLatestTrades": false,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "3d4JGoRE77mAX5ktKFFtgvjFLFmBCFJay8JSoHanzEyU",
+     "buyUsd": 4155.256291331765,
+     "sellUsd": 4177.068682364727,
+     "trades": 22
+    },
+    {
+     "wallet": "H5fi9FJ9k14jWWEp7CDun1unVWgSXLwzkcRcUpu38ssH",
+     "buyUsd": 3970.119014525367,
+     "sellUsd": 3946.556279085168,
+     "trades": 21
+    },
+    {
+     "wallet": "5ws4u14N2Yn1WSmpSYAjDyM2zFiFVPUwkz2LDchu4fhS",
+     "buyUsd": 3851.560183885438,
+     "sellUsd": 3851.569260007994,
+     "trades": 18
+    },
+    {
+     "wallet": "7969jLnmY8CJy6rZwjRtNx1S16cra49V5eGs15V7im9Q",
+     "buyUsd": 3551.181480696423,
+     "sellUsd": 3525.548635346106,
+     "trades": 17
+    },
+    {
+     "wallet": "9WHsxjuyGtJKb367jzbMRTupbJazwbuTQuKTfQPmYzhJ",
+     "buyUsd": 3408.9552898726624,
+     "sellUsd": 3390.770662504862,
+     "trades": 19
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "GLFZRtcmQ28uLpz9GU9yRwM6Wa1uiwTwjDPgfaQMguWV",
+   "name": "ZETA / SOL",
+   "baseSymbol": "ZETA",
+   "baseTokenAddress": "9HvAC44zDXgaJ5vTnCU5nxafD3K1jDbV6eUHqrF6EUxS",
+   "dex": "pumpswap",
+   "volume24hUsd": 8415751.43858575,
+   "reserveUsd": 0.002133036777,
+   "createdAt": "2026-12-11T18:07:10Z",
+   "label": "circular",
+   "circularShare": 1,
+   "top5Share": 0.32750389393826207,
+   "dustBuyShare": 0,
+   "activeWindows": 1,
+   "totalWindows": 6,
+   "sampledTrades": 300,
+   "sampledWallets": 19,
+   "usedLatestTrades": false,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "4q1uAhqPThryq8bhWNQ6ZcKeJFWTFSdsAGfArncQLy8f",
+     "buyUsd": 4019.8398346434087,
+     "sellUsd": 3990.1753921419936,
+     "trades": 20
+    },
+    {
+     "wallet": "BiEHvFqAHu1Z7RqE6tXgpLgsZcAEABq7FqKJZuUKpy1r",
+     "buyUsd": 4016.793156210933,
+     "sellUsd": 3990.8981273269596,
+     "trades": 20
+    },
+    {
+     "wallet": "GmZxJ8yc6qMXy6ocNGxBuzTKGF5J9tz4xoWbXZso3EBp",
+     "buyUsd": 4009.3960260339722,
+     "sellUsd": 3990.285635913369,
+     "trades": 19
+    },
+    {
+     "wallet": "FvpqsXjSebWK5BJfPUF5AMA5cLUuHkVL1AQ68qXYeQr5",
+     "buyUsd": 3795.3402111689466,
+     "sellUsd": 3765.0774149081108,
+     "trades": 20
+    },
+    {
+     "wallet": "AT354fhPwPMh8bV6ep6ghMyhwQPMBtFmHiVyj1uKwgtM",
+     "buyUsd": 3777.7188882434784,
+     "sellUsd": 3764.8714977943205,
+     "trades": 19
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "GdSCsHXhNJB6V9NEFt3vvf9Ec5X8ctcnjucQticV5Sjv",
+   "name": "ALM / SOL",
+   "baseSymbol": "ALM",
+   "baseTokenAddress": "5mVFdww9GGsdPVHbg95pShrW7XCKw5jujPXieQgqoCxP",
+   "dex": "pumpswap",
+   "volume24hUsd": 8129098.71853833,
+   "reserveUsd": 0.0058,
+   "createdAt": "2026-12-11T08:15:34Z",
+   "label": "circular",
+   "circularShare": 0.9999999784511419,
+   "top5Share": 0.55018028836298,
+   "dustBuyShare": 0,
+   "activeWindows": 1,
+   "totalWindows": 6,
+   "sampledTrades": 300,
+   "sampledWallets": 11,
+   "usedLatestTrades": false,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "62R3eWTqKo1DpUvduX55LLqZ9TkCHk7SQ5MzeVktCEvU",
+     "buyUsd": 10251.098401765988,
+     "sellUsd": 10103.200200630923,
+     "trades": 36
+    },
+    {
+     "wallet": "6vUe82XtYHwXiEnM6qwVGEQTTff5ZBQP5m2xDFpoELVA",
+     "buyUsd": 9546.34905654651,
+     "sellUsd": 10130.818473739864,
+     "trades": 35
+    },
+    {
+     "wallet": "2RgYFC3Tr2KGfPTW6fHw9hDTn8xL9HJxTJ14edh638xj",
+     "buyUsd": 9408.977711174028,
+     "sellUsd": 9353.340000219006,
+     "trades": 32
+    },
+    {
+     "wallet": "6uJbeyyNMqd9dKJckj8xm4FZ24grrqUzg6pwR3M3a8jp",
+     "buyUsd": 8900.563234409266,
+     "sellUsd": 8767.142240194125,
+     "trades": 32
+    },
+    {
+     "wallet": "CnrsgSJ9Do1KyDaXLaBMiHij3UU5qjuZifahxsB4ztDd",
+     "buyUsd": 8201.333429804949,
+     "sellUsd": 8159.849785475515,
+     "trades": 30
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "FULEQHn4BgQQF1gFKvs1kMT8Bzk8AYh9drfwLkG976VW",
+   "name": "ZETA / SOL",
+   "baseSymbol": "ZETA",
+   "baseTokenAddress": "5Su4b7Jd7XcjmS9rS3efrQWjN2ZLx3q1oVNdHnFyHGum",
+   "dex": "pumpswap",
+   "volume24hUsd": 8067615.84874858,
+   "reserveUsd": 185636.2606,
+   "createdAt": "2026-12-11T08:26:18Z",
+   "label": "circular",
+   "circularShare": 1,
+   "top5Share": 0.3222437504740083,
+   "dustBuyShare": 0,
+   "activeWindows": 1,
+   "totalWindows": 6,
+   "sampledTrades": 300,
+   "sampledWallets": 20,
+   "usedLatestTrades": false,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "HWE1vAtZSSPgNHAJf6ivBuwkqPBLEL8i8iiQrotdsefo",
+     "buyUsd": 4079.9041447879827,
+     "sellUsd": 4059.2456653622557,
+     "trades": 19
+    },
+    {
+     "wallet": "4q1uAhqPThryq8bhWNQ6ZcKeJFWTFSdsAGfArncQLy8f",
+     "buyUsd": 4079.521602323741,
+     "sellUsd": 4059.2677734479144,
+     "trades": 19
+    },
+    {
+     "wallet": "8hjeVX2213Ep2WAihKJjhCUSKCph2oUEFLmeBzqX18X7",
+     "buyUsd": 4076.433396479586,
+     "sellUsd": 4059.0540447827175,
+     "trades": 19
+    },
+    {
+     "wallet": "2AJayhZQpWXFEkBat2LAv5gqkBEFMfXMfsV9zyExJR2J",
+     "buyUsd": 4077.167229339109,
+     "sellUsd": 4058.220311113002,
+     "trades": 19
+    },
+    {
+     "wallet": "3MEtbLFo7CKeEZqXo1Utrb8yFUM7aerdrFaYL3KmZkUG",
+     "buyUsd": 4076.5372635909775,
+     "sellUsd": 4058.8086296820834,
+     "trades": 19
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "DdkR4UpK1MQZfPzDaaQqWW1RKHwRGr5ZTgHiGTG3jM7r",
+   "name": "UOF / SOL",
+   "baseSymbol": "UOF",
+   "baseTokenAddress": "NNwt5gxLHNqtNJZfn74oRF5rwbNGzEtJBJE1N3oofgq",
+   "dex": "pumpswap",
+   "volume24hUsd": 7989977.68077142,
+   "reserveUsd": 0.00105487392025347,
+   "createdAt": "2026-12-11T19:00:39Z",
+   "label": "circular",
+   "circularShare": 0.9999044216366578,
+   "top5Share": 0.4738822198691067,
+   "dustBuyShare": 0,
+   "activeWindows": 1,
+   "totalWindows": 6,
+   "sampledTrades": 300,
+   "sampledWallets": 19,
+   "usedLatestTrades": false,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "GYQ4pvK8qp99irXBZaLzDuaMk8pgX647rGC8Xc3Xxstn",
+     "buyUsd": 6058.880017273439,
+     "sellUsd": 6031.400128511123,
+     "trades": 30
+    },
+    {
+     "wallet": "FbcYzjyJ6XiVSjK8bXu5sX9q27RQ9XrShB43m8XgQRFa",
+     "buyUsd": 5721.379586957804,
+     "sellUsd": 5713.289335244565,
+     "trades": 26
+    },
+    {
+     "wallet": "CH1uCRLFEeuYVCZxwJN9mLYC9pGmufSXadoMRF9zF44W",
+     "buyUsd": 5364.774145568402,
+     "sellUsd": 5356.414491463391,
+     "trades": 28
+    },
+    {
+     "wallet": "HhHjM5YEwCjk5wnMpGxGZTdPyTmMVjerW93Gwqmo8UsG",
+     "buyUsd": 5046.528793766386,
+     "sellUsd": 5038.792065574151,
+     "trades": 26
+    },
+    {
+     "wallet": "6ZE8GyPwMP32p8sn2Y1pmi1deq42rSpHP6Nq8Z2npqcf",
+     "buyUsd": 5076.625272483417,
+     "sellUsd": 4944.918269213536,
+     "trades": 28
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "HRR2hkAedXsavD48bu2udLGHmv8AsFQG4UDw6raDpJxr",
+   "name": "Alfred / SOL",
+   "baseSymbol": "Alfred",
+   "baseTokenAddress": "D4EsLtJVdtFabv8kcmmAozfzDp4LJLcEadHs7CC4g8a",
+   "dex": "pumpswap",
+   "volume24hUsd": 7790105.27335665,
+   "reserveUsd": 0.0005128282783,
+   "createdAt": "2026-12-11T06:15:16Z",
+   "label": "organic",
+   "circularShare": 0,
+   "top5Share": 0.36399188897826346,
+   "dustBuyShare": 0,
+   "activeWindows": 1,
+   "totalWindows": 6,
+   "sampledTrades": 300,
+   "sampledWallets": 15,
+   "usedLatestTrades": false,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "F4x1UjttRGgYbsE8WDjry1YSQoqcGuqhUSb2yC9o3YTT",
+     "buyUsd": 192.6019419075537,
+     "sellUsd": 0,
+     "trades": 21
+    },
+    {
+     "wallet": "4qiV4oqt7v8ENfBJt5j9LbFJD3Y5qs33E6MLLAgqM8rq",
+     "buyUsd": 190.8752657902511,
+     "sellUsd": 0,
+     "trades": 22
+    },
+    {
+     "wallet": "7oBgvbr6LahFt9VonzdoKHfHD8wsiPr2mXf1GxqD7gQK",
+     "buyUsd": 189.47781676345372,
+     "sellUsd": 0,
+     "trades": 23
+    },
+    {
+     "wallet": "AKG8pZDbBe4w2MDbiHvtfbJsea383uY7UfdhcrJq31df",
+     "buyUsd": 186.25319089740475,
+     "sellUsd": 0,
+     "trades": 20
+    },
+    {
+     "wallet": "9G8Ptpt53mJ6mgQtdAFmJu7BUnnWMbQxwjPvTLGGzHAu",
+     "buyUsd": 185.6197084675424,
+     "sellUsd": 0,
+     "trades": 22
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "7Bqxw8DRkHJc1iGcxbXJFqH9NPtJABetRSFQJsPEYaJp",
+   "name": "MONERO / SOL",
+   "baseSymbol": "MONERO",
+   "baseTokenAddress": "AXyGp7yPYbgrngARnKTp9rapzxLJgDRMbKrfo1wXkGJE",
+   "dex": "raydium-clmm",
+   "volume24hUsd": 7682776.77720995,
+   "reserveUsd": 1681837995.449,
+   "createdAt": "2026-12-09T17:56:09Z",
+   "label": "circular",
+   "circularShare": 0.9997230333241575,
+   "top5Share": 0.9999814223773014,
+   "dustBuyShare": 0.4594594594594595,
+   "activeWindows": 6,
+   "totalWindows": 6,
+   "sampledTrades": 58,
+   "sampledWallets": 22,
+   "usedLatestTrades": false,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "BEN1UUkwWPetcv2XSTwWr7GMAXfwCvNgt67cD47qaBcA",
+     "buyUsd": 105997.68130527716,
+     "sellUsd": 105974.92736063959,
+     "trades": 10
+    },
+    {
+     "wallet": "Jn9fkJcmAja8Sas3osYYTSR7ciwxDQYytJ3MYoYsRwx",
+     "buyUsd": 1016.8526723392514,
+     "sellUsd": 1016.6943218078744,
+     "trades": 10
+    },
+    {
+     "wallet": "2fcY9Umy6JmjHfv38Yjxocew1BAJEZpp5z98KcBkw1yB",
+     "buyUsd": 1004.103770327614,
+     "sellUsd": 1003.5649842576962,
+     "trades": 10
+    },
+    {
+     "wallet": "DsRcG3dKNiTgaULXU8Mg9mRaKQsdPwHXSYXT2FCzfFKn",
+     "buyUsd": 996.0854140167309,
+     "sellUsd": 995.2616558661363,
+     "trades": 10
+    },
+    {
+     "wallet": "projjosVCPQH49d5em7VYS7fJZzaqKixqKtus7yk416",
+     "buyUsd": 0,
+     "sellUsd": 56.345755737019985,
+     "trades": 1
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "AhT7QEGNj6mp6nfN8rM3s5S5YxNzuMAWp9JJRF8rEDGT",
+   "name": "🔪 / SOL",
+   "baseSymbol": "🔪",
+   "baseTokenAddress": "7kQYsVapG3NeTxxz64QS9JfKuG29MbURYDkPK7G8diDw",
+   "dex": "pumpswap",
+   "volume24hUsd": 7630278.43889858,
+   "reserveUsd": 0.0002470287659,
+   "createdAt": "2026-12-11T06:31:58Z",
+   "label": "circular",
+   "circularShare": 1,
+   "top5Share": 0.5946837539833171,
+   "dustBuyShare": 0,
+   "activeWindows": 0,
+   "totalWindows": 6,
+   "sampledTrades": 300,
+   "sampledWallets": 10,
+   "usedLatestTrades": true,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "675gVTtQKTsjsTqcvhZW8MUQknCv8xjZh24ZrC8XYsVh",
+     "buyUsd": 10160.419385966024,
+     "sellUsd": 10145.894647693693,
+     "trades": 36
+    },
+    {
+     "wallet": "2RgYFC3Tr2KGfPTW6fHw9hDTn8xL9HJxTJ14edh638xj",
+     "buyUsd": 10087.191039735466,
+     "sellUsd": 10087.82027394592,
+     "trades": 36
+    },
+    {
+     "wallet": "D9S4FeubJGWvJXwvJwYvjT4VWGoN2Fp6x9kGS8i4XWXk",
+     "buyUsd": 9471.103442355261,
+     "sellUsd": 9454.58064482581,
+     "trades": 34
+    },
+    {
+     "wallet": "CnrsgSJ9Do1KyDaXLaBMiHij3UU5qjuZifahxsB4ztDd",
+     "buyUsd": 8955.310157597294,
+     "sellUsd": 8979.067621211772,
+     "trades": 34
+    },
+    {
+     "wallet": "6vUe82XtYHwXiEnM6qwVGEQTTff5ZBQP5m2xDFpoELVA",
+     "buyUsd": 8302.772529192578,
+     "sellUsd": 8309.228610649221,
+     "trades": 32
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "WCDZXyFyhm6v3hcF9a4Fug5ABw1XUXRnqDMjLr3jnLi",
+   "name": "AU79 / SOL",
+   "baseSymbol": "AU79",
+   "baseTokenAddress": "CewJCucvCdSfvbWUAD5mAFWHE9K7Xvxweq1Y3ihQDWH",
+   "dex": "pumpswap",
+   "volume24hUsd": 7547877.96567402,
+   "reserveUsd": 25.2314,
+   "createdAt": "2026-12-11T13:02:01Z",
+   "label": "circular",
+   "circularShare": 0.9999429729963364,
+   "top5Share": 0.664522691213794,
+   "dustBuyShare": 0.006097560975609756,
+   "activeWindows": 2,
+   "totalWindows": 6,
+   "sampledTrades": 302,
+   "sampledWallets": 16,
+   "usedLatestTrades": false,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "4qiV4oqt7v8ENfBJt5j9LbFJD3Y5qs33E6MLLAgqM8rq",
+     "buyUsd": 10088.2264129363,
+     "sellUsd": 10061.054000436741,
+     "trades": 59
+    },
+    {
+     "wallet": "HSsDgeAi9MBvFbnSKZShaBERWYSzqCMgFRfWJP5octtm",
+     "buyUsd": 7524.956847647247,
+     "sellUsd": 7514.276336243713,
+     "trades": 38
+    },
+    {
+     "wallet": "jx9PWT3PzRHuiksWcXpxdrVJseYT6i1psR2myFxfzKh",
+     "buyUsd": 5896.263646482289,
+     "sellUsd": 5857.983108887875,
+     "trades": 35
+    },
+    {
+     "wallet": "AKG8pZDbBe4w2MDbiHvtfbJsea383uY7UfdhcrJq31df",
+     "buyUsd": 5742.855523123251,
+     "sellUsd": 5724.949192652475,
+     "trades": 35
+    },
+    {
+     "wallet": "FnVaruFZQuA437mdw8gWd3fGdzUYjYoUyUqJGxwEvrT8",
+     "buyUsd": 5052.428252587796,
+     "sellUsd": 5022.968469316878,
+     "trades": 27
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "8LjouUZdrhQ81KCASxiMRgFbFraUcyhtsNJgqXuxFYuU",
+   "name": "CALYPSO / SOL",
+   "baseSymbol": "CALYPSO",
+   "baseTokenAddress": "8MJtoQ69Pj13fRqefxGoCM9uSsXmiivtyuNW2gNHrou",
+   "dex": "pumpswap",
+   "volume24hUsd": 7545911.73044448,
+   "reserveUsd": 112412.5105,
+   "createdAt": "2026-12-11T20:39:44Z",
+   "label": "circular",
+   "circularShare": 1,
+   "top5Share": 0.512805809472708,
+   "dustBuyShare": 0,
+   "activeWindows": 0,
+   "totalWindows": 6,
+   "sampledTrades": 300,
+   "sampledWallets": 20,
+   "usedLatestTrades": true,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "Auqh7KD6HiApBQE14Qhmz7o5eYudcUDxyq5R1TycF728",
+     "buyUsd": 5513.665615471586,
+     "sellUsd": 5474.431132544154,
+     "trades": 37
+    },
+    {
+     "wallet": "3Tb4DBm1rhu1JDUy9nCuUJ9nouRKEEHQ7X675qaSkpQr",
+     "buyUsd": 5191.839073832998,
+     "sellUsd": 5152.934949381405,
+     "trades": 35
+    },
+    {
+     "wallet": "HhHjM5YEwCjk5wnMpGxGZTdPyTmMVjerW93Gwqmo8UsG",
+     "buyUsd": 5181.979242226191,
+     "sellUsd": 5152.305128884161,
+     "trades": 34
+    },
+    {
+     "wallet": "7z3mDZbkZQGQntkdkvUnjyS3rrPDJSMi34us6C3ps5Bq",
+     "buyUsd": 3891.585204164572,
+     "sellUsd": 3865.362241727588,
+     "trades": 26
+    },
+    {
+     "wallet": "DmXgkCSHRtBCjWXRNTSgkS4mDajXSUyDyxn1agEm1d7J",
+     "buyUsd": 3570.0088273648835,
+     "sellUsd": 3542.8665334786892,
+     "trades": 24
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "4v6geaGFiFfQP9HbrxSLdwFKsda8V7jr99ADYq9NtJV1",
+   "name": "ANT / USDC",
+   "baseSymbol": "ANT",
+   "baseTokenAddress": "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
+   "dex": "raydium-clmm",
+   "volume24hUsd": 7504494.42604889,
+   "reserveUsd": 3212971.4916,
+   "createdAt": "2026-11-19T17:21:55Z",
+   "label": "bot_dominated",
+   "circularShare": 0.7748367225944854,
+   "top5Share": 0.8619703722270532,
+   "dustBuyShare": 0.11457286432160804,
+   "activeWindows": 6,
+   "totalWindows": 6,
+   "sampledTrades": 1676,
+   "sampledWallets": 576,
+   "usedLatestTrades": false,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "HCZfdVF4Z3AUU1tJSqW6uwBmX5ruGGT1bKAY4uHh3QcY",
+     "buyUsd": 219591.05113483098,
+     "sellUsd": 173916.98349242462,
+     "trades": 237
+    },
+    {
+     "wallet": "HYe4vSaEGqQKnDrxWDrk3o5H2gznv7qtij5G6NNG8WHd",
+     "buyUsd": 39437.3848605025,
+     "sellUsd": 10555.922186104557,
+     "trades": 67
+    },
+    {
+     "wallet": "m7VmSjdSN6isudY6PVRa7GuZbG8rPBpB2X2DGHR5awz",
+     "buyUsd": 11579.531567428978,
+     "sellUsd": 8756.270996337998,
+     "trades": 44
+    },
+    {
+     "wallet": "9FMUjZHCJEeoz1Au9RB7RsgCEeaDfQ164TToKfixCSHi",
+     "buyUsd": 10953.623276312403,
+     "sellUsd": 2098.8142922791476,
+     "trades": 29
+    },
+    {
+     "wallet": "Hasda78TSaT9bjiPxDBvP4GpohFpP3TDTaJEcCYK5kyN",
+     "buyUsd": 5293.252394898715,
+     "sellUsd": 3380.47724197984,
+     "trades": 26
+    }
+   ],
+   "jupiterOrganicScore": 90.1260703721297,
+   "jupiterOrganicLabel": "high"
+  },
+  {
+   "address": "9vwEu5AiYgTw1bfLBfYDCXNDG42nMRjbQyNRp1acw9jK",
+   "name": "Robotaxi / SOL",
+   "baseSymbol": "Robotaxi",
+   "baseTokenAddress": "GnDti4JzJcbgHNFuLatcmU9sRDjy5tW73miNxRhyMtYT",
+   "dex": "pumpswap",
+   "volume24hUsd": 7490002.3324097,
+   "reserveUsd": 0.001133141701,
+   "createdAt": "2026-12-11T09:02:04Z",
+   "label": "circular",
+   "circularShare": 1,
+   "top5Share": 0.3429248854791263,
+   "dustBuyShare": 0,
+   "activeWindows": 1,
+   "totalWindows": 6,
+   "sampledTrades": 300,
+   "sampledWallets": 20,
+   "usedLatestTrades": false,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "3USmyNh92u36JKi9fiKADhDkqhSkqDX1VwhoeFhPEVtP",
+     "buyUsd": 5097.430246002654,
+     "sellUsd": 5040.226190362272,
+     "trades": 20
+    },
+    {
+     "wallet": "FBkWM9rkHJG3WgqP7DYk7831FRUTVLvabnQCZpgJdThu",
+     "buyUsd": 4790.112519433442,
+     "sellUsd": 4748.53615723851,
+     "trades": 22
+    },
+    {
+     "wallet": "DYc8RMT6P1sqvrngR1nTA6sKbzjJoqLJveio5Xw1Hgta",
+     "buyUsd": 3870.010080713636,
+     "sellUsd": 3741.864021343207,
+     "trades": 16
+    },
+    {
+     "wallet": "5NFkCtQqgcpX7Cssao2eLBYiUBh84vFsdEPgqoBLP4bL",
+     "buyUsd": 3797.178645740725,
+     "sellUsd": 3681.086508547822,
+     "trades": 16
+    },
+    {
+     "wallet": "7nn6q482KvMa9xQiCJuGzcJ1nJUfFSxFz7fDdXbkfYDx",
+     "buyUsd": 3657.9690361488574,
+     "sellUsd": 3539.2756923517763,
+     "trades": 18
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "2JK9svgAVfsjJyLG1exS6yL7YoMCeDPx3mp4fBqnESxJ",
+   "name": "Punch / SOL",
+   "baseSymbol": "Punch",
+   "baseTokenAddress": "S9eDa6BudczRhb7UXwNTogrynodWhGqnjQmixFYHBDH",
+   "dex": "pumpswap",
+   "volume24hUsd": 7486076.88658028,
+   "reserveUsd": 108048.9315,
+   "createdAt": "2026-12-11T17:31:05Z",
+   "label": "circular",
+   "circularShare": 1,
+   "top5Share": 0.43552225706065667,
+   "dustBuyShare": 0,
+   "activeWindows": 1,
+   "totalWindows": 6,
+   "sampledTrades": 300,
+   "sampledWallets": 16,
+   "usedLatestTrades": false,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "AYousyf25uLshzYhtbABTuB82f3uo4c1WPyu3ZBeHDbS",
+     "buyUsd": 5572.554750908948,
+     "sellUsd": 5564.668217816639,
+     "trades": 28
+    },
+    {
+     "wallet": "6bkjMAybdRwfDrji6pVEgxk4K6VQig23mrmLmAjYRkXw",
+     "buyUsd": 4634.590140750939,
+     "sellUsd": 4615.952185175644,
+     "trades": 27
+    },
+    {
+     "wallet": "aNDnz3AQ9ZoNijzpUoRqyNEm2RmveHcnvqi7sJqEUNz",
+     "buyUsd": 4228.96573345746,
+     "sellUsd": 4192.103461408983,
+     "trades": 21
+    },
+    {
+     "wallet": "GYQ4pvK8qp99irXBZaLzDuaMk8pgX647rGC8Xc3Xxstn",
+     "buyUsd": 4098.514473214723,
+     "sellUsd": 4092.8597685751774,
+     "trades": 20
+    },
+    {
+     "wallet": "9mF8HSUPnsRCv5DQkk2YWWApURwHz54ny91z2hQjq6tu",
+     "buyUsd": 3793.5586697892213,
+     "sellUsd": 3748.4307016081875,
+     "trades": 22
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "2p2sdeeZzaEieDqeaJ9tYXN6PMiWF5WAsrZbcsioAPzC",
+   "name": "CALYPSO / SOL",
+   "baseSymbol": "CALYPSO",
+   "baseTokenAddress": "SCeiPSxwiTTist4WBDKrbaL96MsciHGVioKBQYNsxXX",
+   "dex": "pumpswap",
+   "volume24hUsd": 7482048.29104004,
+   "reserveUsd": 0.000566075290128923,
+   "createdAt": "2026-12-11T20:34:12Z",
+   "label": "circular",
+   "circularShare": 0.9978351745069902,
+   "top5Share": 0.7770080464963,
+   "dustBuyShare": 0,
+   "activeWindows": 0,
+   "totalWindows": 6,
+   "sampledTrades": 300,
+   "sampledWallets": 21,
+   "usedLatestTrades": true,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "64ZLZh8e4qE8iyPpbTjYmKtRnMrwiH3MVmb5Cj6MPLpb",
+     "buyUsd": 8691.007293822848,
+     "sellUsd": 8675.475520987658,
+     "trades": 56
+    },
+    {
+     "wallet": "FnVaruFZQuA437mdw8gWd3fGdzUYjYoUyUqJGxwEvrT8",
+     "buyUsd": 6142.155817002536,
+     "sellUsd": 6451.864070784836,
+     "trades": 41
+    },
+    {
+     "wallet": "AELS5jj4ncS3CzQntQr1jvJSuR4HgWCvH8WBG2ZDCNQ",
+     "buyUsd": 6168.200615442263,
+     "sellUsd": 6157.300885042138,
+     "trades": 40
+    },
+    {
+     "wallet": "7oBgvbr6LahFt9VonzdoKHfHD8wsiPr2mXf1GxqD7gQK",
+     "buyUsd": 5903.04180288959,
+     "sellUsd": 5892.604862891613,
+     "trades": 38
+    },
+    {
+     "wallet": "5NDT78NoA6YPR93xzCrRGzo4BWnRXirpFmVzfhicYiYN",
+     "buyUsd": 4975.100661434242,
+     "sellUsd": 4966.130246251828,
+     "trades": 32
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "FnfBF6E5kC8oVXuUyqw9z1MMtVo3u8r59cR4AXbHBtXe",
+   "name": "TWO / SOL",
+   "baseSymbol": "TWO",
+   "baseTokenAddress": "64TeNZW3UakjA8a5cf6HY2TCJm1mDz98fV9RetQzmLYe",
+   "dex": "raydium-clmm",
+   "volume24hUsd": 7158547.65563518,
+   "reserveUsd": 11729686.7464,
+   "createdAt": "2026-12-11T04:54:00Z",
+   "label": "circular",
+   "circularShare": 0.9983636048664806,
+   "top5Share": 0.9999952983235236,
+   "dustBuyShare": 0.7161290322580646,
+   "activeWindows": 1,
+   "totalWindows": 6,
+   "sampledTrades": 203,
+   "sampledWallets": 115,
+   "usedLatestTrades": false,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "gZjvqEawFmBAhcKQiKEimJGAf5ajzxVMiUx4k76H1Xm",
+     "buyUsd": 3579608.6216730815,
+     "sellUsd": 3567224.8214153526,
+     "trades": 87
+    },
+    {
+     "wallet": "E4Cqj5tywrfmqw7KAqN8Qf1ACQdoppSRSRahQdacKyv2",
+     "buyUsd": 0,
+     "sellUsd": 11565.731679271055,
+     "trades": 1
+    },
+    {
+     "wallet": "projjosVCPQH49d5em7VYS7fJZzaqKixqKtus7yk416",
+     "buyUsd": 0,
+     "sellUsd": 85.70755138532787,
+     "trades": 2
+    },
+    {
+     "wallet": "FundHfY8oo8J9KYGyfXFFuQCHe7Z1VBNmsj84eMcdYs4",
+     "buyUsd": 0,
+     "sellUsd": 28.537575472372172,
+     "trades": 2
+    },
+    {
+     "wallet": "8axReoYZiccuEBJG8594QuvJXno2TutTobAFmZWxBvyN",
+     "buyUsd": 0.5785655022046801,
+     "sellUsd": 0,
+     "trades": 1
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "3GotFwPJz53pW2tgkGYY4XyKvPzYqceb4f9mXttuEqV1",
+   "name": "MOONCAT / SOL",
+   "baseSymbol": "MOONCAT",
+   "baseTokenAddress": "vEasPVJKDffuqbUReucuebREoBnJnEZF8PSVy4vFaAC",
+   "dex": "pumpswap",
+   "volume24hUsd": 7133818.73915783,
+   "reserveUsd": 0.0173,
+   "createdAt": "2026-12-11T04:24:43Z",
+   "label": "circular",
+   "circularShare": 0.9995673605300394,
+   "top5Share": 0.5508904630715249,
+   "dustBuyShare": 0.41624365482233505,
+   "activeWindows": 1,
+   "totalWindows": 6,
+   "sampledTrades": 300,
+   "sampledWallets": 93,
+   "usedLatestTrades": false,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "5AyKASxcDzK6xrRZN4Qkwdz4qSvfgLGtKWaZiMpdgG5B",
+     "buyUsd": 7959.7516941895365,
+     "sellUsd": 7921.576906110769,
+     "trades": 25
+    },
+    {
+     "wallet": "8gCJXuEPBzm6BZ1TUmTZvKeJN9piWe7JXzuVtBXsKFY5",
+     "buyUsd": 7952.81129312112,
+     "sellUsd": 7917.7672940469465,
+     "trades": 25
+    },
+    {
+     "wallet": "FUgWnuCfLPpqBemW1D7UhHtRgPiajowkUdbbvN6BuMg4",
+     "buyUsd": 7306.253551565612,
+     "sellUsd": 7268.76471899917,
+     "trades": 24
+    },
+    {
+     "wallet": "4yvHayzEM9CzZMQQ4va2EseYaCzFqUpM8bdhxxSn2JBB",
+     "buyUsd": 7299.774928691494,
+     "sellUsd": 7263.894121881252,
+     "trades": 23
+    },
+    {
+     "wallet": "5GEqksvxB7T6Y35eRjZzUzrpDT2ptKXQjJGgx7vhEBqY",
+     "buyUsd": 6630.029937014504,
+     "sellUsd": 7259.024066459328,
+     "trades": 22
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "HfKD7QEWWdnzqQhXPbdHQLjzqF4BjvthJkfny5ZWTg3A",
+   "name": "MOONCAT / SOL",
+   "baseSymbol": "MOONCAT",
+   "baseTokenAddress": "CUWh1whgbfdJpLAQ8YEskRqonQ3FhuEDJp2LKcrxDkg",
+   "dex": "pumpswap",
+   "volume24hUsd": 6922427.44838689,
+   "reserveUsd": 2.5863,
+   "createdAt": "2026-12-11T01:11:49Z",
+   "label": "circular",
+   "circularShare": 0.9998469834628236,
+   "top5Share": 0.6097520400175441,
+   "dustBuyShare": 0.4158415841584158,
+   "activeWindows": 1,
+   "totalWindows": 6,
+   "sampledTrades": 300,
+   "sampledWallets": 100,
+   "usedLatestTrades": false,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "F2CnV1AGbEeqCKXuARBokRX2MdFH7ThAeXQh7xe85Cus",
+     "buyUsd": 7455.334840689119,
+     "sellUsd": 7445.458906925412,
+     "trades": 34
+    },
+    {
+     "wallet": "EHrufHfkgfYLTSbgmCsJqQEdaE7rR7QEAhB5Jv5CB82f",
+     "buyUsd": 5713.228460401058,
+     "sellUsd": 5688.535179329058,
+     "trades": 28
+    },
+    {
+     "wallet": "CbiyBm8iUpNSTPxE2DTN64NATRkKDnUs5jxaYw9j7kDT",
+     "buyUsd": 5179.923317804401,
+     "sellUsd": 5480.531369684073,
+     "trades": 24
+    },
+    {
+     "wallet": "AKG8pZDbBe4w2MDbiHvtfbJsea383uY7UfdhcrJq31df",
+     "buyUsd": 4742.8555694357265,
+     "sellUsd": 4695.048027110779,
+     "trades": 25
+    },
+    {
+     "wallet": "5NDT78NoA6YPR93xzCrRGzo4BWnRXirpFmVzfhicYiYN",
+     "buyUsd": 4141.840291336646,
+     "sellUsd": 4136.585795760494,
+     "trades": 18
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "6US1ZDYKr5QSTgFQdLB7zE5duYaF3vWGAkXKaVRbnVEZ",
+   "name": "QuantBULL / SOL",
+   "baseSymbol": "QuantBULL",
+   "baseTokenAddress": "KSEJKLJyzVeLF3kadnwLV1WfTodRpofgYCJuoGwfk3w",
+   "dex": "pumpswap",
+   "volume24hUsd": 6742545.91383685,
+   "reserveUsd": 110158.4393,
+   "createdAt": "2026-12-11T00:59:16Z",
+   "label": "circular",
+   "circularShare": 0.999990411824443,
+   "top5Share": 0.44982111871132324,
+   "dustBuyShare": 0.21666666666666667,
+   "activeWindows": 1,
+   "totalWindows": 6,
+   "sampledTrades": 300,
+   "sampledWallets": 54,
+   "usedLatestTrades": false,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "HAtba15nJXMjUANet41pH3K1PqNh91QrDgJXhqyxPHhm",
+     "buyUsd": 5045.447902443595,
+     "sellUsd": 5029.765531117674,
+     "trades": 23
+    },
+    {
+     "wallet": "J7GXoBT4HWUtqxPt61fQjt3A9AsDHcwW1XoGSyXNVrtd",
+     "buyUsd": 4917.049068764578,
+     "sellUsd": 4892.411193962602,
+     "trades": 26
+    },
+    {
+     "wallet": "8oymkuxV9pUYFd44Umywg3a7YyptGng9HDL2aYpASCy5",
+     "buyUsd": 4781.1599576844665,
+     "sellUsd": 4753.532850414512,
+     "trades": 28
+    },
+    {
+     "wallet": "8bcAhi1D5rs2wLpS4XwG4dBbCx1q1zahXPEZqqQrfjiv",
+     "buyUsd": 4394.3734830751155,
+     "sellUsd": 4367.407269012555,
+     "trades": 20
+    },
+    {
+     "wallet": "DJpm4hjBazxmPChywUmRKnjRJjsd47irL6oKbVNLzkus",
+     "buyUsd": 4251.029847073299,
+     "sellUsd": 4233.6346692800125,
+     "trades": 21
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "78yxrk6JQB5n6cHXKcB5bf19ogXYryu6gvk6i2EFYu45",
+   "name": "ZBCN / SOL",
+   "baseSymbol": "ZBCN",
+   "baseTokenAddress": "FR5XLQvP6UzNZNqinH7g246ofDKhx3bUYJZjJpJ49kfy",
+   "dex": "pumpswap",
+   "volume24hUsd": 6652326.84478954,
+   "reserveUsd": 0.00114196187407835,
+   "createdAt": "2026-12-11T04:10:36Z",
+   "label": "circular",
+   "circularShare": 1,
+   "top5Share": 0.3602101355436666,
+   "dustBuyShare": 0,
+   "activeWindows": 1,
+   "totalWindows": 6,
+   "sampledTrades": 300,
+   "sampledWallets": 20,
+   "usedLatestTrades": false,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "61SRpgELX4N8rJ9a7Bpwk8xkAJayFwfPb5KXH7KxYc1T",
+     "buyUsd": 5215.184708358182,
+     "sellUsd": 5184.495364667564,
+     "trades": 22
+    },
+    {
+     "wallet": "3nbZ38nAxaLeZnuNmamY9XDJcc9TbwJX4W6qZ5ig3N7R",
+     "buyUsd": 4724.888665917814,
+     "sellUsd": 4644.716292954092,
+     "trades": 20
+    },
+    {
+     "wallet": "F3tCuz2Nq6XxYPm9sTCc5gRCMTr3vV4QpfJTaj9Ffimy",
+     "buyUsd": 4346.88036887189,
+     "sellUsd": 4213.000310432023,
+     "trades": 20
+    },
+    {
+     "wallet": "Ag5AEdVrN6jfXwRbejBfiUpDPbzqLADHXq3A37JiE4qt",
+     "buyUsd": 4128.572673341048,
+     "sellUsd": 4149.1265637233655,
+     "trades": 20
+    },
+    {
+     "wallet": "3USmyNh92u36JKi9fiKADhDkqhSkqDX1VwhoeFhPEVtP",
+     "buyUsd": 3500.664842477103,
+     "sellUsd": 3547.735031958961,
+     "trades": 14
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "7uqrmUYf3naPMxwaeW4y4zBBWnhMCaifX4v42L7NsPe6",
+   "name": "NBR / SOL",
+   "baseSymbol": "NBR",
+   "baseTokenAddress": "B5w8CeBZNa4tWX7ynX9RJA2d4DAgtPywbodRPVCmrP6o",
+   "dex": "pumpswap",
+   "volume24hUsd": 6620420.30295261,
+   "reserveUsd": 0.0691,
+   "createdAt": "2026-12-11T06:03:39Z",
+   "label": "circular",
+   "circularShare": 0.9996581664980781,
+   "top5Share": 0.5257232518424225,
+   "dustBuyShare": 0.05625,
+   "activeWindows": 0,
+   "totalWindows": 6,
+   "sampledTrades": 300,
+   "sampledWallets": 21,
+   "usedLatestTrades": true,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "AnHxSLCELb3mjNJPQAJ9kjPzQPiFyoxG4KeigdE731aR",
+     "buyUsd": 9933.459150758801,
+     "sellUsd": 9897.948833628814,
+     "trades": 31
+    },
+    {
+     "wallet": "DehTjPyihjWG5qjw61o5qZiyCrshDDKsfkqK3CynB6fH",
+     "buyUsd": 9280.70902609977,
+     "sellUsd": 9236.385797644447,
+     "trades": 30
+    },
+    {
+     "wallet": "CZ62juHrJcfJJCqyYyGSMtnRSxjmWfjRfxpDTBdMH4op",
+     "buyUsd": 9277.148199579458,
+     "sellUsd": 9232.283498248944,
+     "trades": 29
+    },
+    {
+     "wallet": "9cVj5YRAN2dZKocgpgVExQQpm3UzMTHzfgTtJHXhP5cS",
+     "buyUsd": 9262.694104137936,
+     "sellUsd": 9245.909818745507,
+     "trades": 29
+    },
+    {
+     "wallet": "EEjZVyhDvFeFNmuzJQFfrPaSoNB8YP4QecUtzBMTDAZ3",
+     "buyUsd": 9281.426164928935,
+     "sellUsd": 9226.926149871348,
+     "trades": 30
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "6ZaHmcBYYLWx9o9AXN5DvVKuh7RpuqRuoSdLxLmmKgd3",
+   "name": "Pingu / SOL",
+   "baseSymbol": "Pingu",
+   "baseTokenAddress": "D2MvGfzqMSNUkUtQYp3yQewB3V8ZEPFdWQ6Cd59q3ZaM",
+   "dex": "pumpswap",
+   "volume24hUsd": 6608484.07185263,
+   "reserveUsd": 0.001134172554,
+   "createdAt": "2026-12-11T12:58:56Z",
+   "label": "circular",
+   "circularShare": 1,
+   "top5Share": 0.3853914402070274,
+   "dustBuyShare": 0,
+   "activeWindows": 1,
+   "totalWindows": 6,
+   "sampledTrades": 300,
+   "sampledWallets": 20,
+   "usedLatestTrades": false,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "61SRpgELX4N8rJ9a7Bpwk8xkAJayFwfPb5KXH7KxYc1T",
+     "buyUsd": 6070.460341471764,
+     "sellUsd": 6025.561437854384,
+     "trades": 24
+    },
+    {
+     "wallet": "7mmYMzf32PgLCFR8SwfMduouU1caNGKMgfx5aytQ5riF",
+     "buyUsd": 4798.946983593438,
+     "sellUsd": 4751.740836717755,
+     "trades": 26
+    },
+    {
+     "wallet": "7LhJmg2cgMzQFZRnq5bFEZoLQrn1pjxXzgb31X4jLcy2",
+     "buyUsd": 4230.762035616815,
+     "sellUsd": 4282.750206626134,
+     "trades": 18
+    },
+    {
+     "wallet": "5NFkCtQqgcpX7Cssao2eLBYiUBh84vFsdEPgqoBLP4bL",
+     "buyUsd": 4144.593179694647,
+     "sellUsd": 4195.564489646411,
+     "trades": 20
+    },
+    {
+     "wallet": "5TJKfEcbKXvvM1QeYFFqYvpH45ZUnTSuX8jR4sZexFAv",
+     "buyUsd": 4113.143923428313,
+     "sellUsd": 3977.3518297266173,
+     "trades": 18
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "HY35H4U49caXBQwdJn6g4u97Wi8sjyx6jw3zxxcxRY3E",
+   "name": "UOF / SOL",
+   "baseSymbol": "UOF",
+   "baseTokenAddress": "5eA4nva4U2vvSBnoGzne5RvQxbQfAQ8SrajcsGSQRMrH",
+   "dex": "pumpswap",
+   "volume24hUsd": 6592969.36430881,
+   "reserveUsd": 0.00136079646,
+   "createdAt": "2026-12-11T13:06:34Z",
+   "label": "circular",
+   "circularShare": 0.9999755699865722,
+   "top5Share": 0.6093797419680955,
+   "dustBuyShare": 0.4898989898989899,
+   "activeWindows": 1,
+   "totalWindows": 6,
+   "sampledTrades": 300,
+   "sampledWallets": 107,
+   "usedLatestTrades": false,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "9cVj5YRAN2dZKocgpgVExQQpm3UzMTHzfgTtJHXhP5cS",
+     "buyUsd": 7429.898819066024,
+     "sellUsd": 7438.888184544821,
+     "trades": 26
+    },
+    {
+     "wallet": "EEjZVyhDvFeFNmuzJQFfrPaSoNB8YP4QecUtzBMTDAZ3",
+     "buyUsd": 7377.401180840853,
+     "sellUsd": 7459.39006030108,
+     "trades": 26
+    },
+    {
+     "wallet": "AnHxSLCELb3mjNJPQAJ9kjPzQPiFyoxG4KeigdE731aR",
+     "buyUsd": 6913.982797789097,
+     "sellUsd": 6846.405609534311,
+     "trades": 26
+    },
+    {
+     "wallet": "C9dAssBazApiVCuSCovpRQVJLemPXLSvKoYbM9yes6X1",
+     "buyUsd": 5580.346718673827,
+     "sellUsd": 6126.8473344616405,
+     "trades": 23
+    },
+    {
+     "wallet": "5vEyom5xpBSL3EqVpDow4ZBM9rLiYC9wg1mthViJtbyg",
+     "buyUsd": 5614.223769667079,
+     "sellUsd": 5522.653652092592,
+     "trades": 22
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "6BasCCM1ysNoxk1xYTh8cinXZKoCYsMnQzHqVf7rywLR",
+   "name": "MOONCAT / SOL",
+   "baseSymbol": "MOONCAT",
+   "baseTokenAddress": "QrrPFUEtVZ3AWRFxZNgkbMmvQoyjEjcwGzq5gHvZmXF",
+   "dex": "pumpswap",
+   "volume24hUsd": 6488730.61081994,
+   "reserveUsd": 108801.444,
+   "createdAt": "2026-12-11T03:15:13Z",
+   "label": "circular",
+   "circularShare": 1,
+   "top5Share": 0.4012498309562171,
+   "dustBuyShare": 0,
+   "activeWindows": 0,
+   "totalWindows": 6,
+   "sampledTrades": 300,
+   "sampledWallets": 21,
+   "usedLatestTrades": true,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "J7yiCf8aSNTaim9VbcdcbqYdwsC36whCNQq43Ejmrjmd",
+     "buyUsd": 5952.261029627252,
+     "sellUsd": 5945.856740207888,
+     "trades": 22
+    },
+    {
+     "wallet": "GYQ4pvK8qp99irXBZaLzDuaMk8pgX647rGC8Xc3Xxstn",
+     "buyUsd": 5016.013373982146,
+     "sellUsd": 5009.613941151927,
+     "trades": 22
+    },
+    {
+     "wallet": "6QLdcA9D84wGMquuJvBhArxWxj6i3zepaRGzKNrJzum2",
+     "buyUsd": 4713.040738375623,
+     "sellUsd": 4687.441392304037,
+     "trades": 22
+    },
+    {
+     "wallet": "Auqh7KD6HiApBQE14Qhmz7o5eYudcUDxyq5R1TycF728",
+     "buyUsd": 4392.570503397674,
+     "sellUsd": 4358.497199552945,
+     "trades": 21
+    },
+    {
+     "wallet": "8dGqboEYRNCT23wxkvEbrAFre7FkyJXhSp66ESESvdQs",
+     "buyUsd": 3899.2108117646867,
+     "sellUsd": 3893.9679941907903,
+     "trades": 18
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "7uxV6E9amBfeHQmuXPw2kAPHaLKosiZDzri6WyvmSWSH",
+   "name": "CALYPSO / SOL",
+   "baseSymbol": "CALYPSO",
+   "baseTokenAddress": "32jJbxLwEfN8TMNb6vAxMULJFHv9Cs2hrcvMPvW6UEUx",
+   "dex": "pumpswap",
+   "volume24hUsd": 6432804.16773765,
+   "reserveUsd": 0.0058,
+   "createdAt": "2026-12-11T21:23:38Z",
+   "label": "circular",
+   "circularShare": 1,
+   "top5Share": 0.5429563310209568,
+   "dustBuyShare": 0,
+   "activeWindows": 0,
+   "totalWindows": 6,
+   "sampledTrades": 300,
+   "sampledWallets": 10,
+   "usedLatestTrades": true,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "3Az9cZ6AmJom4nV6fGfsCxSnQGRjxZYQHXUBd1p5sQMx",
+     "buyUsd": 9490.246406619002,
+     "sellUsd": 9432.973491831499,
+     "trades": 34
+    },
+    {
+     "wallet": "6vUe82XtYHwXiEnM6qwVGEQTTff5ZBQP5m2xDFpoELVA",
+     "buyUsd": 9424.33950728481,
+     "sellUsd": 9403.218674238407,
+     "trades": 32
+    },
+    {
+     "wallet": "D9S4FeubJGWvJXwvJwYvjT4VWGoN2Fp6x9kGS8i4XWXk",
+     "buyUsd": 9410.362564168114,
+     "sellUsd": 9378.886071185934,
+     "trades": 32
+    },
+    {
+     "wallet": "3L8iLKnVr8229J8CfqoKYde8H3TeUJuMnZr45UZSKKXW",
+     "buyUsd": 9339.720676646184,
+     "sellUsd": 9315.85530111444,
+     "trades": 32
+    },
+    {
+     "wallet": "EX5to5JrvTHNDh3QSNSatKKZJzxgZL9hPF5Avhp317W2",
+     "buyUsd": 8871.998692341554,
+     "sellUsd": 8772.351580864075,
+     "trades": 32
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "5u3YtYW7h8o8LRN8eiFsrPj8Fdqqzy9fLaUXM1GFNcC1",
+   "name": "TENEO / SOL",
+   "baseSymbol": "TENEO",
+   "baseTokenAddress": "AiFhTggrea4Fj39P7NPR4e3n8KfZAixqngWhCmZoDpY",
+   "dex": "pumpswap",
+   "volume24hUsd": 6351019.86337161,
+   "reserveUsd": 0.00120009778773732,
+   "createdAt": "2026-12-11T07:43:43Z",
+   "label": "circular",
+   "circularShare": 0.9999999768647054,
+   "top5Share": 0.4656496429048176,
+   "dustBuyShare": 0.006211180124223602,
+   "activeWindows": 1,
+   "totalWindows": 6,
+   "sampledTrades": 300,
+   "sampledWallets": 20,
+   "usedLatestTrades": false,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "JDZUV8hDRBVvPjHkwMdXbrweUxikUeiqcXpQbJTStsBo",
+     "buyUsd": 7235.428242128417,
+     "sellUsd": 6168.415463136472,
+     "trades": 36
+    },
+    {
+     "wallet": "56mkuSw7tgA6wsNNGtxngnc36VejNUAT5NKFQxRHM1Wi",
+     "buyUsd": 5096.789032142348,
+     "sellUsd": 4730.383036693769,
+     "trades": 26
+    },
+    {
+     "wallet": "ByxNnQKmL46nw9KbNv8w2zWdvC4fk4n6VZbfgVqJThQN",
+     "buyUsd": 4216.4775199791775,
+     "sellUsd": 3906.561881461707,
+     "trades": 24
+    },
+    {
+     "wallet": "7Nw5GoHXsMwm89p1Ew1XNPxczkGLJPSwC5CErVAG97d2",
+     "buyUsd": 4041.546888375966,
+     "sellUsd": 3870.9167026098003,
+     "trades": 22
+    },
+    {
+     "wallet": "9zoVNJLLfUEhjjJwZwWURAjbRjs8M9MN4Exv8y587fA3",
+     "buyUsd": 3240.8999967574136,
+     "sellUsd": 3490.5649366104444,
+     "trades": 22
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "3quWykix7mKqZ9WvreG6nrG433qAqUWL46YquLnmQLYJ",
+   "name": "MOONCAT / SOL",
+   "baseSymbol": "MOONCAT",
+   "baseTokenAddress": "FPXkkUfNdWKjRssCcC64C7QJuiTZVrhcCn59K8ijzH5",
+   "dex": "pumpswap",
+   "volume24hUsd": 6286866.92428331,
+   "reserveUsd": 14.5381,
+   "createdAt": "2026-12-11T03:46:01Z",
+   "label": "circular",
+   "circularShare": 1,
+   "top5Share": 0.48902607715417395,
+   "dustBuyShare": 0,
+   "activeWindows": 1,
+   "totalWindows": 6,
+   "sampledTrades": 300,
+   "sampledWallets": 21,
+   "usedLatestTrades": false,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "64ZLZh8e4qE8iyPpbTjYmKtRnMrwiH3MVmb5Cj6MPLpb",
+     "buyUsd": 7448.91723719121,
+     "sellUsd": 7386.6861288465625,
+     "trades": 40
+    },
+    {
+     "wallet": "4qiV4oqt7v8ENfBJt5j9LbFJD3Y5qs33E6MLLAgqM8rq",
+     "buyUsd": 5956.446616605322,
+     "sellUsd": 5908.132740361814,
+     "trades": 37
+    },
+    {
+     "wallet": "ADHGPWrvCg3YyyGmBwqFNJtzQdzgnP5mmE7MT2ZYWi4Q",
+     "buyUsd": 5136.072764663811,
+     "sellUsd": 5105.066647136368,
+     "trades": 23
+    },
+    {
+     "wallet": "4ZcGDDxGG1R4KLYbrkc5dLHFrmpppyW4GHexYR3ADKDN",
+     "buyUsd": 4695.3593181157985,
+     "sellUsd": 4700.502639754514,
+     "trades": 27
+    },
+    {
+     "wallet": "9uXF9XYwhcpVA5uQV9jYi1VxgFwQbqSBRb1zPHYVutWe",
+     "buyUsd": 3592.032358352404,
+     "sellUsd": 3585.92039419253,
+     "trades": 22
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "BGPqC288fyXgeGFHR41gWFRMesfQsVEswa99vVJ4to8e",
+   "name": "PUNCH / SOL",
+   "baseSymbol": "PUNCH",
+   "baseTokenAddress": "Hr7iP9DTvTk5XT1Hkj3CmCMEthKmc26FMEGTAGYbUQHG",
+   "dex": "pumpswap",
+   "volume24hUsd": 6213720.866372,
+   "reserveUsd": 0.0002944769411,
+   "createdAt": "2026-12-11T10:57:25Z",
+   "label": "circular",
+   "circularShare": 1,
+   "top5Share": 0.28460638891876616,
+   "dustBuyShare": 0,
+   "activeWindows": 0,
+   "totalWindows": 6,
+   "sampledTrades": 300,
+   "sampledWallets": 20,
+   "usedLatestTrades": true,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "GeeZiHN9eq7S5ooJHVvLudRmkmZA6Sfyaa17bLsZFfJ",
+     "buyUsd": 3849.766345966809,
+     "sellUsd": 3845.2781788161146,
+     "trades": 19
+    },
+    {
+     "wallet": "3rTaywXuFiwyM7pzbMwgb3UsRpQLSYE1riDRCb2c2DBK",
+     "buyUsd": 3312.9488451290463,
+     "sellUsd": 3290.247353771165,
+     "trades": 17
+    },
+    {
+     "wallet": "7969jLnmY8CJy6rZwjRtNx1S16cra49V5eGs15V7im9Q",
+     "buyUsd": 3311.1573748613005,
+     "sellUsd": 3290.1150933966214,
+     "trades": 17
+    },
+    {
+     "wallet": "Lfus7bFmAZMEfC12zQ9bA3kHkEMfLCKfohyJQseVcEC",
+     "buyUsd": 3309.340338012065,
+     "sellUsd": 3289.8516768363534,
+     "trades": 17
+    },
+    {
+     "wallet": "9SFRvgymk5F2vsy9M725ntzhqtSfgpgSG4pmFHKbP7Y6",
+     "buyUsd": 3218.3775726900312,
+     "sellUsd": 3195.4257565754565,
+     "trades": 15
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "FKf9idvALq9JUERae8KFwpckCukUB8epqqe1SpThsWYy",
+   "name": "MONERO / USDC",
+   "baseSymbol": "MONERO",
+   "baseTokenAddress": "FsxctzyfiFoHLjGkmew1is5grrBexeY5NHMnSFbL78UV",
+   "dex": "raydium-clmm",
+   "volume24hUsd": 6173935.22673633,
+   "reserveUsd": 806757236.5052,
+   "createdAt": "2026-12-09T18:20:57Z",
+   "label": "circular",
+   "circularShare": 0.9954137686120385,
+   "top5Share": 0.9999988230696932,
+   "dustBuyShare": 0.551622418879056,
+   "activeWindows": 6,
+   "totalWindows": 6,
+   "sampledTrades": 490,
+   "sampledWallets": 192,
+   "usedLatestTrades": false,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "mtu6HonjTi2R9F1oBKQ1xFHu4AhV7KNALeZX3ka8cY8",
+     "buyUsd": 2169229.250092414,
+     "sellUsd": 2184519.8032453316,
+     "trades": 275
+    },
+    {
+     "wallet": "UifAnEfK86G2fcAWMKZGWJjZWBAqXQ1SEkkmhf6UDkP",
+     "buyUsd": 20055.49667229173,
+     "sellUsd": 0,
+     "trades": 2
+    },
+    {
+     "wallet": "HRGdwQHabkeCs4E7KYmwZFYbAmgSKTcHAG6AignXqiY4",
+     "buyUsd": 116.05688956229648,
+     "sellUsd": 116.0350961734626,
+     "trades": 12
+    },
+    {
+     "wallet": "BwW79CqZC7xVAbxgDcf9xzryDe4gHtMnQfo7s49D6n6e",
+     "buyUsd": 29.173744987961435,
+     "sellUsd": 29.159877834453983,
+     "trades": 12
+    },
+    {
+     "wallet": "73QAWUZgg5N4DXGozB5raPKyXva7MZwpGvwzKwKnpaGx",
+     "buyUsd": 1.0254804954072008,
+     "sellUsd": 1.025139435315495,
+     "trades": 2
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "ANURCMe3HxGurGa7FdbHDzVA2oVQbd4Gky2kSYKFmU9e",
+   "name": "QBTC / SOL",
+   "baseSymbol": "QBTC",
+   "baseTokenAddress": "Kb6wDfBUcZDnCXnUN4cEqAJ2zyX8stMPnZLBJdbvh6J",
+   "dex": "pumpswap",
+   "volume24hUsd": 6172457.60459824,
+   "reserveUsd": 0.0115,
+   "createdAt": "2026-12-11T05:22:48Z",
+   "label": "circular",
+   "circularShare": 0.999988486201641,
+   "top5Share": 0.44618068713892617,
+   "dustBuyShare": 0.24175824175824176,
+   "activeWindows": 1,
+   "totalWindows": 6,
+   "sampledTrades": 300,
+   "sampledWallets": 60,
+   "usedLatestTrades": false,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "F2d8JziZdLqaSRTbsENjieFigbtd7fWPvaRnQk3W7dmh",
+     "buyUsd": 5233.6008643303585,
+     "sellUsd": 5201.02814559517,
+     "trades": 24
+    },
+    {
+     "wallet": "7Nw5GoHXsMwm89p1Ew1XNPxczkGLJPSwC5CErVAG97d2",
+     "buyUsd": 4976.2126823564695,
+     "sellUsd": 4969.866457452959,
+     "trades": 22
+    },
+    {
+     "wallet": "F5bcBd8NKmksgzWZ4uEnBTuVjNKNwPXHYY9jRkCVxFeo",
+     "buyUsd": 4693.079544430105,
+     "sellUsd": 4644.281421988365,
+     "trades": 23
+    },
+    {
+     "wallet": "ByxNnQKmL46nw9KbNv8w2zWdvC4fk4n6VZbfgVqJThQN",
+     "buyUsd": 4669.702202888394,
+     "sellUsd": 4644.220452242004,
+     "trades": 22
+    },
+    {
+     "wallet": "EEKzGGyhFVVuLkYyChjhrcBZUgeb7A2qye6eQJXmxQJs",
+     "buyUsd": 4441.6403981526155,
+     "sellUsd": 4412.064109915673,
+     "trades": 22
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "5bu4qsuxuZAdeUkmQHW1vyQvqJR6P5b45yz51RBXjmSy",
+   "name": "UOF / SOL",
+   "baseSymbol": "UOF",
+   "baseTokenAddress": "LQDkmCNGNGNcFwYMZRYVHowjUeJfxLjU1P9LAxBEx5L",
+   "dex": "pumpswap",
+   "volume24hUsd": 6170028.48970749,
+   "reserveUsd": 104926.4771,
+   "createdAt": "2026-12-11T22:07:56Z",
+   "label": "circular",
+   "circularShare": 1,
+   "top5Share": 0.3491980518995101,
+   "dustBuyShare": 0,
+   "activeWindows": 0,
+   "totalWindows": 6,
+   "sampledTrades": 300,
+   "sampledWallets": 21,
+   "usedLatestTrades": true,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "AYousyf25uLshzYhtbABTuB82f3uo4c1WPyu3ZBeHDbS",
+     "buyUsd": 4545.794615177377,
+     "sellUsd": 4537.766331926108,
+     "trades": 28
+    },
+    {
+     "wallet": "CdCdUKHhaiymySzLnaEWpmxTpJ9z5PWtWjTMtvmUQNzy",
+     "buyUsd": 4303.269170040908,
+     "sellUsd": 4287.418502053846,
+     "trades": 19
+    },
+    {
+     "wallet": "Auqh7KD6HiApBQE14Qhmz7o5eYudcUDxyq5R1TycF728",
+     "buyUsd": 4163.332508073903,
+     "sellUsd": 4157.597709602958,
+     "trades": 20
+    },
+    {
+     "wallet": "FbcYzjyJ6XiVSjK8bXu5sX9q27RQ9XrShB43m8XgQRFa",
+     "buyUsd": 3609.757551561181,
+     "sellUsd": 3604.5956253830623,
+     "trades": 18
+    },
+    {
+     "wallet": "aNDnz3AQ9ZoNijzpUoRqyNEm2RmveHcnvqi7sJqEUNz",
+     "buyUsd": 3384.8529695536304,
+     "sellUsd": 3361.451992073732,
+     "trades": 20
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "B2tjQYNxMoGTAyFUnxcxThSHECz3wwCwAd2iA3oKeVJL",
+   "name": "Punch / SOL",
+   "baseSymbol": "Punch",
+   "baseTokenAddress": "MJv876ygrGTs9qqQTkjaYGhBB5i9Xi2G4Qg6UfRXQyS",
+   "dex": "pumpswap",
+   "volume24hUsd": 6111458.91433807,
+   "reserveUsd": 0.000953323324,
+   "createdAt": "2026-12-11T16:08:47Z",
+   "label": "circular",
+   "circularShare": 0.9964337589239967,
+   "top5Share": 0.5890861575376238,
+   "dustBuyShare": 0,
+   "activeWindows": 0,
+   "totalWindows": 6,
+   "sampledTrades": 300,
+   "sampledWallets": 19,
+   "usedLatestTrades": true,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "7z3mDZbkZQGQntkdkvUnjyS3rrPDJSMi34us6C3ps5Bq",
+     "buyUsd": 5477.317413044692,
+     "sellUsd": 5467.651821900669,
+     "trades": 36
+    },
+    {
+     "wallet": "CH1uCRLFEeuYVCZxwJN9mLYC9pGmufSXadoMRF9zF44W",
+     "buyUsd": 4295.304289515049,
+     "sellUsd": 4287.7147492622225,
+     "trades": 28
+    },
+    {
+     "wallet": "BurtnNR3p51op1Le3yWDZBKxJJF5X6FyhsYhS89tH8XW",
+     "buyUsd": 3521.0406927995323,
+     "sellUsd": 3399.4001501521147,
+     "trades": 34
+    },
+    {
+     "wallet": "G6dTr1C8TMZAUqNuqduDukos3ibGTLN3Jn5gjGSEnvud",
+     "buyUsd": 3127.3774560125134,
+     "sellUsd": 3040.389509030021,
+     "trades": 28
+    },
+    {
+     "wallet": "CdCdUKHhaiymySzLnaEWpmxTpJ9z5PWtWjTMtvmUQNzy",
+     "buyUsd": 3038.3653309062424,
+     "sellUsd": 3032.996775622979,
+     "trades": 20
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "5pRny19K3p6mSU1QNvcp8ouheqnexjXUXysDUpuUwBUC",
+   "name": "FOOL / SOL",
+   "baseSymbol": "FOOL",
+   "baseTokenAddress": "5Zj51zdhLX1Qox75oj149pZErGMpA4P1D2yqD2uDfChf",
+   "dex": "pumpswap",
+   "volume24hUsd": 6111262.65349252,
+   "reserveUsd": 0.0058,
+   "createdAt": "2026-12-11T17:01:43Z",
+   "label": "circular",
+   "circularShare": 1,
+   "top5Share": 0.40778038559855445,
+   "dustBuyShare": 0,
+   "activeWindows": 0,
+   "totalWindows": 6,
+   "sampledTrades": 300,
+   "sampledWallets": 18,
+   "usedLatestTrades": true,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "HAtba15nJXMjUANet41pH3K1PqNh91QrDgJXhqyxPHhm",
+     "buyUsd": 4211.46233691917,
+     "sellUsd": 4174.90632775399,
+     "trades": 29
+    },
+    {
+     "wallet": "8bcAhi1D5rs2wLpS4XwG4dBbCx1q1zahXPEZqqQrfjiv",
+     "buyUsd": 4200.637633886745,
+     "sellUsd": 4175.132762689037,
+     "trades": 28
+    },
+    {
+     "wallet": "8qSB7qtATkRZYGTX87vc47tEWqWVh9wRLBdm1QojWWxa",
+     "buyUsd": 3558.1515231864337,
+     "sellUsd": 3532.335933465174,
+     "trades": 24
+    },
+    {
+     "wallet": "8oymkuxV9pUYFd44Umywg3a7YyptGng9HDL2aYpASCy5",
+     "buyUsd": 3142.581595939662,
+     "sellUsd": 3088.456668659083,
+     "trades": 23
+    },
+    {
+     "wallet": "DJpm4hjBazxmPChywUmRKnjRJjsd47irL6oKbVNLzkus",
+     "buyUsd": 2925.4447330048915,
+     "sellUsd": 2890.9125770983883,
+     "trades": 21
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "7wKXdQX3EoP72H7SnqSJJpMKkFgv5tGE4sLM6SZJwo1n",
+   "name": "UOF / SOL",
+   "baseSymbol": "UOF",
+   "baseTokenAddress": "51UGPd9sRiqaugFvpLRjMqjjaXe1EYgJSP9gWzC3RnW2",
+   "dex": "pumpswap",
+   "volume24hUsd": 6026194.16532862,
+   "reserveUsd": 203.5527,
+   "createdAt": "2026-12-11T19:37:33Z",
+   "label": "circular",
+   "circularShare": 0.999985878019372,
+   "top5Share": 0.549815072126604,
+   "dustBuyShare": 0.46153846153846156,
+   "activeWindows": 1,
+   "totalWindows": 6,
+   "sampledTrades": 300,
+   "sampledWallets": 100,
+   "usedLatestTrades": false,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "5vEyom5xpBSL3EqVpDow4ZBM9rLiYC9wg1mthViJtbyg",
+     "buyUsd": 6800.113954898911,
+     "sellUsd": 6735.739512770836,
+     "trades": 26
+    },
+    {
+     "wallet": "EEjZVyhDvFeFNmuzJQFfrPaSoNB8YP4QecUtzBMTDAZ3",
+     "buyUsd": 6188.497664728784,
+     "sellUsd": 6146.205480107787,
+     "trades": 24
+    },
+    {
+     "wallet": "DcLFKXP1yAKSk5tdr68GBMoVzg3P2ymivtrEHPVuwNeG",
+     "buyUsd": 6180.452030934235,
+     "sellUsd": 6121.0261610936195,
+     "trades": 24
+    },
+    {
+     "wallet": "9cVj5YRAN2dZKocgpgVExQQpm3UzMTHzfgTtJHXhP5cS",
+     "buyUsd": 6029.060007275168,
+     "sellUsd": 5971.659065936899,
+     "trades": 22
+    },
+    {
+     "wallet": "C9dAssBazApiVCuSCovpRQVJLemPXLSvKoYbM9yes6X1",
+     "buyUsd": 5987.146966939348,
+     "sellUsd": 5927.311516654481,
+     "trades": 22
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "3PJrvMmYTQ5g1rYpMmDykCFQE7NUHR82G8yCtmtvY4ne",
+   "name": "UOF / SOL",
+   "baseSymbol": "UOF",
+   "baseTokenAddress": "7bfofcmkE5oUGJo2ogC9fsjjsxVvGQWuksSWHae2UDBc",
+   "dex": "pumpswap",
+   "volume24hUsd": 5997736.55115752,
+   "reserveUsd": 118317.4105,
+   "createdAt": "2026-12-11T18:27:53Z",
+   "label": "circular",
+   "circularShare": 0.9999866042028346,
+   "top5Share": 0.5763371317742098,
+   "dustBuyShare": 0.45595854922279794,
+   "activeWindows": 1,
+   "totalWindows": 6,
+   "sampledTrades": 300,
+   "sampledWallets": 99,
+   "usedLatestTrades": false,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "AnHxSLCELb3mjNJPQAJ9kjPzQPiFyoxG4KeigdE731aR",
+     "buyUsd": 7335.239041994488,
+     "sellUsd": 7256.942380881483,
+     "trades": 26
+    },
+    {
+     "wallet": "DehTjPyihjWG5qjw61o5qZiyCrshDDKsfkqK3CynB6fH",
+     "buyUsd": 7218.1042945109175,
+     "sellUsd": 7161.4903850003275,
+     "trades": 24
+    },
+    {
+     "wallet": "DcLFKXP1yAKSk5tdr68GBMoVzg3P2ymivtrEHPVuwNeG",
+     "buyUsd": 6795.669469678923,
+     "sellUsd": 6813.545499919655,
+     "trades": 26
+    },
+    {
+     "wallet": "5vEyom5xpBSL3EqVpDow4ZBM9rLiYC9wg1mthViJtbyg",
+     "buyUsd": 6025.499276771569,
+     "sellUsd": 6007.454883724165,
+     "trades": 22
+    },
+    {
+     "wallet": "C9dAssBazApiVCuSCovpRQVJLemPXLSvKoYbM9yes6X1",
+     "buyUsd": 5989.157300235455,
+     "sellUsd": 6028.679387991738,
+     "trades": 22
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "5pcSA39WPCbbbU1b2Ff4GEgNJBiyBg8vGD8xgLSW8cTe",
+   "name": "MOONCAT / SOL",
+   "baseSymbol": "MOONCAT",
+   "baseTokenAddress": "9Y5s5EokBSVdS2LHASZBHgi4GmM21E7SuXmS9zZzRjZ5",
+   "dex": "pumpswap",
+   "volume24hUsd": 5984844.54483408,
+   "reserveUsd": 99360.5076,
+   "createdAt": "2026-12-11T23:32:43Z",
+   "label": "circular",
+   "circularShare": 1,
+   "top5Share": 0.5513443808097114,
+   "dustBuyShare": 0,
+   "activeWindows": 1,
+   "totalWindows": 6,
+   "sampledTrades": 300,
+   "sampledWallets": 10,
+   "usedLatestTrades": false,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "6uJbeyyNMqd9dKJckj8xm4FZ24grrqUzg6pwR3M3a8jp",
+     "buyUsd": 10774.963542509102,
+     "sellUsd": 10705.932199819847,
+     "trades": 36
+    },
+    {
+     "wallet": "6vUe82XtYHwXiEnM6qwVGEQTTff5ZBQP5m2xDFpoELVA",
+     "buyUsd": 9036.237378635686,
+     "sellUsd": 9006.018178487799,
+     "trades": 34
+    },
+    {
+     "wallet": "2RgYFC3Tr2KGfPTW6fHw9hDTn8xL9HJxTJ14edh638xj",
+     "buyUsd": 8949.993017656663,
+     "sellUsd": 8870.697157819688,
+     "trades": 32
+    },
+    {
+     "wallet": "675gVTtQKTsjsTqcvhZW8MUQknCv8xjZh24ZrC8XYsVh",
+     "buyUsd": 8894.058550466525,
+     "sellUsd": 8865.618591681427,
+     "trades": 32
+    },
+    {
+     "wallet": "EX5to5JrvTHNDh3QSNSatKKZJzxgZL9hPF5Avhp317W2",
+     "buyUsd": 8836.87205387139,
+     "sellUsd": 8798.884562877785,
+     "trades": 30
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "44B23HG42bxhEPVqc5TJWdhGLi7W876gdE1koxJh9dyu",
+   "name": "CALYPSO / SOL",
+   "baseSymbol": "CALYPSO",
+   "baseTokenAddress": "GTEcCNM3mUhRx4GtMtd8x1zLmaFrxma1rRF64YjacADT",
+   "dex": "pumpswap",
+   "volume24hUsd": 5971509.6099748,
+   "reserveUsd": 0.023,
+   "createdAt": "2026-12-11T22:00:59Z",
+   "label": "circular",
+   "circularShare": 1,
+   "top5Share": 0.3088787701421227,
+   "dustBuyShare": 0,
+   "activeWindows": 0,
+   "totalWindows": 6,
+   "sampledTrades": 300,
+   "sampledWallets": 20,
+   "usedLatestTrades": true,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "9WHsxjuyGtJKb367jzbMRTupbJazwbuTQuKTfQPmYzhJ",
+     "buyUsd": 3864.9766022625954,
+     "sellUsd": 3829.8658134037255,
+     "trades": 20
+    },
+    {
+     "wallet": "4KZASj39MvDsCBRwaexKFfRccWVbBu8HvPKqWesQKRX8",
+     "buyUsd": 3528.1411105086063,
+     "sellUsd": 3829.3674967853867,
+     "trades": 18
+    },
+    {
+     "wallet": "7969jLnmY8CJy6rZwjRtNx1S16cra49V5eGs15V7im9Q",
+     "buyUsd": 3610.812221971737,
+     "sellUsd": 3600.493348971087,
+     "trades": 18
+    },
+    {
+     "wallet": "3ExiwcHYSR64Az5wxUgdEVjpqbaFtLdoDeuLHqKwFnm9",
+     "buyUsd": 3527.53204703792,
+     "sellUsd": 3505.9722283833503,
+     "trades": 17
+    },
+    {
+     "wallet": "J14px7u3f5LeA7zULNCTP33FMSFAVNVaMrAympooAZbj",
+     "buyUsd": 3526.1884397046847,
+     "sellUsd": 3505.6109075676727,
+     "trades": 17
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "Gmj7Ard5C9mzF23y2udyxu3bBDYiAQtsFwYXUuG1ipRx",
+   "name": "AU79 / SOL",
+   "baseSymbol": "AU79",
+   "baseTokenAddress": "D8vhxfcexJU4anTwya5vNRbaaTqaaN7JeyXUUoKZKKbF",
+   "dex": "pumpswap",
+   "volume24hUsd": 5948589.56048756,
+   "reserveUsd": 9.4064,
+   "createdAt": "2026-12-11T18:45:39Z",
+   "label": "circular",
+   "circularShare": 0.9999999776000428,
+   "top5Share": 0.5949797100679548,
+   "dustBuyShare": 0,
+   "activeWindows": 2,
+   "totalWindows": 6,
+   "sampledTrades": 301,
+   "sampledWallets": 11,
+   "usedLatestTrades": false,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "5XDhYm6budugBRSvZWqc7yJPEBekWPh7vyK1thLV6fbk",
+     "buyUsd": 10809.776369475689,
+     "sellUsd": 10781.195193938554,
+     "trades": 40
+    },
+    {
+     "wallet": "5NFkCtQqgcpX7Cssao2eLBYiUBh84vFsdEPgqoBLP4bL",
+     "buyUsd": 10356.100221907653,
+     "sellUsd": 10246.234275698514,
+     "trades": 40
+    },
+    {
+     "wallet": "7LhJmg2cgMzQFZRnq5bFEZoLQrn1pjxXzgb31X4jLcy2",
+     "buyUsd": 9331.729546389712,
+     "sellUsd": 9252.197386868442,
+     "trades": 38
+    },
+    {
+     "wallet": "2mGjNnueeWGStYXcC75oREobLama68euyErJK1UvbCz5",
+     "buyUsd": 7918.37335430132,
+     "sellUsd": 7858.16988954773,
+     "trades": 30
+    },
+    {
+     "wallet": "3nbZ38nAxaLeZnuNmamY9XDJcc9TbwJX4W6qZ5ig3N7R",
+     "buyUsd": 7657.850881454583,
+     "sellUsd": 7637.413834092096,
+     "trades": 26
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "9RhkLMz452vxKBjPfngqJKYfoxuHsT9yyfpE6NXoXJL3",
+   "name": "Punch / SOL",
+   "baseSymbol": "Punch",
+   "baseTokenAddress": "D7MLhm95rPN4bzz5FESC8c1oEX4ZzVqHAQNePhM1JDT",
+   "dex": "pumpswap",
+   "volume24hUsd": 5930534.89346542,
+   "reserveUsd": 0.000686891296985566,
+   "createdAt": "2026-12-11T09:50:39Z",
+   "label": "circular",
+   "circularShare": 1,
+   "top5Share": 0.40435325702817665,
+   "dustBuyShare": 0,
+   "activeWindows": 0,
+   "totalWindows": 6,
+   "sampledTrades": 300,
+   "sampledWallets": 17,
+   "usedLatestTrades": true,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "J7yiCf8aSNTaim9VbcdcbqYdwsC36whCNQq43Ejmrjmd",
+     "buyUsd": 3922.6993877944933,
+     "sellUsd": 3896.3735954974213,
+     "trades": 26
+    },
+    {
+     "wallet": "9mF8HSUPnsRCv5DQkk2YWWApURwHz54ny91z2hQjq6tu",
+     "buyUsd": 3922.0097314265186,
+     "sellUsd": 3895.7695753633916,
+     "trades": 26
+    },
+    {
+     "wallet": "7z3mDZbkZQGQntkdkvUnjyS3rrPDJSMi34us6C3ps5Bq",
+     "buyUsd": 3596.775082842075,
+     "sellUsd": 3570.987145650994,
+     "trades": 24
+    },
+    {
+     "wallet": "Auqh7KD6HiApBQE14Qhmz7o5eYudcUDxyq5R1TycF728",
+     "buyUsd": 3587.868514493391,
+     "sellUsd": 3571.7078053389855,
+     "trades": 23
+    },
+    {
+     "wallet": "AYousyf25uLshzYhtbABTuB82f3uo4c1WPyu3ZBeHDbS",
+     "buyUsd": 3586.6022433406256,
+     "sellUsd": 3570.7263180150676,
+     "trades": 23
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "551ndLL2p4DTNwnSNo7sQL15jYEnwAKgNwdNA2JJoTtF",
+   "name": "MOONCAT / SOL",
+   "baseSymbol": "MOONCAT",
+   "baseTokenAddress": "BuiQoF8BSTBuNgPrtkWztWsDh5dksjJNAvZXr3WbKN4m",
+   "dex": "pumpswap",
+   "volume24hUsd": 5926862.41181343,
+   "reserveUsd": 0.00022787600068019,
+   "createdAt": "2026-12-11T01:23:58Z",
+   "label": "circular",
+   "circularShare": 0.999987439575644,
+   "top5Share": 0.5608023744072316,
+   "dustBuyShare": 0.4536082474226804,
+   "activeWindows": 1,
+   "totalWindows": 6,
+   "sampledTrades": 300,
+   "sampledWallets": 98,
+   "usedLatestTrades": false,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "6vUe82XtYHwXiEnM6qwVGEQTTff5ZBQP5m2xDFpoELVA",
+     "buyUsd": 8213.516168705462,
+     "sellUsd": 8185.085043955533,
+     "trades": 28
+    },
+    {
+     "wallet": "CnrsgSJ9Do1KyDaXLaBMiHij3UU5qjuZifahxsB4ztDd",
+     "buyUsd": 7492.684792394891,
+     "sellUsd": 7445.598168116774,
+     "trades": 24
+    },
+    {
+     "wallet": "675gVTtQKTsjsTqcvhZW8MUQknCv8xjZh24ZrC8XYsVh",
+     "buyUsd": 6280.175037293455,
+     "sellUsd": 6187.78888616302,
+     "trades": 22
+    },
+    {
+     "wallet": "2RgYFC3Tr2KGfPTW6fHw9hDTn8xL9HJxTJ14edh638xj",
+     "buyUsd": 6241.142760223739,
+     "sellUsd": 6225.308990526246,
+     "trades": 22
+    },
+    {
+     "wallet": "62R3eWTqKo1DpUvduX55LLqZ9TkCHk7SQ5MzeVktCEvU",
+     "buyUsd": 6286.256923469344,
+     "sellUsd": 6176.422711359723,
+     "trades": 22
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "D8LhtBCpJFeo9LL3PEx7aFKCuamVazxoAaMNs6mowCFS",
+   "name": "OPENSEA / SOL",
+   "baseSymbol": "OPENSEA",
+   "baseTokenAddress": "5JHkDhFvwLJCEtu6CayVT4JFTzFNWuSjueHL3TFG88vk",
+   "dex": "pumpswap",
+   "volume24hUsd": 5894753.68504932,
+   "reserveUsd": 0.023,
+   "createdAt": "2026-12-11T16:00:36Z",
+   "label": "circular",
+   "circularShare": 1,
+   "top5Share": 0.320524865740918,
+   "dustBuyShare": 0,
+   "activeWindows": 0,
+   "totalWindows": 6,
+   "sampledTrades": 300,
+   "sampledWallets": 20,
+   "usedLatestTrades": true,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "M5mXFPJwJxCjWgxNCCoS2wKxJw1h4hXxjAixARUxhEK",
+     "buyUsd": 4381.793482865862,
+     "sellUsd": 4361.378323166295,
+     "trades": 21
+    },
+    {
+     "wallet": "Lfus7bFmAZMEfC12zQ9bA3kHkEMfLCKfohyJQseVcEC",
+     "buyUsd": 3847.212154627461,
+     "sellUsd": 3811.5406266311893,
+     "trades": 20
+    },
+    {
+     "wallet": "F6mhLtD6nW24atf2oC1v2NqMgJiUTJ2VeovQ4ks56KZ",
+     "buyUsd": 3836.2638042339554,
+     "sellUsd": 3811.9413188568487,
+     "trades": 19
+    },
+    {
+     "wallet": "58wH8KSBp2ArsZR1kD64Q39th9vGhqfceKTTU1YP54RY",
+     "buyUsd": 3833.4544270309375,
+     "sellUsd": 3811.2190578625145,
+     "trades": 19
+    },
+    {
+     "wallet": "H5fi9FJ9k14jWWEp7CDun1unVWgSXLwzkcRcUpu38ssH",
+     "buyUsd": 3735.6583594897716,
+     "sellUsd": 3716.6829339643887,
+     "trades": 17
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "EiQLQcFe3N3EzC8mjmeDkbpCcJQGb6L1UMxGs9Kh2E2d",
+   "name": "CALYPSO / SOL",
+   "baseSymbol": "CALYPSO",
+   "baseTokenAddress": "PLLL31MuMMnbryti6YM7ctiNCZBGWZyX5eBcsuVJy3s",
+   "dex": "pumpswap",
+   "volume24hUsd": 5857462.90448353,
+   "reserveUsd": 0.0115,
+   "createdAt": "2026-12-11T21:04:29Z",
+   "label": "circular",
+   "circularShare": 0.9999999334250592,
+   "top5Share": 0.4388162964605384,
+   "dustBuyShare": 0.011976047904191617,
+   "activeWindows": 0,
+   "totalWindows": 6,
+   "sampledTrades": 300,
+   "sampledWallets": 22,
+   "usedLatestTrades": true,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "7hdVqQtTckXCHAYq7nxnXyiLCkJH7QfoRWVbLwb1R79R",
+     "buyUsd": 6182.437984519907,
+     "sellUsd": 6133.0570488532485,
+     "trades": 42
+    },
+    {
+     "wallet": "8qSB7qtATkRZYGTX87vc47tEWqWVh9wRLBdm1QojWWxa",
+     "buyUsd": 3909.4708996296167,
+     "sellUsd": 3874.4661304640535,
+     "trades": 27
+    },
+    {
+     "wallet": "J7GXoBT4HWUtqxPt61fQjt3A9AsDHcwW1XoGSyXNVrtd",
+     "buyUsd": 3095.3184268664627,
+     "sellUsd": 3080.359622178057,
+     "trades": 19
+    },
+    {
+     "wallet": "EhE7vxaYfoT5RAELUiZZtp3TGNUyQ2A4fnA7JH8hQRGj",
+     "buyUsd": 2929.67466599769,
+     "sellUsd": 2905.354927477409,
+     "trades": 20
+    },
+    {
+     "wallet": "3rcg3ncgrLzw5c1yX8TH1u9bnFvLYZDsH5yKyReQA9Sb",
+     "buyUsd": 2607.2813357345462,
+     "sellUsd": 2904.995923851686,
+     "trades": 19
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "4if1ufczpdpggcD7d31Be68peaWpTRwLC4i7jtKGSK2q",
+   "name": "Minechy / SOL",
+   "baseSymbol": "Minechy",
+   "baseTokenAddress": "NrPge2jNJzbG36VWDKekazhx8ri6wt7CRpMox9QyrgW",
+   "dex": "pumpswap",
+   "volume24hUsd": 5798746.42992095,
+   "reserveUsd": 0.000399703443,
+   "createdAt": "2026-12-11T04:55:22Z",
+   "label": "circular",
+   "circularShare": 1,
+   "top5Share": 0.5537354646913943,
+   "dustBuyShare": 0,
+   "activeWindows": 1,
+   "totalWindows": 6,
+   "sampledTrades": 300,
+   "sampledWallets": 21,
+   "usedLatestTrades": false,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "HhHjM5YEwCjk5wnMpGxGZTdPyTmMVjerW93Gwqmo8UsG",
+     "buyUsd": 5891.442930680537,
+     "sellUsd": 5647.533257788232,
+     "trades": 35
+    },
+    {
+     "wallet": "AYousyf25uLshzYhtbABTuB82f3uo4c1WPyu3ZBeHDbS",
+     "buyUsd": 5374.610031865842,
+     "sellUsd": 5575.7925792582855,
+     "trades": 30
+    },
+    {
+     "wallet": "Auqh7KD6HiApBQE14Qhmz7o5eYudcUDxyq5R1TycF728",
+     "buyUsd": 5540.800535345086,
+     "sellUsd": 5373.739783274952,
+     "trades": 30
+    },
+    {
+     "wallet": "7z3mDZbkZQGQntkdkvUnjyS3rrPDJSMi34us6C3ps5Bq",
+     "buyUsd": 5504.289546509076,
+     "sellUsd": 5262.647466715304,
+     "trades": 30
+    },
+    {
+     "wallet": "J7yiCf8aSNTaim9VbcdcbqYdwsC36whCNQq43Ejmrjmd",
+     "buyUsd": 5273.303482926713,
+     "sellUsd": 5229.477046437254,
+     "trades": 29
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "2TAgfogn8JRwwTnsGKUa6WUT5Xdv1iMEzfEDMor68X9C",
+   "name": "ZEC / SOL",
+   "baseSymbol": "ZEC",
+   "baseTokenAddress": "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS",
+   "dex": "orca",
+   "volume24hUsd": 5778023.6600592,
+   "reserveUsd": 2785181.9531,
+   "createdAt": "2026-05-09T02:35:31Z",
+   "label": "organic",
+   "circularShare": 0.39918580917935165,
+   "top5Share": 0.5459477400392089,
+   "dustBuyShare": 0.039764359351988215,
+   "activeWindows": 6,
+   "totalWindows": 6,
+   "sampledTrades": 1762,
+   "sampledWallets": 185,
+   "usedLatestTrades": false,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "HYe4vSaEGqQKnDrxWDrk3o5H2gznv7qtij5G6NNG8WHd",
+     "buyUsd": 70163.06219448341,
+     "sellUsd": 55249.47339567003,
+     "trades": 210
+    },
+    {
+     "wallet": "FkaLnX17cXZGyeu3kZGdHCNdFMJJzBrPPYVvd18B3MZp",
+     "buyUsd": 69616.92646297211,
+     "sellUsd": 51160.89554930091,
+     "trades": 145
+    },
+    {
+     "wallet": "FpEj6zGEnWdZED83ifuFzmu8rWmz4xwVTvLXVxRYfuT9",
+     "buyUsd": 23832.42413454417,
+     "sellUsd": 41725.06911316535,
+     "trades": 158
+    },
+    {
+     "wallet": "HiMomvku1FajUW4mc33wudNg6vjaSVEwZhcv7DXGJmjH",
+     "buyUsd": 9030.66212442903,
+     "sellUsd": 26564.651902775644,
+     "trades": 63
+    },
+    {
+     "wallet": "4XBqViD1XYF1qHrErrsXBzDrCapvP9fEFX4LPjXZi9YU",
+     "buyUsd": 8641.404827250886,
+     "sellUsd": 17441.86106677279,
+     "trades": 57
+    }
+   ],
+   "jupiterOrganicScore": 95.31090184795738,
+   "jupiterOrganicLabel": "high"
+  },
+  {
+   "address": "VvvUAtveWSpH7Eo9EGb4MDkJwtUqyuS3hs5d4ugLyH1",
+   "name": "AU79 / SOL",
+   "baseSymbol": "AU79",
+   "baseTokenAddress": "HQ4nrpDGvhgQPHwePYshTk6jkDgo3FBZkdUzYCAzE9A",
+   "dex": "pumpswap",
+   "volume24hUsd": 5776749.00480007,
+   "reserveUsd": 0.0002890287498,
+   "createdAt": "2026-12-11T18:22:25Z",
+   "label": "circular",
+   "circularShare": 1,
+   "top5Share": 0.5691382573569292,
+   "dustBuyShare": 0,
+   "activeWindows": 1,
+   "totalWindows": 6,
+   "sampledTrades": 300,
+   "sampledWallets": 18,
+   "usedLatestTrades": false,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "EHrufHfkgfYLTSbgmCsJqQEdaE7rR7QEAhB5Jv5CB82f",
+     "buyUsd": 9878.686799831656,
+     "sellUsd": 9832.501493878017,
+     "trades": 47
+    },
+    {
+     "wallet": "ADHGPWrvCg3YyyGmBwqFNJtzQdzgnP5mmE7MT2ZYWi4Q",
+     "buyUsd": 8119.701667124378,
+     "sellUsd": 8110.726175657089,
+     "trades": 34
+    },
+    {
+     "wallet": "7oBgvbr6LahFt9VonzdoKHfHD8wsiPr2mXf1GxqD7gQK",
+     "buyUsd": 5972.267937786483,
+     "sellUsd": 5936.639310520755,
+     "trades": 30
+    },
+    {
+     "wallet": "5NDT78NoA6YPR93xzCrRGzo4BWnRXirpFmVzfhicYiYN",
+     "buyUsd": 5852.4076552835895,
+     "sellUsd": 5839.299907112606,
+     "trades": 25
+    },
+    {
+     "wallet": "9G8Ptpt53mJ6mgQtdAFmJu7BUnnWMbQxwjPvTLGGzHAu",
+     "buyUsd": 4972.196520498081,
+     "sellUsd": 4944.203420286434,
+     "trades": 26
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "AidSQRfDZh8JNbgrxetxyetoYxGnAFwexhbZnG8Zfpu6",
+   "name": "Anthropic / SOL",
+   "baseSymbol": "Anthropic",
+   "baseTokenAddress": "F5VrwCiHHHN1vvAK6DNytjUaepEFL7mHyDy9tFqcuQp",
+   "dex": "pumpswap",
+   "volume24hUsd": 5766538.15869296,
+   "reserveUsd": 0.0058,
+   "createdAt": "2026-12-11T11:17:22Z",
+   "label": "circular",
+   "circularShare": 0.9999999347704742,
+   "top5Share": 0.4978281462497241,
+   "dustBuyShare": 0.012195121951219513,
+   "activeWindows": 0,
+   "totalWindows": 6,
+   "sampledTrades": 300,
+   "sampledWallets": 18,
+   "usedLatestTrades": true,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "JDZUV8hDRBVvPjHkwMdXbrweUxikUeiqcXpQbJTStsBo",
+     "buyUsd": 5544.233392261413,
+     "sellUsd": 5505.556526219446,
+     "trades": 36
+    },
+    {
+     "wallet": "BunbFPjxMzHXHuyEGZY5Knxfib78Q3EPdo44yNLRoobg",
+     "buyUsd": 4905.54969740405,
+     "sellUsd": 4858.073479825374,
+     "trades": 33
+    },
+    {
+     "wallet": "9zoVNJLLfUEhjjJwZwWURAjbRjs8M9MN4Exv8y587fA3",
+     "buyUsd": 3924.8368408201495,
+     "sellUsd": 3886.36043828819,
+     "trades": 26
+    },
+    {
+     "wallet": "F6BjAmxS6LEh9kk7ra5R1M4N6tN48L17QQkvvA4quU32",
+     "buyUsd": 3924.9842940216745,
+     "sellUsd": 3886.18614436128,
+     "trades": 26
+    },
+    {
+     "wallet": "Ggxam8jFyg84gPWs7Yb9NuzCR5tRuE1UruYKDNqhGXkB",
+     "buyUsd": 3599.2295392286724,
+     "sellUsd": 3562.1720395290804,
+     "trades": 24
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "3rphn98dzWbckCVxjqF5zwqtDTrRyHLjeudUsX5fAba5",
+   "name": "GTAVI / SOL",
+   "baseSymbol": "GTAVI",
+   "baseTokenAddress": "5Xm28BjGaiPU4TQyarvXa9Zb4inWQYjWehLcwZFgb27o",
+   "dex": "pumpswap",
+   "volume24hUsd": 5731924.82996142,
+   "reserveUsd": 0.000482136507828076,
+   "createdAt": "2026-12-11T10:09:48Z",
+   "label": "circular",
+   "circularShare": 1,
+   "top5Share": 0.5744584287646546,
+   "dustBuyShare": 0,
+   "activeWindows": 0,
+   "totalWindows": 6,
+   "sampledTrades": 300,
+   "sampledWallets": 10,
+   "usedLatestTrades": true,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "6uJbeyyNMqd9dKJckj8xm4FZ24grrqUzg6pwR3M3a8jp",
+     "buyUsd": 10890.849472902613,
+     "sellUsd": 10866.506182721992,
+     "trades": 38
+    },
+    {
+     "wallet": "D9S4FeubJGWvJXwvJwYvjT4VWGoN2Fp6x9kGS8i4XWXk",
+     "buyUsd": 10340.343071507423,
+     "sellUsd": 10304.45454669709,
+     "trades": 38
+    },
+    {
+     "wallet": "675gVTtQKTsjsTqcvhZW8MUQknCv8xjZh24ZrC8XYsVh",
+     "buyUsd": 9562.431870931438,
+     "sellUsd": 9508.835301936564,
+     "trades": 34
+    },
+    {
+     "wallet": "EX5to5JrvTHNDh3QSNSatKKZJzxgZL9hPF5Avhp317W2",
+     "buyUsd": 8929.887518893527,
+     "sellUsd": 8907.903100705824,
+     "trades": 32
+    },
+    {
+     "wallet": "3Az9cZ6AmJom4nV6fGfsCxSnQGRjxZYQHXUBd1p5sQMx",
+     "buyUsd": 8273.810148437558,
+     "sellUsd": 8234.889488055465,
+     "trades": 30
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "6bhegdPQ9aj7YGV9yhiBx3xTYSjkoPbWpt8GfAngDyvx",
+   "name": "BITPE / SOL",
+   "baseSymbol": "BITPE",
+   "baseTokenAddress": "FUXXzuLvMVhKKEwNkhDQeehRUVU1SHV845UHFcfMxnQ",
+   "dex": "pumpswap",
+   "volume24hUsd": 5698017.62523557,
+   "reserveUsd": 78.3448,
+   "createdAt": "2026-12-11T14:47:43Z",
+   "label": "circular",
+   "circularShare": 0.9999999430343032,
+   "top5Share": 0.47507733758446297,
+   "dustBuyShare": 0.0125,
+   "activeWindows": 0,
+   "totalWindows": 6,
+   "sampledTrades": 300,
+   "sampledWallets": 22,
+   "usedLatestTrades": true,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "Auqh7KD6HiApBQE14Qhmz7o5eYudcUDxyq5R1TycF728",
+     "buyUsd": 4820.804765670246,
+     "sellUsd": 4790.687941736521,
+     "trades": 32
+    },
+    {
+     "wallet": "G6dTr1C8TMZAUqNuqduDukos3ibGTLN3Jn5gjGSEnvud",
+     "buyUsd": 4497.964395369055,
+     "sellUsd": 4469.541896672114,
+     "trades": 30
+    },
+    {
+     "wallet": "CdCdUKHhaiymySzLnaEWpmxTpJ9z5PWtWjTMtvmUQNzy",
+     "buyUsd": 4178.961315652485,
+     "sellUsd": 4151.087932461865,
+     "trades": 28
+    },
+    {
+     "wallet": "HhHjM5YEwCjk5wnMpGxGZTdPyTmMVjerW93Gwqmo8UsG",
+     "buyUsd": 3861.1360362788955,
+     "sellUsd": 3833.2084611500413,
+     "trades": 26
+    },
+    {
+     "wallet": "J7yiCf8aSNTaim9VbcdcbqYdwsC36whCNQq43Ejmrjmd",
+     "buyUsd": 3859.016964136282,
+     "sellUsd": 3832.0679053390613,
+     "trades": 26
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "7NSttBpkQhC2FA7FAA7hgZJfReJuzceZcND3kEJtsDFP",
+   "name": "MOONCAT / SOL",
+   "baseSymbol": "MOONCAT",
+   "baseTokenAddress": "7PBFKPG8tZXyyrW58tWpWTLVSZbaLUqXp21D8c6qSKF",
+   "dex": "pumpswap",
+   "volume24hUsd": 5687700.21606924,
+   "reserveUsd": 1605.7848,
+   "createdAt": "2026-12-11T01:57:50Z",
+   "label": "circular",
+   "circularShare": 0.9998208494137635,
+   "top5Share": 0.3731567213137261,
+   "dustBuyShare": 0.06707317073170732,
+   "activeWindows": 1,
+   "totalWindows": 6,
+   "sampledTrades": 300,
+   "sampledWallets": 26,
+   "usedLatestTrades": true,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "G6dTr1C8TMZAUqNuqduDukos3ibGTLN3Jn5gjGSEnvud",
+     "buyUsd": 4761.717726360949,
+     "sellUsd": 4735.12560589741,
+     "trades": 24
+    },
+    {
+     "wallet": "3Tb4DBm1rhu1JDUy9nCuUJ9nouRKEEHQ7X675qaSkpQr",
+     "buyUsd": 4281.273537830145,
+     "sellUsd": 4274.93235462219,
+     "trades": 22
+    },
+    {
+     "wallet": "aNDnz3AQ9ZoNijzpUoRqyNEm2RmveHcnvqi7sJqEUNz",
+     "buyUsd": 3992.5596808195974,
+     "sellUsd": 3987.9593395221214,
+     "trades": 16
+    },
+    {
+     "wallet": "FbcYzjyJ6XiVSjK8bXu5sX9q27RQ9XrShB43m8XgQRFa",
+     "buyUsd": 3822.5276334162318,
+     "sellUsd": 3621.9139372573404,
+     "trades": 20
+    },
+    {
+     "wallet": "GYQ4pvK8qp99irXBZaLzDuaMk8pgX647rGC8Xc3Xxstn",
+     "buyUsd": 3644.9951708976914,
+     "sellUsd": 3622.373091540409,
+     "trades": 20
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "6fXSLm3MVmbMraLVrDHs4Gbkmy51VjUWAgNtcgRaTHhY",
+   "name": "HATCAT / SOL",
+   "baseSymbol": "HATCAT",
+   "baseTokenAddress": "6jtLF6X96NJjEkKsmi9T5nafbLtML3FeHHiVhuDzk88G",
+   "dex": "pumpswap",
+   "volume24hUsd": 5684160.23855337,
+   "reserveUsd": 0.0004403849813,
+   "createdAt": "2026-12-11T02:24:07Z",
+   "label": "circular",
+   "circularShare": 1,
+   "top5Share": 0.3100144814827168,
+   "dustBuyShare": 0,
+   "activeWindows": 0,
+   "totalWindows": 6,
+   "sampledTrades": 300,
+   "sampledWallets": 20,
+   "usedLatestTrades": true,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "CV4gafozgDfZohWLb6b4rZEEVfiRMo4Z3CfzkXngZPR9",
+     "buyUsd": 4131.810303564913,
+     "sellUsd": 4108.428332585286,
+     "trades": 19
+    },
+    {
+     "wallet": "5yM7ZW7hkVcafuiKyWHZUxb3j3bnVfXoAQ26xz4NkYnU",
+     "buyUsd": 4130.970362596995,
+     "sellUsd": 4108.267179601296,
+     "trades": 19
+    },
+    {
+     "wallet": "2AJayhZQpWXFEkBat2LAv5gqkBEFMfXMfsV9zyExJR2J",
+     "buyUsd": 4128.239773467907,
+     "sellUsd": 4108.79169181056,
+     "trades": 19
+    },
+    {
+     "wallet": "EyN35zqqegmbGdgNJBvd3248bJuVBHuGAk9LB65r1LzC",
+     "buyUsd": 3799.600044371608,
+     "sellUsd": 3780.11464526168,
+     "trades": 17
+    },
+    {
+     "wallet": "8hjeVX2213Ep2WAihKJjhCUSKCph2oUEFLmeBzqX18X7",
+     "buyUsd": 3576.9535210940917,
+     "sellUsd": 3548.5095069150816,
+     "trades": 18
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "2G6wmkpjePd3FuiQwX5LzytAuLxuyvAW5NRsTar1EJcD",
+   "name": "HATCAT / SOL",
+   "baseSymbol": "HATCAT",
+   "baseTokenAddress": "5JrKEoghxusx6nJ7ujzc77GJoZxAZ4Aaz3FTCdKYmgVc",
+   "dex": "pumpswap",
+   "volume24hUsd": 5635634.66011815,
+   "reserveUsd": 0.0003162785473,
+   "createdAt": "2026-12-11T01:01:08Z",
+   "label": "circular",
+   "circularShare": 0.9999940518670463,
+   "top5Share": 0.33465407900105565,
+   "dustBuyShare": 0.1977401129943503,
+   "activeWindows": 1,
+   "totalWindows": 6,
+   "sampledTrades": 300,
+   "sampledWallets": 55,
+   "usedLatestTrades": false,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "H3TQiRHNr5N6hi8ZrQ3w31HkfmxxAxgJWUAvgK1bioR3",
+     "buyUsd": 4491.19652216591,
+     "sellUsd": 4467.295595112748,
+     "trades": 21
+    },
+    {
+     "wallet": "EyN35zqqegmbGdgNJBvd3248bJuVBHuGAk9LB65r1LzC",
+     "buyUsd": 3595.4277654328516,
+     "sellUsd": 3574.1873840459416,
+     "trades": 17
+    },
+    {
+     "wallet": "4q1uAhqPThryq8bhWNQ6ZcKeJFWTFSdsAGfArncQLy8f",
+     "buyUsd": 3592.361419954004,
+     "sellUsd": 3572.900772094682,
+     "trades": 17
+    },
+    {
+     "wallet": "9ZYMMXvVPSfq6JdUjXBv9yCo1J1XbphPQMbWS5oDThJ",
+     "buyUsd": 3260.4176938223914,
+     "sellUsd": 3242.7274136953274,
+     "trades": 15
+    },
+    {
+     "wallet": "FguL6x7e8V9bcF9yY9Z1kDibaXntbTVcCNvEyP3RhRM2",
+     "buyUsd": 3026.8816305457685,
+     "sellUsd": 3009.972932046243,
+     "trades": 15
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  },
+  {
+   "address": "6RPsarMoSN5yZqhi8gVVBMUQ1bjGta6LdBbLTzhCjrXG",
+   "name": "Punch / SOL",
+   "baseSymbol": "Punch",
+   "baseTokenAddress": "AkF5WT1kYuEBsL1AH2euMqWrc5ZPfM2KiyPcZv3UbxH",
+   "dex": "pumpswap",
+   "volume24hUsd": 5577059.28400336,
+   "reserveUsd": 0.000457517699,
+   "createdAt": "2026-12-11T09:39:39Z",
+   "label": "circular",
+   "circularShare": 0.9995883599114302,
+   "top5Share": 0.5477499970209705,
+   "dustBuyShare": 0.36363636363636365,
+   "activeWindows": 1,
+   "totalWindows": 6,
+   "sampledTrades": 300,
+   "sampledWallets": 93,
+   "usedLatestTrades": false,
+   "lookalikeOf": null,
+   "topWallets": [
+    {
+     "wallet": "64ZLZh8e4qE8iyPpbTjYmKtRnMrwiH3MVmb5Cj6MPLpb",
+     "buyUsd": 5818.424791568146,
+     "sellUsd": 6134.527363685784,
+     "trades": 27
+    },
+    {
+     "wallet": "jx9PWT3PzRHuiksWcXpxdrVJseYT6i1psR2myFxfzKh",
+     "buyUsd": 5360.392413820665,
+     "sellUsd": 5352.945725606567,
+     "trades": 26
+    },
+    {
+     "wallet": "BPD9rZb6Jxmrm7cyHoDGuuHY2VggExv5yQom6So696aH",
+     "buyUsd": 3948.1476388498513,
+     "sellUsd": 3923.812207872724,
+     "trades": 22
+    },
+    {
+     "wallet": "9uXF9XYwhcpVA5uQV9jYi1VxgFwQbqSBRb1zPHYVutWe",
+     "buyUsd": 3725.9926584077357,
+     "sellUsd": 3695.6020555877276,
+     "trades": 23
+    },
+    {
+     "wallet": "F2CnV1AGbEeqCKXuARBokRX2MdFH7ThAeXQh7xe85Cus",
+     "buyUsd": 3615.566601715199,
+     "sellUsd": 3599.446113360442,
+     "trades": 19
+    }
+   ],
+   "jupiterOrganicScore": 0,
+   "jupiterOrganicLabel": "low"
+  }
+ ],
+ "fleets": [
+  {
+   "wallets": [
+    "HLDWZDHwvV67isL16VUYCD6Muw1HtKZbRvJ3Pib81QCN",
+    "3vNLWX2uehipPCuEbBRo6kM5yQrZLJtwegxGWgq1auYb",
+    "2obncdyCGmbwYmLgwpJayCfD53M1Zxg393rAaf1TbRBm",
+    "61KU5JDmSpZrAuREMBF1qCPVKpXWVd6DwB3mbQoGNCfH",
+    "AFuci4nvdMxsgZnZWYH6YfZFY6c56jbir821ir7vrUuK",
+    "2KWm3fv5Wrq5FQrA3nYyctNYNtPhGmppqNmPYRWeF8dk",
+    "6mHC7Z3Jf9Nqy4dRuzWq6UGeYuxdWkn7f9FKT3TNvYCa"
+   ],
+   "sharedTokenCount": 100,
+   "pools": [
+    "BJ998BdwvxqyEj5NdF6xhPV3P9TChCjn3YsSpHxmSnDy",
+    "5Fm6qKaQaWUVDRfFYcMMXiwXgUFwMhY6r6A67KqcBZ62",
+    "8RjK2Mz3vxG36eUK4nmWg5TC4Hs4eGxLNywRkvppkUWP"
+   ]
+  },
+  {
+   "wallets": [
+    "GeeZiHN9eq7S5ooJHVvLudRmkmZA6Sfyaa17bLsZFfJ",
+    "3rTaywXuFiwyM7pzbMwgb3UsRpQLSYE1riDRCb2c2DBK",
+    "9WHsxjuyGtJKb367jzbMRTupbJazwbuTQuKTfQPmYzhJ",
+    "3qTWMEhox5cMt3Aev2Wday6Jp5a1hiDbUsGsuc9LZQE3",
+    "9SFRvgymk5F2vsy9M725ntzhqtSfgpgSG4pmFHKbP7Y6",
+    "9FyuHYRq9AZRwpNWPzgnqSx19L3v1ivoaPvwWwXpPCN9"
+   ],
+   "sharedTokenCount": 172,
+   "pools": [
+    "14EZLkaPRJLTTfZMg6mQhwtgsfcRcJmEeJdDKkYqmV3d",
+    "2vjqUgaxvXBjw6oHcUQo1DivUrHiWQDunVqz9JndVtsf",
+    "8yLBE279H3gQ3vSANwvV4NXeYxGfwas3DpMLs9o6qmgB"
+   ]
+  },
+  {
+   "wallets": [
+    "FkTS994xMJSfVwY7h2gEPqqFNgm55K2pXUb9h1qMRrFQ",
+    "A2bYt885dyL1RhmP7b2X7s4vXwViaxrQ9cpraJucLGQ6",
+    "5GEqksvxB7T6Y35eRjZzUzrpDT2ptKXQjJGgx7vhEBqY",
+    "2zi3WUaMTdWXPnHV2g5eUutmdW38wreNxrojBivNTkTk",
+    "FUgWnuCfLPpqBemW1D7UhHtRgPiajowkUdbbvN6BuMg4",
+    "2S5iApfMpLibbZr8cjSCFotqG1XSxT5Ft1LL5UWdVAwF"
+   ],
+   "sharedTokenCount": 167,
+   "pools": [
+    "FSEAWuEJmwod6wdRknzBPdDMj9T5JQU2mvGFMb5E34YB",
+    "H1is29fABbdERX3SyRG19jMpZq1fGWe433xYL1pFnJuN"
+   ]
+  },
+  {
+   "wallets": [
+    "2SsykD3gooVegRjiKsLEYbW7oQEER5BPtNSNVAa9zwtF",
+    "AZZdoXarj2SPfUJFwVnLpVLPeGFbjEGPCWJREGzws2dz",
+    "CQjoMbAW5CC5f3V7mXxKFaCTomujQ4Bs11zXbjpLxiNH",
+    "2QS3GqxcU5EN7Bh7NifH4ahbJp11cBXNAt6AAdAdXV6u"
+   ],
+   "sharedTokenCount": 86,
+   "pools": [
+    "4P1nKjnW8enijMRD7r9ueJT4ZuKrfRddC7K5boqTdyUy",
+    "AWTq552WpXCJL6N8JyRozKZ2P9o3uNef4XeJooUPf684"
+   ]
+  }
+ ],
+ "established": {
+  "index": {
+   "day": "2026-12-12",
+   "poolsScored": 13,
+   "volumeUsd": 66756255.59901509,
+   "ghostIndex": 0.3137838390776871,
+   "circularPools": 0,
+   "circularVolumeUsd": 0,
+   "dustPools": 0,
+   "botDominatedPools": 4,
+   "organicPools": 9
+  },
+  "pools": [
+   {
+    "address": "3sN82C47zx48oT5DPmAqmo8Vjg1KUibWazDasKdUaeRK",
+    "name": "SLUSD / 92C",
+    "baseSymbol": "SLUSD",
+    "baseTokenAddress": "92B5Ubkm5JBVGQeEeMnrkmmL6NpAGAirUua62BWAhZyJ",
+    "dex": "meteora",
+    "volume24hUsd": 138988851.671025,
+    "reserveUsd": 552496836991.7723,
+    "createdAt": "2026-10-09T11:06:44Z",
+    "label": "insufficient_data",
+    "circularShare": 0,
+    "top5Share": 1,
+    "dustBuyShare": 0,
+    "activeWindows": 0,
+    "totalWindows": 6,
+    "sampledTrades": 12,
+    "sampledWallets": 2,
+    "usedLatestTrades": true,
+    "lookalikeOf": null,
+    "topWallets": [
+     {
+      "wallet": "4vUFufp4Smj71HafZcxwmMWdN8LLmwp1LDdemT1EY8Ei",
+      "buyUsd": 126296800.3767229,
+      "sellUsd": 0,
+      "trades": 11
+     },
+     {
+      "wallet": "GxDC9e7SP9mzhDo4re5HbpLa2RW7gB9DtmThx4i4pXSq",
+      "buyUsd": 0,
+      "sellUsd": 0.9624442444716904,
+      "trades": 1
+     }
+    ],
+    "jupiterOrganicScore": 0,
+    "jupiterOrganicLabel": "low"
+   },
+   {
+    "address": "A6KHMiFzn9AM7VKBtVP4fZNY9bCo2jP63R9dphaW1vrq",
+    "name": "Punch / SOL",
+    "baseSymbol": "Punch",
+    "baseTokenAddress": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+    "dex": "pumpswap",
+    "volume24hUsd": 14536754.5009262,
+    "reserveUsd": 358688.3004,
+    "createdAt": "2026-02-05T09:01:05Z",
+    "label": "organic",
+    "circularShare": 0.031229407304338243,
+    "top5Share": 0.36460227724108096,
+    "dustBuyShare": 0.15632458233890215,
+    "activeWindows": 6,
+    "totalWindows": 6,
+    "sampledTrades": 1380,
+    "sampledWallets": 767,
+    "usedLatestTrades": false,
+    "lookalikeOf": null,
+    "topWallets": [
+     {
+      "wallet": "FHpcNSe6tb2n15bAdq4BkeYWGyZKFD7yLYrH92ng7wCT",
+      "buyUsd": 5032.507519052435,
+      "sellUsd": 17649.52860516485,
+      "trades": 139
+     },
+     {
+      "wallet": "AgmLJBMDCqWynYnQiPCuj9ewsNNsBJXyzoUhD9LJzN51",
+      "buyUsd": 1850.412219308099,
+      "sellUsd": 8532.440531953738,
+      "trades": 62
+     },
+     {
+      "wallet": "AMAoBmUM6LzYkRBa7GmKy6apZg5LGDakMDMPrAFsbGRo",
+      "buyUsd": 5557.188092616974,
+      "sellUsd": 0,
+      "trades": 4
+     },
+     {
+      "wallet": "MriyaNN8TMp6qRWjfr723PK7xgQK7yCt7Kg2v2PQu7X",
+      "buyUsd": 3949.2510665045083,
+      "sellUsd": 437.58041703829883,
+      "trades": 11
+     },
+     {
+      "wallet": "xK95GQnx3U4GcvXiShTjhxycJFhtBUz56PgZeoVWjR7",
+      "buyUsd": 1239.7756727515025,
+      "sellUsd": 1373.891210916857,
+      "trades": 6
+     }
+    ],
+    "jupiterOrganicScore": 75,
+    "jupiterOrganicLabel": "medium"
+   },
+   {
+    "address": "13MEx6gjRadJNUdmToaGSzgeWHLH7FzScUQS9Mc5nYF5",
+    "name": "MU / USDC",
+    "baseSymbol": "MU",
+    "baseTokenAddress": "MUxEsUKSMACyw5fZf68wxf5FLnZVhtU9CwH8uNNGay1",
+    "dex": "meteora",
+    "volume24hUsd": 11190207.398913,
+    "reserveUsd": 3590262.4562,
+    "createdAt": "2026-06-22T14:13:27Z",
+    "label": "organic",
+    "circularShare": 0.2743708850210281,
+    "top5Share": 0.7817979748677105,
+    "dustBuyShare": 0,
+    "activeWindows": 6,
+    "totalWindows": 6,
+    "sampledTrades": 904,
+    "sampledWallets": 35,
+    "usedLatestTrades": false,
+    "lookalikeOf": null,
+    "topWallets": [
+     {
+      "wallet": "MfDuWeqSHEqTFVYZ7LoexgAK9dxk7cy4DFJWjWMGVWa",
+      "buyUsd": 106155.73758555952,
+      "sellUsd": 209452.75811581383,
+      "trades": 254
+     },
+     {
+      "wallet": "Hasda78TSaT9bjiPxDBvP4GpohFpP3TDTaJEcCYK5kyN",
+      "buyUsd": 66167.42564325969,
+      "sellUsd": 71167.549508075,
+      "trades": 249
+     },
+     {
+      "wallet": "m7VmSjdSN6isudY6PVRa7GuZbG8rPBpB2X2DGHR5awz",
+      "buyUsd": 49028.69601464395,
+      "sellUsd": 55341.39604737686,
+      "trades": 132
+     },
+     {
+      "wallet": "GJvewfRjqTUPtx6WsBSUnaFbdgXwgXnWfpDyLm65T4YA",
+      "buyUsd": 49993.341292446145,
+      "sellUsd": 22330.816698488707,
+      "trades": 108
+     },
+     {
+      "wallet": "8StkTM9BXnsWwWcbihCL8pUn9xBePvjQfXHqTkNjuyGD",
+      "buyUsd": 0,
+      "sellUsd": 64845.25338857053,
+      "trades": 51
+     }
+    ],
+    "jupiterOrganicScore": 57.80265728333285,
+    "jupiterOrganicLabel": "medium"
+   },
+   {
+    "address": "4v6geaGFiFfQP9HbrxSLdwFKsda8V7jr99ADYq9NtJV1",
+    "name": "ANT / USDC",
+    "baseSymbol": "ANT",
+    "baseTokenAddress": "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
+    "dex": "raydium-clmm",
+    "volume24hUsd": 7511474.8679369,
+    "reserveUsd": 3208526.3297,
+    "createdAt": "2026-11-19T17:21:55Z",
+    "label": "bot_dominated",
+    "circularShare": 0.7748367225944854,
+    "top5Share": 0.8619703722270532,
+    "dustBuyShare": 0.11457286432160804,
+    "activeWindows": 6,
+    "totalWindows": 6,
+    "sampledTrades": 1676,
+    "sampledWallets": 576,
+    "usedLatestTrades": false,
+    "lookalikeOf": null,
+    "topWallets": [
+     {
+      "wallet": "HCZfdVF4Z3AUU1tJSqW6uwBmX5ruGGT1bKAY4uHh3QcY",
+      "buyUsd": 219591.05113483098,
+      "sellUsd": 173916.98349242462,
+      "trades": 237
+     },
+     {
+      "wallet": "HYe4vSaEGqQKnDrxWDrk3o5H2gznv7qtij5G6NNG8WHd",
+      "buyUsd": 39437.3848605025,
+      "sellUsd": 10555.922186104557,
+      "trades": 67
+     },
+     {
+      "wallet": "m7VmSjdSN6isudY6PVRa7GuZbG8rPBpB2X2DGHR5awz",
+      "buyUsd": 11579.531567428978,
+      "sellUsd": 8756.270996337998,
+      "trades": 44
+     },
+     {
+      "wallet": "9FMUjZHCJEeoz1Au9RB7RsgCEeaDfQ164TToKfixCSHi",
+      "buyUsd": 10953.623276312403,
+      "sellUsd": 2098.8142922791476,
+      "trades": 29
+     },
+     {
+      "wallet": "Hasda78TSaT9bjiPxDBvP4GpohFpP3TDTaJEcCYK5kyN",
+      "buyUsd": 5293.252394898715,
+      "sellUsd": 3380.47724197984,
+      "trades": 26
+     }
+    ],
+    "jupiterOrganicScore": 90.1260703721297,
+    "jupiterOrganicLabel": "high"
+   },
+   {
+    "address": "2TAgfogn8JRwwTnsGKUa6WUT5Xdv1iMEzfEDMor68X9C",
+    "name": "ZEC / SOL",
+    "baseSymbol": "ZEC",
+    "baseTokenAddress": "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS",
+    "dex": "orca",
+    "volume24hUsd": 5778023.6600592,
+    "reserveUsd": 2785181.9531,
+    "createdAt": "2026-05-09T02:35:31Z",
+    "label": "organic",
+    "circularShare": 0.39918580917935165,
+    "top5Share": 0.5459477400392089,
+    "dustBuyShare": 0.039764359351988215,
+    "activeWindows": 6,
+    "totalWindows": 6,
+    "sampledTrades": 1762,
+    "sampledWallets": 185,
+    "usedLatestTrades": false,
+    "lookalikeOf": null,
+    "topWallets": [
+     {
+      "wallet": "HYe4vSaEGqQKnDrxWDrk3o5H2gznv7qtij5G6NNG8WHd",
+      "buyUsd": 70163.06219448341,
+      "sellUsd": 55249.47339567003,
+      "trades": 210
+     },
+     {
+      "wallet": "FkaLnX17cXZGyeu3kZGdHCNdFMJJzBrPPYVvd18B3MZp",
+      "buyUsd": 69616.92646297211,
+      "sellUsd": 51160.89554930091,
+      "trades": 145
+     },
+     {
+      "wallet": "FpEj6zGEnWdZED83ifuFzmu8rWmz4xwVTvLXVxRYfuT9",
+      "buyUsd": 23832.42413454417,
+      "sellUsd": 41725.06911316535,
+      "trades": 158
+     },
+     {
+      "wallet": "HiMomvku1FajUW4mc33wudNg6vjaSVEwZhcv7DXGJmjH",
+      "buyUsd": 9030.66212442903,
+      "sellUsd": 26564.651902775644,
+      "trades": 63
+     },
+     {
+      "wallet": "4XBqViD1XYF1qHrErrsXBzDrCapvP9fEFX4LPjXZi9YU",
+      "buyUsd": 8641.404827250886,
+      "sellUsd": 17441.86106677279,
+      "trades": 57
+     }
+    ],
+    "jupiterOrganicScore": 95.31090184795738,
+    "jupiterOrganicLabel": "high"
+   },
+   {
+    "address": "FjuBy7jjf9DXj9d3R7cHpvcnoFW2iQxf7F7P3vqx4Jza",
+    "name": "SPCX / USDC",
+    "baseSymbol": "SPCX",
+    "baseTokenAddress": "SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb",
+    "dex": "raydium-clmm",
+    "volume24hUsd": 4107068.94602127,
+    "reserveUsd": 2719399.5416,
+    "createdAt": "2026-06-12T15:57:12Z",
+    "label": "organic",
+    "circularShare": 0.31742277058915097,
+    "top5Share": 0.731129698943785,
+    "dustBuyShare": 0.04943820224719101,
+    "activeWindows": 6,
+    "totalWindows": 6,
+    "sampledTrades": 1173,
+    "sampledWallets": 469,
+    "usedLatestTrades": false,
+    "lookalikeOf": null,
+    "topWallets": [
+     {
+      "wallet": "MfDuWeqSHEqTFVYZ7LoexgAK9dxk7cy4DFJWjWMGVWa",
+      "buyUsd": 36303.19167512245,
+      "sellUsd": 48526.2014302002,
+      "trades": 137
+     },
+     {
+      "wallet": "HYe4vSaEGqQKnDrxWDrk3o5H2gznv7qtij5G6NNG8WHd",
+      "buyUsd": 20681.624362084513,
+      "sellUsd": 54776.35518238105,
+      "trades": 46
+     },
+     {
+      "wallet": "Hasda78TSaT9bjiPxDBvP4GpohFpP3TDTaJEcCYK5kyN",
+      "buyUsd": 14095.811079569228,
+      "sellUsd": 21632.723770522603,
+      "trades": 123
+     },
+     {
+      "wallet": "FpEj6zGEnWdZED83ifuFzmu8rWmz4xwVTvLXVxRYfuT9",
+      "buyUsd": 5390.80373069266,
+      "sellUsd": 12277.563571956774,
+      "trades": 22
+     },
+     {
+      "wallet": "9FMUjZHCJEeoz1Au9RB7RsgCEeaDfQ164TToKfixCSHi",
+      "buyUsd": 2056.7725989741098,
+      "sellUsd": 9186.859549953562,
+      "trades": 20
+     }
+    ],
+    "jupiterOrganicScore": 87.97553952137514,
+    "jupiterOrganicLabel": "high"
+   },
+   {
+    "address": "GTHKH8s82ZR8GTSFZ1dUu6wfdxhy59wpMShxzG5zjiPm",
+    "name": "ZEC / USDC",
+    "baseSymbol": "ZEC",
+    "baseTokenAddress": "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS",
+    "dex": "orca",
+    "volume24hUsd": 4006043.33849495,
+    "reserveUsd": 3002441.5396,
+    "createdAt": "2026-05-01T00:05:06Z",
+    "label": "bot_dominated",
+    "circularShare": 0.7961111178912804,
+    "top5Share": 0.8326970930324195,
+    "dustBuyShare": 0.005194805194805195,
+    "activeWindows": 6,
+    "totalWindows": 6,
+    "sampledTrades": 1800,
+    "sampledWallets": 106,
+    "usedLatestTrades": false,
+    "lookalikeOf": null,
+    "topWallets": [
+     {
+      "wallet": "Hasda78TSaT9bjiPxDBvP4GpohFpP3TDTaJEcCYK5kyN",
+      "buyUsd": 71359.42859603945,
+      "sellUsd": 94350.5201208341,
+      "trades": 646
+     },
+     {
+      "wallet": "m7VmSjdSN6isudY6PVRa7GuZbG8rPBpB2X2DGHR5awz",
+      "buyUsd": 53897.656120282576,
+      "sellUsd": 59972.31346694349,
+      "trades": 425
+     },
+     {
+      "wallet": "HYe4vSaEGqQKnDrxWDrk3o5H2gznv7qtij5G6NNG8WHd",
+      "buyUsd": 37024.70132932693,
+      "sellUsd": 45920.449008429605,
+      "trades": 286
+     },
+     {
+      "wallet": "FpEj6zGEnWdZED83ifuFzmu8rWmz4xwVTvLXVxRYfuT9",
+      "buyUsd": 14152.10105509498,
+      "sellUsd": 17140.63988731811,
+      "trades": 64
+     },
+     {
+      "wallet": "FkaLnX17cXZGyeu3kZGdHCNdFMJJzBrPPYVvd18B3MZp",
+      "buyUsd": 5658.275953910264,
+      "sellUsd": 18468.792572509523,
+      "trades": 48
+     }
+    ],
+    "jupiterOrganicScore": 95.31090184795738,
+    "jupiterOrganicLabel": "high"
+   },
+   {
+    "address": "AaCGocTxrRjqqRPsncCAYBGZJPS2faqsJzdpDizFufss",
+    "name": "Punch / SOL",
+    "baseSymbol": "Punch",
+    "baseTokenAddress": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+    "dex": "meteora",
+    "volume24hUsd": 3386027.40533601,
+    "reserveUsd": 89064.6612,
+    "createdAt": "2026-02-19T17:18:55Z",
+    "label": "organic",
+    "circularShare": 0.06845016396162801,
+    "top5Share": 0.35852158021121766,
+    "dustBuyShare": 0.12214983713355049,
+    "activeWindows": 4,
+    "totalWindows": 6,
+    "sampledTrades": 1200,
+    "sampledWallets": 610,
+    "usedLatestTrades": false,
+    "lookalikeOf": null,
+    "topWallets": [
+     {
+      "wallet": "AgmLJBMDCqWynYnQiPCuj9ewsNNsBJXyzoUhD9LJzN51",
+      "buyUsd": 4533.978985417477,
+      "sellUsd": 8023.524241692445,
+      "trades": 156
+     },
+     {
+      "wallet": "MriyaNN8TMp6qRWjfr723PK7xgQK7yCt7Kg2v2PQu7X",
+      "buyUsd": 1652.8418359738066,
+      "sellUsd": 4622.942753837744,
+      "trades": 24
+     },
+     {
+      "wallet": "DADDyLEuVJtPACD5LcVGY46BMUvTGVNAUoKHox7Je2Ev",
+      "buyUsd": 0,
+      "sellUsd": 4873.219190183153,
+      "trades": 2
+     },
+     {
+      "wallet": "J9TYAsWWidbrcZybmLSfrLzryANf4CgJBLdvwdGuC8MB",
+      "buyUsd": 3314.808475390223,
+      "sellUsd": 0,
+      "trades": 3
+     },
+     {
+      "wallet": "xK95GQnx3U4GcvXiShTjhxycJFhtBUz56PgZeoVWjR7",
+      "buyUsd": 1411.3274747305609,
+      "sellUsd": 1358.6214573625862,
+      "trades": 7
+     }
+    ],
+    "jupiterOrganicScore": 75,
+    "jupiterOrganicLabel": "medium"
+   },
+   {
+    "address": "9XVKRT2D53LEDyA5jyhBLMEv23kw91iNrXBzvghUDfT9",
+    "name": "MU / USDC",
+    "baseSymbol": "MU",
+    "baseTokenAddress": "MUxEsUKSMACyw5fZf68wxf5FLnZVhtU9CwH8uNNGay1",
+    "dex": "zerofi",
+    "volume24hUsd": 3200288.64842992,
+    "reserveUsd": 225593.9276,
+    "createdAt": "2026-06-22T10:08:24Z",
+    "label": "organic",
+    "circularShare": 0.04343188414076428,
+    "top5Share": 0.7210398216483523,
+    "dustBuyShare": 0.08043875685557587,
+    "activeWindows": 6,
+    "totalWindows": 6,
+    "sampledTrades": 1096,
+    "sampledWallets": 76,
+    "usedLatestTrades": false,
+    "lookalikeOf": null,
+    "topWallets": [
+     {
+      "wallet": "911HDraM8fKBjYrjy2SmT9hDPZJYw9XgAvp648ys2u2b",
+      "buyUsd": 11396.595990827824,
+      "sellUsd": 62666.22306931158,
+      "trades": 24
+     },
+     {
+      "wallet": "HTE2Wriii7AWJpBcUiEmBHndotMMQdtqpHJ1LHwetXT1",
+      "buyUsd": 38246.19771845914,
+      "sellUsd": 21350.534999145835,
+      "trades": 75
+     },
+     {
+      "wallet": "HiMomvku1FajUW4mc33wudNg6vjaSVEwZhcv7DXGJmjH",
+      "buyUsd": 11930.751592282997,
+      "sellUsd": 23820.525680823954,
+      "trades": 21
+     },
+     {
+      "wallet": "FDYyAvtqbwUsCweJTQ2L2fUfmG6utbXUiedBPBKBywcL",
+      "buyUsd": 15611.750781553681,
+      "sellUsd": 952.828428788167,
+      "trades": 8
+     },
+     {
+      "wallet": "8ye6vGMMi91cpvLUeb9MrYo7XvV5ufyHKgbi952nXCMK",
+      "buyUsd": 15994.5062926634,
+      "sellUsd": 0,
+      "trades": 1
+     }
+    ],
+    "jupiterOrganicScore": 57.80265728333285,
+    "jupiterOrganicLabel": "medium"
+   },
+   {
+    "address": "6oQ9wVex4mKZti2GsGCfD8FWTMMC9PLQkztRU5cd6MK8",
+    "name": "HYPE / SOL",
+    "baseSymbol": "HYPE",
+    "baseTokenAddress": "98sMhvDwXj1RQi5c5Mndm3vPe9cBqPrbLaufMXFNMh5g",
+    "dex": "meteora",
+    "volume24hUsd": 3117831.52021084,
+    "reserveUsd": 461097.1776,
+    "createdAt": "2026-05-01T00:00:02Z",
+    "label": "bot_dominated",
+    "circularShare": 0.6448042668005972,
+    "top5Share": 0.6597633732300379,
+    "dustBuyShare": 0.21973684210526315,
+    "activeWindows": 6,
+    "totalWindows": 6,
+    "sampledTrades": 1432,
+    "sampledWallets": 213,
+    "usedLatestTrades": false,
+    "lookalikeOf": null,
+    "topWallets": [
+     {
+      "wallet": "MfDuWeqSHEqTFVYZ7LoexgAK9dxk7cy4DFJWjWMGVWa",
+      "buyUsd": 76303.60543925468,
+      "sellUsd": 112799.99030599519,
+      "trades": 182
+     },
+     {
+      "wallet": "FpEj6zGEnWdZED83ifuFzmu8rWmz4xwVTvLXVxRYfuT9",
+      "buyUsd": 38916.8231455012,
+      "sellUsd": 24669.2352676711,
+      "trades": 146
+     },
+     {
+      "wallet": "BkbtvEGSyCqChwzwA9KJFWdLd4RwW9Ps78WUgpQ1Qrun",
+      "buyUsd": 24660.978957787756,
+      "sellUsd": 23171.257824576816,
+      "trades": 37
+     },
+     {
+      "wallet": "FkaLnX17cXZGyeu3kZGdHCNdFMJJzBrPPYVvd18B3MZp",
+      "buyUsd": 19710.002174273606,
+      "sellUsd": 13056.58319535292,
+      "trades": 24
+     },
+     {
+      "wallet": "4XBqViD1XYF1qHrErrsXBzDrCapvP9fEFX4LPjXZi9YU",
+      "buyUsd": 13256.042719184485,
+      "sellUsd": 16640.555871018274,
+      "trades": 48
+     }
+    ],
+    "jupiterOrganicScore": 87.12460184398661,
+    "jupiterOrganicLabel": "high"
+   },
+   {
+    "address": "3wijQvPKm6jHQrAkfPpok5o8WjCWPm1DGG17NmeW8q1w",
+    "name": "CASH / USDC",
+    "baseSymbol": "CASH",
+    "baseTokenAddress": "CASHx9KJUStyftLFWGvEVf59SGeG9sh5FfcnZMVPCASH",
+    "dex": "orca",
+    "volume24hUsd": 2742480.94830427,
+    "reserveUsd": 2673266.5126,
+    "createdAt": "2026-05-01T00:07:21Z",
+    "label": "organic",
+    "circularShare": 0.003394484078392608,
+    "top5Share": 0.5134440843046026,
+    "dustBuyShare": 0.2514792899408284,
+    "activeWindows": 6,
+    "totalWindows": 6,
+    "sampledTrades": 1800,
+    "sampledWallets": 1272,
+    "usedLatestTrades": false,
+    "lookalikeOf": null,
+    "topWallets": [
+     {
+      "wallet": "F7p3dFrjRTbtRp8FRF6qHLomXbKRBzpvBLjtQcfcgmNe",
+      "buyUsd": 0,
+      "sellUsd": 64754.89240072812,
+      "trades": 2
+     },
+     {
+      "wallet": "5T6rRe8DVFUVBWeqySF2vLNBs2gtXb2rYFG7vcXLPSN7",
+      "buyUsd": 0,
+      "sellUsd": 9998.624194656839,
+      "trades": 1
+     },
+     {
+      "wallet": "8ZSws4qSBPyryZA7rZVCsufu6cYKgn7Zsg93pKRxjrBJ",
+      "buyUsd": 0,
+      "sellUsd": 7020.562672094615,
+      "trades": 2
+     },
+     {
+      "wallet": "H8KCAqWgXyeu9WU4x1uxyhn9A4QNLoNgBs1pT1kPa3HE",
+      "buyUsd": 5692.248847380277,
+      "sellUsd": 0,
+      "trades": 1
+     },
+     {
+      "wallet": "UU46tuirhJKcLt65JgoaPVxMU8Q4K3yYJV99MD2kfxn",
+      "buyUsd": 0,
+      "sellUsd": 4231.499564121148,
+      "trades": 1
+     }
+    ],
+    "jupiterOrganicScore": 94.90265358566693,
+    "jupiterOrganicLabel": "high"
+   },
+   {
+    "address": "49iMatQtoyabsYAQc8GafVq6aeBFVDxSRH44oiatyyw6",
+    "name": "NVDAx / USDC",
+    "baseSymbol": "NVDAx",
+    "baseTokenAddress": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+    "dex": "raydium-clmm",
+    "volume24hUsd": 2556915.73991619,
+    "reserveUsd": 2360344.0381,
+    "createdAt": "2026-05-01T00:00:33Z",
+    "label": "bot_dominated",
+    "circularShare": 0.6631371666707918,
+    "top5Share": 0.6494104443232218,
+    "dustBuyShare": 0.008820286659316428,
+    "activeWindows": 6,
+    "totalWindows": 6,
+    "sampledTrades": 1695,
+    "sampledWallets": 304,
+    "usedLatestTrades": false,
+    "lookalikeOf": null,
+    "topWallets": [
+     {
+      "wallet": "m7VmSjdSN6isudY6PVRa7GuZbG8rPBpB2X2DGHR5awz",
+      "buyUsd": 45674.662403200695,
+      "sellUsd": 36985.07163359877,
+      "trades": 340
+     },
+     {
+      "wallet": "HYe4vSaEGqQKnDrxWDrk3o5H2gznv7qtij5G6NNG8WHd",
+      "buyUsd": 29119.147202997297,
+      "sellUsd": 19837.250346522458,
+      "trades": 263
+     },
+     {
+      "wallet": "Hasda78TSaT9bjiPxDBvP4GpohFpP3TDTaJEcCYK5kyN",
+      "buyUsd": 21042.277044785085,
+      "sellUsd": 18947.28859341881,
+      "trades": 318
+     },
+     {
+      "wallet": "MfDuWeqSHEqTFVYZ7LoexgAK9dxk7cy4DFJWjWMGVWa",
+      "buyUsd": 15596.422266458147,
+      "sellUsd": 4531.678324691967,
+      "trades": 71
+     },
+     {
+      "wallet": "9FMUjZHCJEeoz1Au9RB7RsgCEeaDfQ164TToKfixCSHi",
+      "buyUsd": 9272.99657591235,
+      "sellUsd": 6352.246915099639,
+      "trades": 26
+     }
+    ],
+    "jupiterOrganicScore": 90.92078424187147,
+    "jupiterOrganicLabel": "high"
+   },
+   {
+    "address": "CsioJDbZethDNdy6M6HV5ECeowF8zm7BFvTBcb7FZeCt",
+    "name": "SPCX / USDC",
+    "baseSymbol": "SPCX",
+    "baseTokenAddress": "SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb",
+    "dex": "zerofi",
+    "volume24hUsd": 2325552.11346425,
+    "reserveUsd": 780662.6947,
+    "createdAt": "2026-06-12T13:52:45Z",
+    "label": "organic",
+    "circularShare": 0.08664012519639551,
+    "top5Share": 0.444569272691639,
+    "dustBuyShare": 0.038680318543799774,
+    "activeWindows": 6,
+    "totalWindows": 6,
+    "sampledTrades": 1232,
+    "sampledWallets": 350,
+    "usedLatestTrades": false,
+    "lookalikeOf": null,
+    "topWallets": [
+     {
+      "wallet": "HiMomvku1FajUW4mc33wudNg6vjaSVEwZhcv7DXGJmjH",
+      "buyUsd": 18839.823451829776,
+      "sellUsd": 9073.274192092282,
+      "trades": 52
+     },
+     {
+      "wallet": "FbcR8o5RjRNw1VxszT5nUGAyVPmYtnGi8dZRj12eG6nH",
+      "buyUsd": 499.096172671959,
+      "sellUsd": 9139.115977388552,
+      "trades": 4
+     },
+     {
+      "wallet": "FDYyAvtqbwUsCweJTQ2L2fUfmG6utbXUiedBPBKBywcL",
+      "buyUsd": 5217.190647257482,
+      "sellUsd": 1976.27032392493,
+      "trades": 59
+     },
+     {
+      "wallet": "FUBVxWEmxHbm3H9TbLgEQQ6d8bvsdw4sgkNJysFeSLRG",
+      "buyUsd": 3316.303274965681,
+      "sellUsd": 2761.4474790861527,
+      "trades": 64
+     },
+     {
+      "wallet": "297YyGytdAq2sDHh5gkpmeapbHEgbEBMfXUeAiUNGktV",
+      "buyUsd": 5683.999507134996,
+      "sellUsd": 257.1425423448188,
+      "trades": 22
+     }
+    ],
+    "jupiterOrganicScore": 87.97553952137514,
+    "jupiterOrganicLabel": "high"
+   },
+   {
+    "address": "4pCZCVEiYyT4efNdXUdL2tJF8VGMgiMXrZWq6FiNXhRw",
+    "name": "SPYx / USDC",
+    "baseSymbol": "SPYx",
+    "baseTokenAddress": "XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W",
+    "dex": "raydium-clmm",
+    "volume24hUsd": 2297586.51100208,
+    "reserveUsd": 290868.23,
+    "createdAt": "2026-06-15T12:47:40Z",
+    "label": "organic",
+    "circularShare": 0.22442998612475926,
+    "top5Share": 0.5278255205962281,
+    "dustBuyShare": 0.026066350710900472,
+    "activeWindows": 6,
+    "totalWindows": 6,
+    "sampledTrades": 1719,
+    "sampledWallets": 144,
+    "usedLatestTrades": false,
+    "lookalikeOf": null,
+    "topWallets": [
+     {
+      "wallet": "FkaLnX17cXZGyeu3kZGdHCNdFMJJzBrPPYVvd18B3MZp",
+      "buyUsd": 5151.79182876488,
+      "sellUsd": 37234.50680641961,
+      "trades": 174
+     },
+     {
+      "wallet": "HYe4vSaEGqQKnDrxWDrk3o5H2gznv7qtij5G6NNG8WHd",
+      "buyUsd": 8098.95627746334,
+      "sellUsd": 11270.798365042776,
+      "trades": 452
+     },
+     {
+      "wallet": "9FMUjZHCJEeoz1Au9RB7RsgCEeaDfQ164TToKfixCSHi",
+      "buyUsd": 9323.31156656326,
+      "sellUsd": 6291.785381111346,
+      "trades": 103
+     },
+     {
+      "wallet": "EM3ru7Eo2dwcXP96kFTiyEVMHMFQHHhvLz46twkpj5so",
+      "buyUsd": 14770.447826844398,
+      "sellUsd": 0,
+      "trades": 18
+     },
+     {
+      "wallet": "Hasda78TSaT9bjiPxDBvP4GpohFpP3TDTaJEcCYK5kyN",
+      "buyUsd": 8377.680629263003,
+      "sellUsd": 5199.81296962473,
+      "trades": 314
+     }
+    ],
+    "jupiterOrganicScore": 75,
+    "jupiterOrganicLabel": "medium"
+   }
+  ]
+ },
+ "apiCalls": 668
+}
