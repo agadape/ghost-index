@@ -94,5 +94,17 @@
   "snapshotSha256": "378b9291de0a84e5aa80989582e4da32875baa1a666635cc611f074458b16f12",
   "ghostIndexBps": 9546,
   "recordedAt": "2026-12-12T00:52:20.106Z"
+ },
+ {
+  "day": "2026-12-13",
+  "network": "mainnet",
+  "attestation": "12yZm1vTvytcHritp8woSykjJZ4sn8vYHivwtZJQvCwV",
+  "credential": "3mZNgv9mb9r6WvBEdcZqVPPc812LVdiAvi3Hdp71ayeg",
+  "schema": "9LRdzFR6Z1kJig5g3ydFseRbFyVYWn51MYcPcXsQghPu",
+  "signature": "2sYiwAAggWcZHERXwkTJoE1RisrhuRUz819WNnNJX5PnG12zUeohVns8UhcvMhfyLpmkKSKGn3hAZtJS4gMWrpvp",
+  "snapshotFile": "2026-12-13.json",
+  "snapshotSha256": "f2f301769b4638ebc97524f4bf1ffc8638b90925b5057aeaa718ad9d3a08c46f",
+  "ghostIndexBps": 9653,
+  "recordedAt": "2026-12-13T00:52:30.621Z"
  }
 ]
